@@ -169,7 +169,7 @@ select option{color:#222}
   </div>
 
   <button id="music" class="ui dark"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>가야금 합주 소리<span class="eq"><i></i><i></i><i></i></span></button>
-  <button id="shopBtn" class="ui dark"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>상점 <small id="shopCoins">100 엽전</small></button>
+  <button id="shopBtn" class="ui dark"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>상점 <small id="shopCoins">0 엽전</small></button>
   <button id="chargeBtn" class="ui dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><rect x="9.6" y="9.6" width="4.8" height="4.8"/></svg>충전</button>
   <div id="hint" class="ui">눌러 이동 · 쓸어 둘러보기 · 두 손가락 확대/축소</div>
   <div id="mcount" class="ui"><b class="dark" id="mcountT"></b></div>
@@ -209,10 +209,10 @@ select option{color:#222}
   </div>
 
   <div id="shopP" class="panel dark">
-    <div class="head"><h3>상점</h3><span id="coins">100 엽전</span></div>
+    <div class="head"><h3>상점</h3><span id="coins">0 엽전</span></div>
     <div class="tabs"><button id="tabC" class="on">옷 구매하기</button><button id="tabA">악세사리 구매하기</button></div>
     <div class="grid" id="shopGrid"></div>
-    <p class="note">산 물건은 바로 입혀져요. 다시 누르면 벗어요.<br>엽전이 모자라면 왼쪽 위 「충전」에서 채울 수 있어요.<br>제기차기(+2)·석고대죄 절(+5)·곤장(+3)으로도 조금씩 모여요.</p>
+    <p class="note">산 물건은 바로 입혀져요. 다시 누르면 벗어요.<br>엽전이 모자라면 왼쪽 위 「충전」에서 채울 수 있어요.<br>엽전은 충전으로만 생겨요. 제기차기·석고대죄는 체력을 채워 줘요.</p>
     <button class="pbtn" data-close>닫기</button>
   </div>
 
@@ -865,7 +865,7 @@ function updateMine(dt) {
     else { const st = Math.min(d, SPEED * dt), nx = p.x + dx / d * st, nz = p.z + dz / d * st; if (blocked(nx, nz)) { walkTarget = null; walkNext = []; me.state = 'idle'; } else { p.x = nx; p.z = nz; me.state = 'walk'; me.speed = 1.05; me.root.rotation.y = angLerp(me.root.rotation.y, Math.atan2(dx, dz), 1 - Math.exp(-10 * dt)); } }
   }
   if (me.state === 'jegi') {
-    const kp = me.kick; if (kp < jegiPrev) { jegiCount++; showCount(`제기 ${jegiCount}개 · 엽전 +2`); sfx.tick(); earn(2); }
+    const kp = me.kick; if (kp < jegiPrev) { jegiCount++; showCount(`제기 ${jegiCount}개 · 체력 +2`); sfx.tick(); setHP(hp + 2); }
     jegiPrev = kp;
     const up = Math.sin(Math.min(1, kp / 1) * Math.PI); const fwd = new V3(Math.sin(me.root.rotation.y), 0, Math.cos(me.root.rotation.y));
     const base = me.root.position.clone().addScaledVector(fwd, .32); jegi.position.set(base.x - fwd.z * -.05, .45 + up * 1.7, base.z + fwd.x * -.05); jegi.rotation.y += dt * 6;
@@ -1085,7 +1085,7 @@ function project(v) { const p = v.clone().project(ST.c); const r = app.getBoundi
 function fxRing(x, y) { const d = document.createElement('div'); d.className = 'ring'; d.style.left = x + 'px'; d.style.top = y + 'px'; $('stage').appendChild(d); setTimeout(() => d.remove(), 700); }
 function bubble(x, y, text, long) { const d = document.createElement('div'); d.className = 'bubble' + (long ? ' long' : ''); d.textContent = text; d.style.left = x + 'px'; d.style.top = y + 'px'; $('stage').appendChild(d); setTimeout(() => d.remove(), long ? 2100 : 1000); }
 function onGonjangHit() {
-  ST.count.gonjang++; setHP(hp - 4); earn(3); ST.victim.jolt = 1; sfx.thwack(); setTimeout(() => sfx.ouch(), 90);
+  ST.count.gonjang++; setHP(hp - 4); ST.victim.jolt = 1; sfx.thwack(); setTimeout(() => sfx.ouch(), 90);
   const [x, y] = project(new V3(-.45, 1.05, 0)); fxRing(x, y);
   const [hx, hy] = project(new V3(.75, 1.5, 0)); bubble(hx, hy, ['아이고!', '아얏!', '아이고 나 죽네!', '으악!'][ST.count.gonjang % 4]);
   updateStageText();
@@ -1097,7 +1097,7 @@ function updateStage(dt) {
   if (!stKind) return;
   if (autoOn) { autoT -= dt; if (stKind === 'gonjang' && autoT <= 0) { autoT = 1.15; gonjangSwing(); } if (stKind === 'seokgo' && ST.kneeler.state !== 'bow') seokgoBow(); }
   if (stKind === 'gonjang') { pose(ST.victim, dt); pose(ST.p1, dt); pose(ST.p2, dt); }
-  else { pose(ST.kneeler, dt); if (ST.kneeler.bowCount !== lastBowCount) { lastBowCount = ST.kneeler.bowCount; ST.count.seokgo = lastBowCount; if (lastBowCount) earn(5); updateStageText(); } }
+  else { pose(ST.kneeler, dt); if (ST.kneeler.bowCount !== lastBowCount) { lastBowCount = ST.kneeler.bowCount; ST.count.seokgo = lastBowCount; if (lastBowCount) setHP(hp + 5); updateStageText(); } }
   ST.r.render(ST.s, ST.c);
 }
 
@@ -1135,7 +1135,7 @@ const ICONS = {
   necklace: '<path d="M5 4c0 8 4 12 7 12s7-4 7-12" fill="none"/><circle cx="12" cy="18" r="2.3"/>',
 };
 const SHOP_KEY = 'gb3d_shop_v1';
-let SHOP = { coins: 100, given: { kettle: 0, beggar: 0 }, owned: [], eq: { top: null, bottom: null, outfit: null, acc: {} } };
+let SHOP = { coins: 0, given: { kettle: 0, beggar: 0 }, owned: [], eq: { top: null, bottom: null, outfit: null, acc: {} } };
 try { const d = JSON.parse(localStorage.getItem(SHOP_KEY) || 'null'); if (d && typeof d.coins === 'number') SHOP = { ...SHOP, ...d, eq: { ...SHOP.eq, ...(d.eq || {}), acc: { ...((d.eq || {}).acc || {}) } } }; } catch (e) { }
 const saveShop = () => { try { localStorage.setItem(SHOP_KEY, JSON.stringify(SHOP)); } catch (e) { } };
 const won = n => n.toLocaleString('ko-KR') + ' 엽전';
