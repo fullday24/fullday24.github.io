@@ -34,6 +34,27 @@ svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap
 #music.on .eq i{animation:eq .9s infinite ease-in-out}
 #music.on .eq i:nth-child(2){animation-delay:.2s}#music.on .eq i:nth-child(3){animation-delay:.45s}
 @keyframes eq{0%,100%{height:3px}50%{height:12px}}
+#shopBtn{top:calc(env(safe-area-inset-top) + 64px);left:12px;height:34px;padding:0 12px 0 10px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+#shopBtn svg{width:18px;height:18px}
+#shopBtn small{font-size:11.5px;font-weight:600;opacity:.85}
+#app.open #shopBtn{opacity:0;pointer-events:none}
+#shopP{top:calc(env(safe-area-inset-top) + 64px);width:92%;max-width:380px;max-height:calc(100% - 190px);overflow-y:auto;padding:16px 14px 12px}
+#shopP .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#shopP .head h3{margin:0}
+#coins{font-size:13px;font-weight:800;background:rgba(255,255,255,.16);padding:5px 11px;border-radius:999px}
+.tabs{display:flex;gap:6px;margin-bottom:10px}
+.tabs button{flex:1;height:38px;border-radius:999px;font-size:13.5px;font-weight:700;background:rgba(255,255,255,.1)}
+.tabs button.on{background:#fff;color:#14203a}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.it{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 6px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+.it.worn{border-color:#7fb0ff;background:rgba(30,99,233,.28)}
+.it svg{width:38px;height:38px;stroke-width:1.2}
+.it b{font-size:12.5px;line-height:1.25;min-height:2.5em;display:flex;align-items:center}
+.it i{font-style:normal;font-size:11.5px;opacity:.85}
+.it button{margin-top:2px;width:100%;height:32px;border-radius:999px;font-size:12.5px;font-weight:800;background:#1E63E9}
+.it button.own{background:rgba(255,255,255,.2)}
+.it button.off{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.4)}
+#shopP .note{font-size:11.5px;opacity:.8;margin-top:10px;text-align:center;line-height:1.5}
 #hint{top:calc(env(safe-area-inset-top) + 110px);left:0;right:0;text-align:center;font-size:12px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55);pointer-events:none;padding:0 8%}
 #bottom{bottom:calc(env(safe-area-inset-bottom) + 14px);left:10px;right:10px;height:76px;display:flex;padding:6px}
 .bt{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.3);border-radius:999px;white-space:nowrap}
@@ -114,6 +135,7 @@ select option{color:#222}
   </div>
 
   <button id="music" class="ui dark"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>가야금 합주 소리<span class="eq"><i></i><i></i><i></i></span></button>
+  <button id="shopBtn" class="ui dark"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>상점 <small id="shopCoins">1,000냥</small></button>
   <div id="hint" class="ui">눌러 이동 · 쓸어 둘러보기 · 두 손가락 확대/축소</div>
   <div id="mcount" class="ui"><b class="dark" id="mcountT"></b></div>
   <div id="toast" class="ui dark"></div>
@@ -148,6 +170,14 @@ select option{color:#222}
     <label class="row"><span>석고대죄 소리</span><input type="checkbox" class="sw" data-k="seokgo"></label>
     <label class="row"><span>효과음 (제기·터치)</span><input type="checkbox" class="sw" data-k="fx"></label>
     <label class="row"><span>그래픽</span><select id="gq"><option value="auto">자동</option><option value="high">선명하게</option><option value="low">부드럽게</option></select></label>
+    <button class="pbtn" data-close>닫기</button>
+  </div>
+
+  <div id="shopP" class="panel dark">
+    <div class="head"><h3>상점</h3><span id="coins">엽전 1,000냥</span></div>
+    <div class="tabs"><button id="tabC" class="on">옷 구매하기</button><button id="tabA">악세사리 구매하기</button></div>
+    <div class="grid" id="shopGrid"></div>
+    <p class="note">산 물건은 바로 입혀져요. 다시 누르면 벗어요.<br>엽전은 제기차기(+2)·석고대죄 절(+5)·곤장(+3)으로 모아요.</p>
     <button class="pbtn" data-close>닫기</button>
   </div>
 
@@ -474,11 +504,31 @@ const GEO = {
   paddle: box(.22, 1.2, .05), handle: cyl(.03, .03, .45, 6), jPole: box(.06, 1.1, .06), jBar: box(.44, .05, .05), jProng: box(.05, .5, .05), jPad: box(.3, .42, .07),
 };
 function part(parent, geo, hex, x, y, z, cast = false) { const m = new THREE.Mesh(geo, M(hex)); m.position.set(x, y, z); m.castShadow = cast; parent.add(m); return m; }
+/* 옷장: 상점에서 산 옷·악세사리를 내 캐릭터에 입히는 부품 */
+const WGEO = { skirt: cyl(.22, .37, .42, 18), trunks: cyl(.27, .28, .18, 16), tie: box(.07, .3, .02), shirt: box(.15, .34, .02), neck: new THREE.TorusGeometry(.15, .016, 6, 24), lens: cyl(.075, .075, .02, 16), straw: cyl(.47, .47, .03, 24), strawTop: cyl(.19, .21, .2, 16), strawBand: cyl(.212, .212, .05, 16, 1, true), watch: box(.17, .07, .17), face: cyl(.05, .05, .02, 12) };
+function wardrobe(r) {
+  const hide = m => { m.visible = false; return m; };
+  const w = { ...r, acc: {} };
+  w.skirt = hide(part(r.hips, WGEO.skirt, 0xd45c7a, 0, -.02, 0, true));
+  w.trunks = hide(part(r.hips, WGEO.trunks, 0x1e63e9, 0, -.04, 0, true));
+  w.shirt = hide(part(r.torso, WGEO.shirt, 0xffffff, 0, .3, .232)); w.shirt.rotation.x = -.17;
+  w.tie = hide(part(r.torso, WGEO.tie, 0xc0392b, 0, .28, .245)); w.tie.rotation.x = -.17;
+  const sg = new THREE.Group(); sg.position.set(0, .04, .275); r.head.add(sg); sg.visible = false; w.acc.sunglasses = sg;
+  for (const s of [-1, 1]) { const l = part(sg, WGEO.lens, 0x111418, s * .1, 0, .01); l.rotation.x = Math.PI / 2; }
+  part(sg, box(.06, .02, .02), 0x111418, 0, .02, .01); for (const s of [-1, 1]) { const a = part(sg, box(.02, .02, .2), 0x111418, s * .17, .02, -.1); a.rotation.y = s * -.25; }
+  const hat = new THREE.Group(); r.head.add(hat); hat.visible = false; w.acc.hat = hat;
+  part(hat, WGEO.straw, 0xe3c27a, 0, .22, 0, true); part(hat, WGEO.strawTop, 0xe3c27a, 0, .33, 0, true); part(hat, WGEO.strawBand, 0xc0392b, 0, .26, 0);
+  const wt = new THREE.Group(); wt.position.set(0, -.29, 0); r.arms[1].add(wt); wt.visible = false; w.acc.watch = wt;
+  part(wt, WGEO.watch, 0x2a2a2a, 0, 0, 0); const f = part(wt, WGEO.face, 0xdfe6ee, -.088, 0, 0); f.rotation.z = Math.PI / 2;
+  const nk = new THREE.Group(); nk.position.set(0, .5, .02); nk.rotation.x = Math.PI / 2 - .35; r.torso.add(nk); nk.visible = false; w.acc.necklace = nk;
+  part(nk, WGEO.neck, 0xe2b13c, 0, 0, 0); part(nk, new THREE.SphereGeometry(.035, 10, 8), 0xe2b13c, 0, .16, .02);
+  return w;
+}
 function person(kind, o = {}) {
   const root = new THREE.Group(), hips = new THREE.Group(); hips.position.y = .5; root.add(hips);
   const torso = new THREE.Group(); hips.add(torso);
-  part(torso, GEO.torso, o.top, 0, .25, 0, true);
-  part(torso, GEO.belt, o.belt ?? 0x6b5a48, 0, .06, 0);
+  const tMesh = part(torso, GEO.torso, o.top, 0, .25, 0, true);
+  const beltMesh = part(torso, GEO.belt, o.belt ?? 0x6b5a48, 0, .06, 0);
   if (kind === 'pojol') part(torso, GEO.vest, 0xb23a30, 0, .3, 0, true);
   const head = new THREE.Group(); head.position.y = .8; torso.add(head);
   part(head, GEO.head, SKIN, 0, 0, 0, true);
@@ -488,10 +538,12 @@ function person(kind, o = {}) {
   else if (kind === 'man') { part(head, GEO.brim, 0x161616, 0, .2, 0, true); part(head, GEO.crown, 0x161616, 0, .33, 0); }
   else if (kind === 'woman') { part(head, GEO.bun, HAIR, 0, -.06, -.3); part(head, GEO.pin, 0xd9b44a, 0, -.06, -.33).rotation.z = Math.PI / 2; }
   else if (kind === 'pojol') { part(head, GEO.brim, 0x141414, 0, .19, 0, true); part(head, GEO.jCrown, 0x1d1d1d, 0, .19, 0); part(head, GEO.tassel, 0xd23a2a, 0, .46, 0); }
-  const arms = [];
-  for (const s of [1, -1]) { const g = new THREE.Group(); g.position.set(s * .25, .44, 0); torso.add(g); part(g, GEO.arm, o.top, 0, -.17, 0, true); part(g, GEO.hand, SKIN, 0, -.36, 0); arms.push(g); }
-  const legs = [];
-  for (const s of [1, -1]) { const g = new THREE.Group(); g.position.set(s * .105, 0, 0); hips.add(g); part(g, GEO.leg, o.bot, 0, -.2, 0, true); part(g, GEO.shoe, o.shoe ?? 0xf2efe8, 0, -.43, .04); legs.push(g); }
+  const arms = [], armMeshes = [];
+  for (const s of [1, -1]) { const g = new THREE.Group(); g.position.set(s * .25, .44, 0); torso.add(g); armMeshes.push(part(g, GEO.arm, o.top, 0, -.17, 0, true)); part(g, GEO.hand, SKIN, 0, -.36, 0); arms.push(g); }
+  const legs = [], legMeshes = [], shoeMeshes = [];
+  for (const s of [1, -1]) { const g = new THREE.Group(); g.position.set(s * .105, 0, 0); hips.add(g); legMeshes.push(part(g, GEO.leg, o.bot, 0, -.2, 0, true)); shoeMeshes.push(part(g, GEO.shoe, o.shoe ?? 0xf2efe8, 0, -.43, .04)); legs.push(g); }
+  let look = null;
+  if (kind === 'player') look = wardrobe({ torso, head, hips, arms, tMesh, beltMesh, armMeshes, legMeshes, shoeMeshes });
   if (o.skirt) part(hips, GEO.skirt, o.bot, 0, -.08, 0, true);
   let jige = null;
   if (kind === 'player' && o.jige !== false) {
@@ -504,7 +556,7 @@ function person(kind, o = {}) {
   let tool = null;
   if (o.spear) { tool = new THREE.Group(); tool.position.set(0, -.36, .02); arms[0].add(tool); tool.rotation.x = .35; part(tool, GEO.shaft, 0x6b4a2e, 0, .6, 0); part(tool, GEO.tip, 0xcfd3d8, 0, 1.82, 0); part(tool, GEO.tassel, 0xd23a2a, 0, 1.6, 0).scale.set(.7, .6, .7); }
   if (o.paddle) { tool = new THREE.Group(); tool.position.set(0, -.36, 0); arms[0].add(tool); part(tool, GEO.handle, 0x6b4a2e, 0, -.15, 0); const pd = part(tool, GEO.paddle, 0xa87a48, 0, -.95, 0, true); pd.scale.set(1, 1, 1); }
-  return { kind, root, hips, torso, head, armA: arms[0], armB: arms[1], legA: legs[0], legB: legs[1], jige, tool, state: 'idle', t: R(0, 10), phase: R(0, 6), speed: 1, bowT: 0, bowLoop: true, bowCount: 0, jolt: 0, swingT: -1, kick: 0 };
+  return { kind, root, hips, torso, head, armA: arms[0], armB: arms[1], legA: legs[0], legB: legs[1], jige, tool, look, state: 'idle', t: R(0, 10), phase: R(0, 6), speed: 1, bowT: 0, bowLoop: true, bowCount: 0, jolt: 0, swingT: -1, kick: 0 };
 }
 // 몸짓
 function pose(p, dt) {
@@ -644,7 +696,7 @@ function updateMine(dt) {
     else { const st = Math.min(d, SPEED * dt), nx = p.x + dx / d * st, nz = p.z + dz / d * st; if (blocked(nx, nz)) { walkTarget = null; me.state = 'idle'; } else { p.x = nx; p.z = nz; me.state = 'walk'; me.speed = 1.05; me.root.rotation.y = angLerp(me.root.rotation.y, Math.atan2(dx, dz), 1 - Math.exp(-10 * dt)); } }
   }
   if (me.state === 'jegi') {
-    const kp = me.kick; if (kp < jegiPrev) { jegiCount++; showCount(`제기 ${jegiCount}개`); sfx.tick(); }
+    const kp = me.kick; if (kp < jegiPrev) { jegiCount++; showCount(`제기 ${jegiCount}개 · 엽전 +2`); sfx.tick(); earn(2); }
     jegiPrev = kp;
     const up = Math.sin(Math.min(1, kp / 1) * Math.PI); const fwd = new V3(Math.sin(me.root.rotation.y), 0, Math.cos(me.root.rotation.y));
     const base = me.root.position.clone().addScaledVector(fwd, .32); jegi.position.set(base.x - fwd.z * -.05, .45 + up * 1.7, base.z + fwd.x * -.05); jegi.rotation.y += dt * 6;
@@ -836,7 +888,7 @@ function stageInit() {
 function stageSize() { if (!ST) return; const w = app.clientWidth, h = app.clientHeight; ST.r.setSize(w, h, false); ST.c.aspect = w / h; ST.c.updateProjectionMatrix(); }
 function openStage(kind) {
   if (!ST) stageInit(); stKind = kind; autoOn = false; updateAuto(); app.classList.add('open'); stageSize();
-  ST.gj.visible = kind === 'gonjang'; ST.sg.visible = kind === 'seokgo';
+  ST.gj.visible = kind === 'gonjang'; ST.sg.visible = kind === 'seokgo'; applyLook(ST.victim); applyLook(ST.kneeler);
   if (kind === 'gonjang') { ST.c.fov = 44; ST.c.position.set(6.0, 4.6, 5.8); ST.c.lookAt(.05, .75, 0); $('stTitle').innerHTML = '곤장 맞기<small>포졸 둘이 번갈아 칩니다 · 아무 데나 누르세요</small>'; $('stU').textContent = '대'; }
   else { ST.c.fov = 44; ST.c.position.set(7.0, 3.7, 6.4); ST.c.lookAt(-.35, .65, -.7); $('stTitle').innerHTML = '석고대죄<small>궁 앞 거적 위에서 큰절 · 누를 때마다 한 번</small>'; $('stU').textContent = '번'; }
   ST.c.updateProjectionMatrix(); updateStageText();
@@ -857,7 +909,7 @@ function project(v) { const p = v.clone().project(ST.c); const r = app.getBoundi
 function fxRing(x, y) { const d = document.createElement('div'); d.className = 'ring'; d.style.left = x + 'px'; d.style.top = y + 'px'; $('stage').appendChild(d); setTimeout(() => d.remove(), 700); }
 function bubble(x, y, text, long) { const d = document.createElement('div'); d.className = 'bubble' + (long ? ' long' : ''); d.textContent = text; d.style.left = x + 'px'; d.style.top = y + 'px'; $('stage').appendChild(d); setTimeout(() => d.remove(), long ? 2100 : 1000); }
 function onGonjangHit() {
-  ST.count.gonjang++; setHP(hp - 4); ST.victim.jolt = 1; sfx.thwack(); setTimeout(() => sfx.ouch(), 90);
+  ST.count.gonjang++; setHP(hp - 4); earn(3); ST.victim.jolt = 1; sfx.thwack(); setTimeout(() => sfx.ouch(), 90);
   const [x, y] = project(new V3(-.45, 1.05, 0)); fxRing(x, y);
   const [hx, hy] = project(new V3(.75, 1.5, 0)); bubble(hx, hy, ['아이고!', '아얏!', '아이고 나 죽네!', '으악!'][ST.count.gonjang % 4]);
   updateStageText();
@@ -869,9 +921,92 @@ function updateStage(dt) {
   if (!stKind) return;
   if (autoOn) { autoT -= dt; if (stKind === 'gonjang' && autoT <= 0) { autoT = 1.15; gonjangSwing(); } if (stKind === 'seokgo' && ST.kneeler.state !== 'bow') seokgoBow(); }
   if (stKind === 'gonjang') { pose(ST.victim, dt); pose(ST.p1, dt); pose(ST.p2, dt); }
-  else { pose(ST.kneeler, dt); if (ST.kneeler.bowCount !== lastBowCount) { lastBowCount = ST.kneeler.bowCount; ST.count.seokgo = lastBowCount; updateStageText(); } }
+  else { pose(ST.kneeler, dt); if (ST.kneeler.bowCount !== lastBowCount) { lastBowCount = ST.kneeler.bowCount; ST.count.seokgo = lastBowCount; if (lastBowCount) earn(5); updateStageText(); } }
   ST.r.render(ST.s, ST.c);
 }
+
+/* ───────── 16-1. 상점 (게임 안 엽전으로 사는 옷·악세사리) ───────── */
+const CLOTHES = [
+  { id: 'tee', name: '흰티', slot: 'top', price: 100, color: '#ffffff', ic: 'tee', c: { top: 0xffffff } },
+  { id: 'jeans', name: '청바지', slot: 'bottom', price: 150, color: '#3d5f9e', ic: 'jeans', c: { bot: 0x3d5f9e } },
+  { id: 'skirt', name: '치마', slot: 'bottom', price: 150, color: '#d45c7a', ic: 'skirt', c: { skirt: 0xd45c7a, bot: SKIN } },
+  { id: 'dress', name: '원피스', slot: 'outfit', price: 250, color: '#f2c94c', ic: 'dress', c: { top: 0xf2c94c, arm: SKIN, bot: SKIN, skirt: 0xf2c94c, belt: 0xf2c94c } },
+  { id: 'hanbok', name: '한복', slot: 'outfit', price: 400, color: '#8fd3c1', ic: 'hanbok', c: { top: 0x8fd3c1, bot: 0x3a4f8a, belt: 0xd9485f } },
+  { id: 'suit', name: '정장', slot: 'outfit', price: 500, color: '#2b2f3a', ic: 'suit', c: { top: 0x2b2f3a, bot: 0x2b2f3a, shirt: true, tie: true, shoe: 0x1a1a1a, belt: 0x111111 } },
+  { id: 'swimM', name: '수영복(남자)', slot: 'outfit', price: 200, color: '#1e63e9', ic: 'trunks', c: { top: SKIN, bot: SKIN, trunks: 0x1e63e9, belt: SKIN, shoe: SKIN } },
+  { id: 'swimW', name: '수영복(여자)', slot: 'outfit', price: 200, color: '#e0405a', ic: 'swimsuit', c: { top: 0xe0405a, arm: SKIN, bot: SKIN, trunks: 0xe0405a, belt: 0xe0405a, shoe: SKIN } },
+  { id: 'jacket', name: '자켓', slot: 'top', price: 300, color: '#8a5a34', ic: 'jacket', c: { top: 0x8a5a34, shirt: true } },
+];
+const ACCS = [
+  { id: 'sunglasses', name: '선글라스', price: 120, color: '#222831', ic: 'glasses' },
+  { id: 'hat', name: '모자', price: 100, color: '#e3c27a', ic: 'hat' },
+  { id: 'watch', name: '시계', price: 300, color: '#dfe6ee', ic: 'watch' },
+  { id: 'necklace', name: '목걸이', price: 250, color: '#e2b13c', ic: 'necklace' },
+];
+const ICONS = {
+  tee: '<path d="M8.5 4L4 7l2 3 2-1v11h8V9l2 1 2-3-4.5-3c-1 1.6-3.5 1.6-4.5 0z"/>',
+  jacket: '<path d="M8.5 4L4 7l2 3 2-1v11h8V9l2 1 2-3-4.5-3c-1 1.6-3.5 1.6-4.5 0z"/><path d="M12 6v14M10 4l2 5 2-5" fill="none"/>',
+  jeans: '<path d="M7 3h10l1.2 18h-4.4L12 11l-1.8 10H5.8z"/>',
+  skirt: '<path d="M8 4h8l3.5 15h-15z"/>',
+  dress: '<path d="M9 3h6l-1 5 5.5 13h-15L10 8z"/>',
+  hanbok: '<path d="M8.5 3L4 6l2 3 2-1v4h8V8l2 1 2-3-4.5-3c-1 1.6-3.5 1.6-4.5 0z"/><path d="M7 13h10l2.5 8h-15z"/>',
+  suit: '<path d="M8.5 4L4 7l2 3 2-1v11h8V9l2 1 2-3-4.5-3c-1 1.6-3.5 1.6-4.5 0z"/><path d="M12 6l-1.2 2 1.2 7 1.2-7z" fill="#c0392b"/>',
+  trunks: '<path d="M5 7h14v4l-1 7h-5l-1-4-1 4H6l-1-7z"/>',
+  swimsuit: '<path d="M8 3v5c0 2 1 3 1 4l-2 8h10l-2-8c0-1 1-2 1-4V3l-2 4h-4z"/>',
+  glasses: '<circle cx="7" cy="12" r="3.6"/><circle cx="17" cy="12" r="3.6"/><path d="M10.6 12h2.8M3.4 11L2 8.5M20.6 11L22 8.5" fill="none"/>',
+  hat: '<ellipse cx="12" cy="16" rx="10" ry="3"/><path d="M6.5 16c0-7 11-7 11 0"/>',
+  watch: '<rect x="9" y="2" width="6" height="20" rx="2" fill="#2a2a2a"/><circle cx="12" cy="12" r="4.2"/><path d="M12 9.5V12l1.6 1" fill="none" stroke="#333"/>',
+  necklace: '<path d="M5 4c0 8 4 12 7 12s7-4 7-12" fill="none"/><circle cx="12" cy="18" r="2.3"/>',
+};
+const SHOP_KEY = 'gb3d_shop_v1';
+let SHOP = { coins: 1000, owned: [], eq: { top: null, bottom: null, outfit: null, acc: {} } };
+try { const d = JSON.parse(localStorage.getItem(SHOP_KEY) || 'null'); if (d && typeof d.coins === 'number') SHOP = { ...SHOP, ...d, eq: { ...SHOP.eq, ...(d.eq || {}), acc: { ...((d.eq || {}).acc || {}) } } }; } catch (e) { }
+const saveShop = () => { try { localStorage.setItem(SHOP_KEY, JSON.stringify(SHOP)); } catch (e) { } };
+const won = n => n.toLocaleString('ko-KR') + '냥';
+function showCoins() { $('coins').textContent = '엽전 ' + won(SHOP.coins); $('shopCoins').textContent = won(SHOP.coins); }
+function earn(n) { SHOP.coins += n; saveShop(); showCoins(); }
+function lookColors() {
+  const c = { top: PLAYER_CLOTHES.top, arm: null, bot: PLAYER_CLOTHES.bot, shoe: PLAYER_CLOTHES.shoe, belt: PLAYER_CLOTHES.belt, skirt: null, trunks: null, shirt: false, tie: false };
+  const it = id => CLOTHES.find(x => x.id === id);
+  if (SHOP.eq.outfit) Object.assign(c, it(SHOP.eq.outfit).c);
+  else { if (SHOP.eq.top) Object.assign(c, it(SHOP.eq.top).c); if (SHOP.eq.bottom) Object.assign(c, it(SHOP.eq.bottom).c); }
+  return c;
+}
+function applyLook(p) {
+  const w = p && p.look; if (!w) return; const c = lookColors();
+  w.tMesh.material = M(c.top); w.armMeshes.forEach(m => m.material = M(c.arm ?? c.top)); w.legMeshes.forEach(m => m.material = M(c.bot)); w.shoeMeshes.forEach(m => m.material = M(c.shoe)); w.beltMesh.material = M(c.belt);
+  w.skirt.visible = !!c.skirt; if (c.skirt) w.skirt.material = M(c.skirt);
+  w.trunks.visible = !!c.trunks; if (c.trunks) w.trunks.material = M(c.trunks);
+  w.shirt.visible = !!c.shirt; w.tie.visible = !!c.tie;
+  for (const a of ACCS) w.acc[a.id].visible = !!SHOP.eq.acc[a.id];
+}
+function isWorn(item, acc) { return acc ? !!SHOP.eq.acc[item.id] : (SHOP.eq[item.slot] === item.id); }
+let shopTab = 'c';
+function renderShop() {
+  const acc = shopTab === 'a', list = acc ? ACCS : CLOTHES;
+  $('tabC').classList.toggle('on', !acc); $('tabA').classList.toggle('on', acc); showCoins();
+  $('shopGrid').innerHTML = list.map(it => { const own = SHOP.owned.includes(it.id), worn = own && isWorn(it, acc);
+    return `<div class="it${worn ? ' worn' : ''}"><svg viewBox="0 0 24 24" style="fill:${it.color}">${ICONS[it.ic]}</svg><b>${it.name}</b><i>${own ? (worn ? '입는 중' : '가지고 있음') : won(it.price)}</i><button data-id="${it.id}" class="${own ? (worn ? 'off' : 'own') : ''}">${own ? (worn ? (acc ? '빼기' : '벗기') : (acc ? '하기' : '입기')) : '사기'}</button></div>`; }).join('');
+}
+function wear(it, acc) {
+  if (acc) SHOP.eq.acc[it.id] = !SHOP.eq.acc[it.id];
+  else if (SHOP.eq[it.slot] === it.id) SHOP.eq[it.slot] = null;
+  else { SHOP.eq[it.slot] = it.id; if (it.slot === 'outfit') { SHOP.eq.top = SHOP.eq.bottom = null; } else SHOP.eq.outfit = null; }
+  saveShop(); applyLook(me); if (ST) { applyLook(ST.victim); applyLook(ST.kneeler); } renderShop();
+}
+$('shopGrid').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]'); if (!b) return; const acc = shopTab === 'a'; const it = (acc ? ACCS : CLOTHES).find(x => x.id === b.dataset.id);
+  if (!SHOP.owned.includes(it.id)) {
+    if (SHOP.coins < it.price) { toast(`엽전이 ${won(it.price - SHOP.coins)} 모자라요 · 제기차기·석고대죄로 모아 보세요`, 2600); return; }
+    SHOP.coins -= it.price; SHOP.owned.push(it.id); sfx.tick(); toast(`${it.name}을(를) 샀어요! 바로 ${acc ? '착용' : '입었'}어요`, 1800);
+    if (!isWorn(it, acc)) wear(it, acc); else { saveShop(); renderShop(); }
+    return;
+  }
+  wear(it, acc);
+});
+$('tabC').onclick = () => { shopTab = 'c'; renderShop(); }; $('tabA').onclick = () => { shopTab = 'a'; renderShop(); };
+$('shopBtn').onclick = () => { const s = $('shopP'); const show = !s.classList.contains('show'); closePanels(); if (show) { renderShop(); s.classList.add('show'); } };
+applyLook(me); showCoins();
 
 /* ───────── 17. 함께 있는 느낌 (서버 자리) ─────────
    서버를 붙이면 crowd 대신 실제 사람 위치를 받아 움직이게 한다.
