@@ -50,6 +50,24 @@ svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap
 #moveP [data-z] em{font-style:normal;font-size:12px;font-weight:800;margin-top:4px;padding:3px 10px;border-radius:999px;background:#1E63E9}
 #moveP [data-z].on{border-color:#9cc0ff}
 #moveP [data-z].on em{background:rgba(255,255,255,.2)}
+#sandBtn{left:50%;bottom:calc(env(safe-area-inset-bottom) + 104px);transform:translateX(-50%);display:none;flex-direction:column;align-items:center;justify-content:center;min-width:190px;height:64px;padding:0 22px;border-radius:999px;background:#1E63E9;color:#fff;font-size:17px;font-weight:900;box-shadow:0 8px 24px rgba(11,61,145,.35);white-space:nowrap}
+#sandBtn.show{display:flex}
+#sandBtn small{font-size:12px;font-weight:700;opacity:.9}
+#sandBtn:active{transform:translateX(-50%) scale(.95)}
+#enter{position:absolute;inset:0;z-index:40;display:none;place-items:center;background:rgba(10,20,45,.5)}
+#enter.show{display:grid}
+#enter .card{width:84%;max-width:330px;border-radius:24px!important;padding:24px 20px 18px;text-align:center}
+#enter .t{font-size:13px;font-weight:700;color:#cfe0ff;margin-bottom:8px}
+#enter .q{font-size:19px;font-weight:900;margin-bottom:14px}
+#enterName{width:100%;height:48px;border:0;border-radius:14px;padding:0 14px;font-size:17px;text-align:center;background:#fff;color:#14203a}
+#enter .gsel{display:flex;gap:10px;margin:12px 0 8px}
+#enter .gsel button{flex:1;height:46px;border-radius:14px;font-size:16px;font-weight:800;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3)}
+#enter .gsel button.on{background:#EAF1FF;color:#0B3D91;border-color:#fff}
+#enter .s{font-size:12px;opacity:.85;margin:6px 0 14px;line-height:1.45}
+#enter .btns{display:flex;gap:10px}
+#enter .btns button{flex:1;height:50px;border-radius:999px;font-size:17px;font-weight:900;background:#1E63E9}
+#enterNo{background:rgba(255,255,255,.18)!important}
+#app.open #sandBtn{opacity:0;pointer-events:none}
 #travelFade{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:linear-gradient(#4f86cf,#d9e4ec);color:#fff;font-size:15px;font-weight:800;opacity:0;transition:opacity .45s;pointer-events:none}
 #travelFade.on{opacity:1}
 #chatLog{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 152px);max-height:150px;display:none;flex-direction:column;padding:8px 12px;border-radius:18px!important}
@@ -115,6 +133,9 @@ svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap
 .it button.off{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.4)}
 #shopP .note{font-size:11.5px;opacity:.8;margin-top:10px;text-align:center;line-height:1.5}
 #hint{top:calc(env(safe-area-inset-top) + 192px);left:0;right:0;text-align:center;font-size:12px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55);pointer-events:none;padding:0 8%}
+.bt.bz{display:none}
+#app.busan .bt.sz{display:none}
+#app.busan .bt.bz{display:flex}
 #bottom{bottom:calc(env(safe-area-inset-bottom) + 14px);left:10px;right:10px;height:76px;display:flex;padding:6px}
 .bt{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.3);border-radius:999px;white-space:nowrap}
 .bt svg{width:24px;height:24px;position:relative}
@@ -202,10 +223,14 @@ select option{color:#222}
   <div id="toast" class="ui dark"></div>
 
   <div id="bottom" class="ui glass">
-    <button class="bt" data-m="gonjang"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l6-6"/><rect x="10.2" y="2.6" width="5.6" height="12" rx="1.6" transform="rotate(45 13 8.6)"/></svg><span>곤장맞기</span></button>
-    <button class="bt" data-m="seokgo"><svg viewBox="0 0 24 24"><path d="M3 19.5h18M5 17h14"/><circle cx="7" cy="12.2" r="1.9"/><path d="M9.3 12.6c2.8-2 5.7-2 7.7.8l1.2 3.4"/></svg><span>석고대죄</span></button>
-    <button class="bt" data-m="jegi"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="18" rx="3.4" ry="1.4"/><path d="M12 17c-1-4-3.8-7-6-9M12 17V5.5M12 17c1-4 3.8-7 6-9"/></svg><span>제기차기</span></button>
-    <button class="bt" data-m="swing"><svg viewBox="0 0 24 24"><path d="M4 21L7.5 3h9L20 21M9.5 3v11M14.5 3v11M8.5 14h7"/></svg><span>그네타기</span></button>
+    <button class="bt sz" data-m="gonjang"><svg viewBox="0 0 24 24"><path d="M4.5 19.5l6-6"/><rect x="10.2" y="2.6" width="5.6" height="12" rx="1.6" transform="rotate(45 13 8.6)"/></svg><span>곤장맞기</span></button>
+    <button class="bt sz" data-m="seokgo"><svg viewBox="0 0 24 24"><path d="M3 19.5h18M5 17h14"/><circle cx="7" cy="12.2" r="1.9"/><path d="M9.3 12.6c2.8-2 5.7-2 7.7.8l1.2 3.4"/></svg><span>석고대죄</span></button>
+    <button class="bt sz" data-m="jegi"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="18" rx="3.4" ry="1.4"/><path d="M12 17c-1-4-3.8-7-6-9M12 17V5.5M12 17c1-4 3.8-7 6-9"/></svg><span>제기차기</span></button>
+    <button class="bt bz" data-m="tan"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="3.6"/><path d="M12 2.5v1.7M12 15.8v1.7M4.5 10h1.7M17.8 10h1.7M6.7 4.7l1.2 1.2M16.1 14.1l1.2 1.2M6.7 15.3l1.2-1.2M16.1 5.9l1.2-1.2M3 21h18"/></svg><span>태닝</span></button>
+    <button class="bt bz" data-m="swim"><svg viewBox="0 0 24 24"><circle cx="15.5" cy="6" r="2"/><path d="M5 12.5l4.5-3.5 3.5 2.5 2.5-2M2.5 16.5c2 0 2-1.4 4-1.4s2 1.4 4 1.4 2-1.4 4-1.4 2 1.4 4 1.4 2-1.4 3-1.4M2.5 20.5c2 0 2-1.4 4-1.4s2 1.4 4 1.4 2-1.4 4-1.4 2 1.4 4 1.4 2-1.4 3-1.4"/></svg><span>수영</span></button>
+    <button class="bt bz" data-m="sand"><svg viewBox="0 0 24 24"><path d="M3 20.5h18M5 20.5v-8h2.5v2H10V9h1V6.5h2V9h1v5.5h2.5v-2H19v8M11.5 20.5v-3h1v3M12 6.5V3l2.5 1-2.5 1"/></svg><span>모래성</span></button>
+    <button class="bt bz" data-m="boat"><svg viewBox="0 0 24 24"><path d="M3.5 12.5c2.5 4.5 12 5 17-2.5-.9-.9-2-.8-2.8.2-3.3 4-9.2 4.4-12.6 1.9zM2.5 19.5c2 0 2-1.4 4-1.4s2 1.4 4 1.4 2-1.4 4-1.4 2 1.4 4 1.4 2-1.4 3-1.4"/></svg><span>바나나보트</span></button>
+    <button class="bt sz" data-m="swing"><svg viewBox="0 0 24 24"><path d="M4 21L7.5 3h9L20 21M9.5 3v11M14.5 3v11M8.5 14h7"/></svg><span>그네타기</span></button>
     <button class="bt" id="bMusic"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>배경음악</span></button>
   </div>
 
@@ -265,6 +290,8 @@ select option{color:#222}
 
   <div id="ask"><div class="card dark" role="dialog" aria-modal="true" aria-labelledby="askQ"><div class="t">운명전 · 운명노트</div><div class="q" id="askQ">사주 보러 이동하시겠습니까?</div><div class="s">운명노트 사주 사이트로 넘어가요</div><div class="btns"><button id="askNo">아니오</button><button id="askYes">예</button></div></div></div>
 
+  <button id="sandBtn" class="ui" type="button">모래 토닥토닥<small id="sandN">0 / 60</small></button>
+  <div id="enter"><form class="card dark" id="enterBox" role="dialog" aria-modal="true" aria-labelledby="enterQ" autocomplete="off"><div class="t">경복궁 마당 · 입장</div><div class="q" id="enterQ">어떤 이름으로 들어갈까요?</div><input id="enterName" maxlength="10" placeholder="닉네임 (10자까지)" enterkeyhint="done"><div class="gsel"><button type="button" data-g="m" class="on">남자</button><button type="button" data-g="f">여자</button></div><div class="s">닉네임은 헌팅존 대화에서 다른 손님에게 보여요</div><div class="btns"><button type="button" id="enterNo">취소</button><button type="submit" id="enterGo">입장하기</button></div></form></div>
   <div id="chatLog" class="ui dark"><div class="hd"><span id="chatWho">헌팅존</span><i id="chatState"></i></div><div id="chatLines"></div></div>
   <form id="chatBar" class="ui dark" autocomplete="off"><button type="button" id="chatName">이름</button><input id="chatIn" maxlength="60" placeholder="헌팅존 대화 · 말을 써 보세요" enterkeyhint="send"><button id="chatSend" type="submit">보내기</button></form>
   <div id="give"><div class="card dark" role="dialog" aria-modal="true" aria-labelledby="giveQ"><div class="t" id="giveT">헌금</div><div class="q" id="giveQ">얼마를 넣을까요?</div><div class="s" id="giveS"></div><div class="amt"><button data-a="-100">−100</button><input id="giveN" type="number" inputmode="numeric" min="100" step="100" value="100" aria-label="헌금할 엽전"><button data-a="100">+100</button></div><div class="quick"><button data-q="100">100</button><button data-q="500">500</button><button data-q="1000">1,000</button><button data-q="all">전부</button></div><div class="btns"><button id="giveNo">그만두기</button><button id="giveYes">헌금하기</button></div><div class="tot" id="giveTot"></div></div></div>
@@ -679,7 +706,9 @@ function person(kind, o = {}) {
   part(head, GEO.head, SKIN, 0, 0, 0, true);
   for (const s of [-1, 1]) part(head, GEO.eye, 0x1a1410, s * .1, .02, .275);
   const cap = part(head, GEO.hairCap, HAIR, 0, 0, 0); cap.rotation.x = -.32;
-  if (kind === 'player') { part(head, GEO.band, 0x111111, 0, .1, -.01).rotation.x = -.12; part(head, GEO.knot, HAIR, 0, .34, -.05); part(head, GEO.pin, 0xe8e2d0, 0, .37, -.05).rotation.z = Math.PI / 2; }
+  let hairSets = null;
+  if (kind === 'player') { const hm = [part(head, GEO.band, 0x111111, 0, .1, -.01), part(head, GEO.knot, HAIR, 0, .34, -.05), part(head, GEO.pin, 0xe8e2d0, 0, .37, -.05)]; hm[0].rotation.x = -.12; hm[2].rotation.z = Math.PI / 2;
+    const hf = [part(head, GEO.bun, HAIR, 0, -.02, -.31), part(head, box(.56, .5, .14), HAIR, 0, -.16, -.22), part(head, GEO.pin, 0xe86a9a, 0, -.02, -.34)]; hf[2].rotation.z = Math.PI / 2; hf.forEach(m => m.visible = false); hairSets = { m: hm, f: hf }; }
   else if (kind === 'man') { part(head, GEO.brim, 0x161616, 0, .2, 0, true); part(head, GEO.crown, 0x161616, 0, .33, 0); }
   else if (kind === 'woman') { part(head, GEO.bun, HAIR, 0, -.06, -.3); part(head, GEO.pin, 0xd9b44a, 0, -.06, -.33).rotation.z = Math.PI / 2; }
   else if (kind === 'pojol') { part(head, GEO.brim, 0x141414, 0, .19, 0, true); part(head, GEO.jCrown, 0x1d1d1d, 0, .19, 0); part(head, GEO.tassel, 0xd23a2a, 0, .46, 0); }
@@ -701,7 +730,7 @@ function person(kind, o = {}) {
   let tool = null;
   if (o.spear) { tool = new THREE.Group(); tool.position.set(0, -.36, .02); arms[0].add(tool); tool.rotation.x = .35; part(tool, GEO.shaft, 0x6b4a2e, 0, .6, 0); part(tool, GEO.tip, 0xcfd3d8, 0, 1.82, 0); part(tool, GEO.tassel, 0xd23a2a, 0, 1.6, 0).scale.set(.7, .6, .7); }
   if (o.paddle) { tool = new THREE.Group(); tool.position.set(0, -.36, 0); arms[0].add(tool); part(tool, GEO.handle, 0x6b4a2e, 0, -.15, 0); const pd = part(tool, GEO.paddle, 0xa87a48, 0, -.95, 0, true); pd.scale.set(1, 1, 1); }
-  return { kind, root, hips, torso, head, armA: arms[0], armB: arms[1], legA: legs[0], legB: legs[1], jige, tool, look, state: 'idle', t: R(0, 10), phase: R(0, 6), speed: 1, bowT: 0, bowLoop: true, bowCount: 0, jolt: 0, swingT: -1, kick: 0 };
+  return { kind, hairSets, root, hips, torso, head, armA: arms[0], armB: arms[1], legA: legs[0], legB: legs[1], jige, tool, look, state: 'idle', t: R(0, 10), phase: R(0, 6), speed: 1, bowT: 0, bowLoop: true, bowCount: 0, jolt: 0, swingT: -1, kick: 0 };
 }
 // 몸짓
 function pose(p, dt) {
@@ -724,6 +753,8 @@ function pose(p, dt) {
     case 'raise': aA = -2.45; aAz = .05; break; // 포졸 곤장 들고 서기
     case 'patrol': { p.phase += dt * p.speed * 4.4; const s = Math.sin(p.phase); lA = s * .55; lB = -s * .55; aB = s * .5; aA = -.25; hipY = .5 + Math.abs(Math.cos(p.phase)) * .045; break; }
     case 'swim': { p.phase += dt * 2.4; aA = -2.6 + .9 * Math.sin(p.phase); aB = -2.6 + .9 * Math.sin(p.phase + Math.PI); aAz = .25; aBz = -.25; lA = .3 * Math.sin(p.phase * 2); lB = -lA; break; }
+    case 'dig': { p.pat = Math.max(0, (p.pat || 0) - dt * 3.5); const v = Math.sin(p.pat * Math.PI); hipY = .19; hipZ = -.12; lA = lB = 1.45; tX = .45 + .15 * v; headX = .25; aA = aB = -1.05 + .6 * v; aAz = -.15; aBz = .15; break; }
+    case 'ride': { const b = Math.sin(p.t * 5.2) * .03; hipY = .5 + b; lA = lB = -1.3; aA = aB = -.95; aAz = -.22; aBz = .22; tX = .12; headX = -.05; break; }
     case 'sit': { p.nodT = Math.max(0, (p.nodT || 0) - dt); const n = p.nodT > 0 ? Math.sin((1 - p.nodT / 1.4) * Math.PI) : 0; hipY = .15; lA = lB = -1.5; tX = .16 + .5 * n; headX = .28 + .15 * n; aA = -.85 + .3 * n; aB = -.2; aAz = .12; aBz = -.12; break; }
     case 'guard': aA = -.25; hipY = .5 + Math.sin(p.t * 2) * .005; break;
   }
@@ -1055,7 +1086,7 @@ function tapGround(cx, cy) {
   walkTo(hit);
 }
 function walkTo(v) {
-  if (mode === 'jegi' || mode === 'swing') setMode(null);
+  if (mode === 'jegi' || mode === 'swing' || BEACH_MODES.includes(mode)) setMode(null);
   const t = freeSpot(v.clone()); spawnRing(t); walkTarget = t; walkNext = []; sfx.tap(); hideHintSoon();
   const p = me.root.position, gz = 16;
   if (zone === 'seoul' && (p.z < gz) !== (t.z < gz)) { // 담장 너머면 문을 지나서 가요
@@ -1146,11 +1177,13 @@ function closePanels() { document.querySelectorAll('.panel').forEach(p => p.clas
 function setMode(m) {
   if (m === 'swing' && zone === 'busan') { toast('그네는 경복궁에 있어요 · 「이동」으로 가 보세요', 2000); return; }
   if (m === mode) m = null;
-  if (mode === 'jegi') stopJegi(); if (mode === 'swing') stopSwing(); if (mode === 'gonjang' || mode === 'seokgo') closeStage();
+  if (BEACH_MODES.includes(m) && zone !== 'busan') return;
+  if (mode === 'jegi') stopJegi(); if (mode === 'swing') stopSwing(); if (mode === 'gonjang' || mode === 'seokgo') closeStage(); if (BEACH_MODES.includes(mode)) stopBeach(mode);
   mode = m;
   document.querySelectorAll('.bt[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
   if (m === 'jegi') startJegi();
   if (m === 'swing') { startSwing(); }
+  if (m === 'tan') startTan(); if (m === 'swim') startSwim(); if (m === 'sand') startSand(); if (m === 'boat') startBoat();
   if (m === 'gonjang' || m === 'seokgo') openStage(m);
 }
 document.querySelectorAll('.bt[data-m]').forEach(b => b.addEventListener('click', () => { closePanels(); setMode(b.dataset.m); }));
@@ -1431,6 +1464,117 @@ async function claimPending(tries = 1) {
 }
 { const q = new URLSearchParams(location.search); const back = q.get('charge'); if (back) { history.replaceState(null, '', location.pathname); toast('결제를 확인하고 있어요…', 2500); } claimPending(back ? 6 : 1); }
 
+/* ───────── 16-3b. 해운대 놀이 (태닝 · 수영 · 모래성 · 바나나보트) ───────── */
+const BEACH_MODES = ['tan', 'swim', 'sand', 'boat'];
+const BEACH = { mat: { x: -5, z: -7 }, sand: { x: -3, z: -12 }, taps: 0, done: false, swimDir: 1, swimD: 0, swimHP: 0, tanHP: 0, boatT: 0, lap: 0, pieces: [], castle: null, banana: null, jet: null, rope: null, riders: [] };
+let tan = 0; try { tan = clamp(Number(localStorage.getItem('gb3d_tan')) || 0, 0, 1); } catch (e) { }
+// 내 피부만 따로 (태닝하면 내 피부만 그을려요)
+const meSkin = M(SKIN).clone(); me.root.traverse(o => { if (o.isMesh && o.material === M(SKIN)) o.material = meSkin; });
+const TAN_C = new THREE.Color(0xa8714a), SKIN_C = new THREE.Color(SKIN);
+const applyTan = () => meSkin.color.copy(SKIN_C).lerp(TAN_C, tan);
+applyTan();
+{ // 내 돗자리 · 파라솔 (태닝하는 곳)
+  const g = new THREE.Group(); g.position.set(BX + BEACH.mat.x, 0, BEACH.mat.z); busan.root.add(g);
+  mk(g, box(1.8, .03, 2.4), 0x0B3D91, 0, .015, 0); for (let k = -1; k <= 1; k++) mk(g, box(.2, .035, 2.4), 0xffffff, k * .58, .017, 0);
+  mk(g, cyl(.035, .035, 2.6, 6), 0xeeeeee, 1.2, 1.3, -.6);
+  mk(g, new THREE.ConeGeometry(1.7, .6, 12), 0xffd54a, 1.2, 2.55, -.6); mk(g, new THREE.ConeGeometry(1.0, .4, 12), 0xffffff, 1.2, 2.74, -.6);
+  mk(g, box(.5, .07, .32), 0xffffff, 0, .05, -.95); // 베개
+}
+{ // 모래성 (누를 때마다 한 조각씩 생겨요)
+  const g = new THREE.Group(); g.position.set(BX + BEACH.sand.x, 0, BEACH.sand.z - 1.25); busan.root.add(g); BEACH.castle = g;
+  const SA = 0xdcc08a, SB = 0xcfae72, SC = 0xe6cf9c; const P = [];
+  const st = (...ms) => { ms.forEach(m => { m.visible = false; m.castShadow = true; }); P.push(ms); };
+  st(mk(g, cyl(1.0, 1.15, .22, 20), SA, 0, .11, 0));
+  st(mk(g, box(1.3, .36, 1.3), SB, 0, .4, 0));
+  for (const [x, z] of [[-.55, .55], [.55, .55], [-.55, -.55], [.55, -.55]]) st(mk(g, cyl(.17, .2, .8, 12), SC, x, .62, z));
+  st(mk(g, box(.62, .55, .62), SA, 0, .85, 0));
+  st(mk(g, cyl(.2, .23, .38, 12), SC, 0, 1.3, 0));
+  st(...[[-.55, .55], [.55, .55], [-.55, -.55], [.55, -.55]].map(([x, z]) => mk(g, new THREE.ConeGeometry(.21, .28, 10), SB, x, 1.16, z)));
+  st(mk(g, box(.3, .3, .05), 0x8a6a3a, 0, .37, .66), mk(g, cyl(.15, .15, .05, 12, 1), 0x8a6a3a, 0, .52, .66, Math.PI / 2));
+  st(...Array.from({ length: 9 }, (_, i) => { const a = i / 9 * Math.PI * 2; return mk(g, new THREE.SphereGeometry(.06, 8, 6), i % 2 ? 0xffffff : 0xf6b6c8, Math.cos(a) * 1.05, .2, Math.sin(a) * 1.05); }));
+  st(mk(g, cyl(.012, .012, .6, 5), 0x6b4a2e, 0, 1.75, 0), mk(g, box(.3, .18, .01), 0x1E63E9, .15, 1.95, 0));
+  BEACH.pieces = P;
+}
+const SAND_STEP = 5, SAND_MAX = () => BEACH.pieces.length * SAND_STEP;
+function sandShow() { const n = Math.floor(BEACH.taps / SAND_STEP); BEACH.pieces.forEach((ms, i) => ms.forEach(m => m.visible = i < n)); }
+{ // 바나나보트 + 끄는 보트 (바다를 크게 돌아요)
+  const ban = new THREE.Group(); busan.root.add(ban); BEACH.banana = ban;
+  const tube = mk(ban, new THREE.CapsuleGeometry(.34, 3.0, 6, 14), 0xf5d020, 0, 0, 0, Math.PI / 2); tube.castShadow = true;
+  mk(ban, new THREE.ConeGeometry(.22, .5, 12), 0x7aa02a, 0, .12, 1.95, Math.PI / 2 - .5);
+  for (const s of [-1, 1]) mk(ban, new THREE.CapsuleGeometry(.17, 2.4, 4, 10), 0xf2c200, s * .52, -.12, -.1, Math.PI / 2);
+  for (const z of [1.25, .35, -.55]) mk(ban, box(.5, .06, .06), 0x222222, 0, .4, z + .3);
+  const jet = new THREE.Group(); busan.root.add(jet); BEACH.jet = jet;
+  mk(jet, box(1.1, .42, 2.4), 0xffffff, 0, .05, 0).castShadow = true; mk(jet, new THREE.ConeGeometry(.55, .9, 4), 0xffffff, 0, .05, 1.6, Math.PI / 2, Math.PI / 4);
+  mk(jet, box(1.12, .1, 2.42), 0x1E63E9, 0, -.1, 0); mk(jet, box(.8, .35, .05), 0x9fd0ff, 0, .45, .7, -.4);
+  const drv = person('staff', { top: 0xf08a24, bot: 0x1E63E9, arm: SKIN, belt: 0x1E63E9, shoe: SKIN }); drv.state = 'ride'; drv.root.position.set(0, -.1, -.2); jet.add(drv.root); BEACH.riders.push(drv);
+  const rope = new THREE.Mesh(box(.035, .035, 1), M(0xffffff)); busan.root.add(rope); BEACH.rope = rope;
+  const wake = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 5), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .45, depthWrite: false })); wake.rotation.x = -Math.PI / 2; wake.position.set(0, -.12, -3.4); jet.add(wake);
+  [[0xe0405a, 'woman', true, 1.25], [0x2f7d5b, 'staff', false, .35]].forEach(([c, kind, fem, z]) => { const p = swimLook(kind, c, fem); part(p.torso, box(.5, .4, .36), 0xf08a24, 0, .27, 0, true); p.state = 'ride'; p.root.position.set(0, -.13, z); ban.add(p.root); BEACH.riders.push(p); });
+}
+const BOAT = { cx: 0, cz: -42, rx: 24, rz: 9.5 };
+const boatAt = th => new V3(BX + BOAT.cx + BOAT.rx * Math.cos(th), 0, BOAT.cz + BOAT.rz * Math.sin(th));
+const boatHead = th => Math.atan2(-BOAT.rx * Math.sin(th), BOAT.rz * Math.cos(th));
+function updateBoat(dt) {
+  const t = elapsed, prev = BEACH.boatT; BEACH.boatT += dt * .2;
+  const th = BEACH.boatT, thB = th - .2, jp = boatAt(th), bp = boatAt(thB);
+  BEACH.jet.position.set(jp.x, .3 + Math.sin(t * 3.1) * .05, jp.z); BEACH.jet.rotation.set(Math.sin(t * 2.3) * .04, boatHead(th), -.12);
+  BEACH.banana.position.set(bp.x, .38 + Math.sin(t * 2.6 + 1) * .08, bp.z); BEACH.banana.rotation.set(Math.sin(t * 2.0) * .05, boatHead(thB), -.1 + Math.sin(t * 1.7) * .06);
+  const a = new V3(0, .1, -1.2).applyMatrix4(BEACH.jet.matrixWorld), b = new V3(0, .1, 2.1).applyMatrix4(BEACH.banana.matrixWorld);
+  BEACH.rope.position.copy(a).add(b).multiplyScalar(.5); BEACH.rope.scale.z = a.distanceTo(b); BEACH.rope.lookAt(b);
+  for (const p of BEACH.riders) pose(p, dt);
+  if (Math.floor(th / (Math.PI * 2)) > Math.floor(prev / (Math.PI * 2))) { // 한 바퀴
+    const r = BEACH.riders[1], v = r.root.getWorldPosition(new V3()); v.y = 2.4; if (zone === 'busan' && mode === 'boat') { BEACH.lap++; setHP(hp + 5); showCount(`바나나보트 ${BEACH.lap}바퀴 · 체력 +5 · 땅을 누르면 내려요`); worldBubble(v, '꺄아~ 신나요!'); sfx.tick(); }
+  }
+}
+// 놀이 시작 · 끝
+function startTan() {
+  walkTarget = null; walkNext = []; me.root.position.set(BX + BEACH.mat.x, .3, BEACH.mat.z + .85); me.root.rotation.set(-Math.PI / 2, 0, 0); me.state = 'lie'; me.jolt = 0; BEACH.tanHP = 0;
+  if (me.nameTag) me.nameTag.visible = false; cam.tPitch = .75; cam.tDist = 6.5; showCount(`태닝 ${Math.round(tan * 100)}% · 땅을 누르면 일어나요`);
+}
+function startSwim() {
+  walkTarget = null; walkNext = []; const lx = clamp(me.root.position.x - BX, -28, 28); me.root.position.set(BX + lx, -.85, -24); me.root.rotation.set(0, Math.PI / 2, 0); me.state = 'swim'; BEACH.swimDir = 1; BEACH.swimD = 0; BEACH.swimHP = 0;
+  cam.tPitch = .42; cam.tDist = 7.5; showCount('수영 0m · 땅을 누르면 나와요');
+}
+function startSand() {
+  walkTarget = null; walkNext = []; me.root.position.set(BX + BEACH.sand.x, 0, BEACH.sand.z); me.root.rotation.set(0, Math.PI, 0); me.state = 'dig'; me.pat = 0;
+  if (BEACH.done) { BEACH.taps = 0; BEACH.done = false; sandShow(); }
+  cam.tYaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)) + 1.05; cam.tPitch = .55; cam.tDist = 6; $('sandBtn').classList.add('show'); sandCount();
+}
+function startBoat() {
+  walkTarget = null; walkNext = []; scene.remove(me.root); BEACH.banana.add(me.root); me.root.position.set(0, -.13, -.55); me.root.rotation.set(0, 0, 0); me.state = 'ride'; BEACH.lap = 0;
+  if (me.nameTag) me.nameTag.visible = false; cam.tPitch = .38; cam.tDist = 11; showCount('바나나보트 타는 중 · 땅을 누르면 내려요');
+}
+function stopBeach(m) {
+  if (m === 'boat' && me.root.parent === BEACH.banana) { const v = me.root.getWorldPosition(new V3()); BEACH.banana.remove(me.root); scene.add(me.root); me.root.position.set(clamp(v.x, BX - 30, BX + 30), 0, -16); toast('해변으로 돌아왔어요', 1400); }
+  else if (m === 'swim') me.root.position.set(me.root.position.x, 0, -17);
+  else if (m === 'tan') { me.root.position.set(BX + BEACH.mat.x - 1.4, 0, BEACH.mat.z); try { localStorage.setItem('gb3d_tan', tan.toFixed(3)); } catch (e) { } }
+  else me.root.position.y = 0;
+  me.root.rotation.set(0, m === 'swim' ? 0 : Math.PI, 0); me.state = 'idle'; if (me.nameTag) me.nameTag.visible = true;
+  $('sandBtn').classList.remove('show'); hideCount();
+}
+function sandCount() { $('sandN').textContent = BEACH.done ? '완성! 다시 만들기' : `${BEACH.taps} / ${SAND_MAX()}`; showCount(BEACH.done ? '모래성 완성! · 체력 +10' : `모래성 ${Math.floor(BEACH.taps / SAND_STEP)} / ${BEACH.pieces.length}단계 · 버튼을 계속 눌러요`); }
+$('sandBtn').addEventListener('click', () => {
+  if (mode !== 'sand') return;
+  if (BEACH.done) { BEACH.taps = 0; BEACH.done = false; sandShow(); sandCount(); return; }
+  BEACH.taps++; me.pat = 1; sfx.tick(); const before = BEACH.pieces.filter(ms => ms[0].visible).length; sandShow();
+  if (BEACH.pieces.filter(ms => ms[0].visible).length > before) sfx.tap();
+  if (BEACH.taps >= SAND_MAX()) { BEACH.done = true; setHP(hp + 10); const v = BEACH.castle.getWorldPosition(new V3()); v.y = 2.6; worldBubble(v, '모래성 완성!'); toast('멋진 모래성이 완성됐어요!', 2200); }
+  sandCount();
+});
+['pointerdown', 'pointerup'].forEach(ev => $('sandBtn').addEventListener(ev, e => e.stopPropagation()));
+function updateBeach(dt) {
+  if (zone !== 'busan') { if (tan > 0) { tan = Math.max(0, tan - dt / 900); applyTan(); } return; }
+  updateBoat(dt);
+  if (mode === 'tan') {
+    tan = Math.min(1, tan + dt / 90); applyTan(); BEACH.tanHP += dt; if (BEACH.tanHP >= 2) { BEACH.tanHP = 0; setHP(hp + 1); }
+    showCount(tan >= 1 ? '태닝 100% · 구릿빛 완성! · 땅을 누르면 일어나요' : `태닝 ${Math.round(tan * 100)}% · 땅을 누르면 일어나요`);
+  } else if (mode === 'swim') {
+    const p = me.root.position, lx = p.x - BX; p.x += BEACH.swimDir * dt * 1.1; if ((BEACH.swimDir > 0 && lx > 30) || (BEACH.swimDir < 0 && lx < -30)) BEACH.swimDir *= -1;
+    p.y = -.85 + Math.sin(elapsed * 1.6) * .06; me.root.rotation.y = angLerp(me.root.rotation.y, BEACH.swimDir > 0 ? Math.PI / 2 : -Math.PI / 2, 1 - Math.exp(-3 * dt));
+    BEACH.swimD += dt * 1.1; BEACH.swimHP += dt * 1.1; if (BEACH.swimHP >= 5) { BEACH.swimHP = 0; setHP(hp + 1); sfx.tick(); }
+    showCount(`수영 ${Math.floor(BEACH.swimD)}m · 땅을 누르면 나와요`);
+  }
+}
 /* ───────── 16-4. 이동 (서울 경복궁 ↔ 부산 해운대) ───────── */
 const ZONES = { seoul: { name: '경복궁', spawn: [0, 13.4] }, busan: { name: '부산 해운대', spawn: [BX + 3.5, -11] } };
 function goZone(z) {
@@ -1443,7 +1587,7 @@ function goZone(z) {
     zone = z; const zz = ZONES[z];
     me.root.position.set(zz.spawn[0], 0, zz.spawn[1]); me.root.rotation.y = Math.PI; me.state = 'idle';
     cam.focus.set(zz.spawn[0], 0, zz.spawn[1]); cam.yaw = cam.tYaw = 0; cam.pitch = cam.tPitch = .4; cam.dist = cam.tDist = 8.4;
-    seoulBaked.visible = z === 'seoul'; busan.root.visible = z === 'busan';
+    seoulBaked.visible = z === 'seoul'; busan.root.visible = z === 'busan'; app.classList.toggle('busan', z === 'busan');
     $('place').firstChild.textContent = zz.name + ' ';
     $('mapTitle').textContent = z === 'busan' ? '부산 해운대 지도' : '경복궁 · 광화문 거리 지도';
     if (z === 'busan') netConnect(); else netClose();
@@ -1468,7 +1612,7 @@ function netConnect() {
   if (NET.ws || zone !== 'busan') return; clearTimeout(NET.retry);
   let ws; try { ws = new WebSocket(NET.url); } catch (e) { return; }
   NET.ws = ws; chatState('대화 서버에 연결하는 중…');
-  ws.onopen = () => { NET.ok = true; const p = me.root.position; ws.send(JSON.stringify({ t: 'hi', name: myName(), eq: SHOP.eq, x: p.x, z: p.z, ry: me.root.rotation.y })); chatState(''); };
+  ws.onopen = () => { NET.ok = true; const p = me.root.position; ws.send(JSON.stringify({ t: 'hi', name: myName(), g: myGender(), eq: SHOP.eq, x: p.x, z: p.z, ry: me.root.rotation.y })); chatState(''); };
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (er) { return; } netMsg(m); };
   ws.onclose = () => { const was = NET.ws === ws; NET.ok = false; if (was) NET.ws = null; for (const id of [...NET.peers.keys()]) removePeer(id); if (was && zone === 'busan') { chatState('대화 서버와 연결이 끊겼어요 · 다시 연결하는 중…'); NET.retry = setTimeout(netConnect, 5000); } };
   ws.onerror = () => { };
@@ -1483,7 +1627,7 @@ function nameSprite(text) {
 function addPeer(o) {
   if (!o || o.id === NET.id || NET.peers.has(o.id)) return;
   const p = person('player', { ...PLAYER_CLOTHES }); const x = Number.isFinite(+o.x) ? +o.x : BX, z = Number.isFinite(+o.z) ? +o.z : 4;
-  p.root.position.set(x, 0, z); p.tx = x; p.tz = z; p.ry = +o.ry || 0; p.root.rotation.y = p.ry; applyLook(p, o.eq || {});
+  p.root.position.set(x, 0, z); p.tx = x; p.tz = z; p.ry = +o.ry || 0; p.root.rotation.y = p.ry; applyLook(p, o.eq || {}); setGender(p, o.g); p.bs = o.s || '';
   p.sprite = nameSprite(o.name || '손님'); p.sprite.position.y = 2.2; p.root.add(p.sprite); p.name = o.name || '손님';
   busan.root.add(p.root); NET.peers.set(o.id, p);
 }
@@ -1492,9 +1636,9 @@ function netMsg(m) {
   if (m.t === 'welcome') { NET.id = m.id; (m.peers || []).forEach(addPeer); (m.recent || []).forEach(c => chatLine(c.name, c.text, false)); chatPeople(); }
   else if (m.t === 'join') { addPeer(m); chatSys(`${m.name || '손님'}님이 들어왔어요`); chatPeople(); }
   else if (m.t === 'bye') { const p = NET.peers.get(m.id); if (p) chatSys(`${p.name}님이 나갔어요`); removePeer(m.id); chatPeople(); }
-  else if (m.t === 'pos') { const p = NET.peers.get(m.id); if (p) { p.tx = +m.x; p.tz = +m.z; p.ry = +m.ry; } }
+  else if (m.t === 'pos') { const p = NET.peers.get(m.id); if (p) { p.tx = +m.x; p.tz = +m.z; p.ry = +m.ry; p.bs = m.s || ''; } }
   else if (m.t === 'eq') { const p = NET.peers.get(m.id); if (p) applyLook(p, m.eq || {}); }
-  else if (m.t === 'name') { const p = NET.peers.get(m.id); if (p) { p.root.remove(p.sprite); p.sprite.material.map.dispose(); p.sprite = nameSprite(m.name); p.sprite.position.y = 2.2; p.root.add(p.sprite); p.name = m.name; } }
+  else if (m.t === 'name') { const p = NET.peers.get(m.id); if (p) { p.root.remove(p.sprite); p.sprite.material.map.dispose(); p.sprite = nameSprite(m.name); p.sprite.position.y = 2.2; p.root.add(p.sprite); p.name = m.name; setGender(p, m.g); } }
   else if (m.t === 'chat') {
     const mine = m.id === NET.id; chatLine(m.name, m.text, mine);
     const p = mine ? me : NET.peers.get(m.id); if (p && zone === 'busan') { const v = p.root.getWorldPosition(new V3()); v.y = 2.6; worldBubble(v, m.text); }
@@ -1506,10 +1650,13 @@ function updatePeers(dt) {
   if (zone !== 'busan') return;
   for (const p of NET.peers.values()) {
     const ps = p.root.position, dx = p.tx - ps.x, dz = p.tz - ps.z, d = Math.hypot(dx, dz);
+    p.root.visible = p.bs !== 'boat'; if (p.bs === 'boat') continue;
+    if (p.bs) { ps.x = p.tx; ps.z = p.tz; p.state = { tan: 'lie', swim: 'swim', sand: 'dig' }[p.bs]; ps.y = p.bs === 'swim' ? -.85 + Math.sin(elapsed * 1.6) * .06 : p.bs === 'tan' ? .3 : 0; if (p.bs === 'tan') p.root.rotation.set(-Math.PI / 2, 0, 0); else p.root.rotation.set(0, p.ry, 0); p.sprite.visible = p.bs !== 'tan'; pose(p, dt); continue; }
+    if (ps.y !== 0 || p.root.rotation.x !== 0) { ps.y = 0; p.root.rotation.x = 0; p.sprite.visible = true; }
     if (d > 10) { ps.x = p.tx; ps.z = p.tz; } else if (d > .05) { const st = Math.min(d, 3.0 * dt); ps.x += dx / d * st; ps.z += dz / d * st; }
     p.state = d > .08 ? 'walk' : 'idle'; p.speed = 1.05; p.root.rotation.y = angLerp(p.root.rotation.y, d > .08 ? Math.atan2(dx, dz) : p.ry, 1 - Math.exp(-8 * dt)); pose(p, dt);
   }
-  if (NET.ok) { NET.sendT -= dt; if (NET.sendT <= 0) { NET.sendT = .33; const p = me.root.position, s = `${p.x.toFixed(1)},${p.z.toFixed(1)},${me.root.rotation.y.toFixed(1)}`; if (s !== NET.last) { NET.last = s; netSend({ t: 'pos', x: +p.x.toFixed(2), z: +p.z.toFixed(2), ry: +me.root.rotation.y.toFixed(2) }); } } }
+  if (NET.ok) { NET.sendT -= dt; if (NET.sendT <= 0) { NET.sendT = .33; const p = me.root.getWorldPosition(new V3()), bs = BEACH_MODES.includes(mode) ? mode : '', s = `${p.x.toFixed(1)},${p.z.toFixed(1)},${me.root.rotation.y.toFixed(1)},${bs}`; if (s !== NET.last) { NET.last = s; netSend({ t: 'pos', x: +p.x.toFixed(2), z: +p.z.toFixed(2), ry: +me.root.rotation.y.toFixed(2), s: bs }); } } }
 }
 // 대화 화면 (헌팅존 안에 들어가면 보여요)
 let chatShown = null;
@@ -1525,7 +1672,7 @@ $('chatBar').addEventListener('submit', e => {
   if (!NET.ok) { toast('대화 서버에 연결하는 중이에요. 잠시 뒤 다시 보내 주세요', 2200); netConnect(); return; }
   netSend({ t: 'chat', text: t }); $('chatIn').value = '';
 });
-$('chatName').onclick = () => { const n = (prompt('헌팅존에서 쓸 이름 (10자까지)', myName()) || '').replace(/[<>]/g, '').trim().slice(0, 10); if (!n) return; try { localStorage.setItem('gb3d_name', n); } catch (e) { } netSend({ t: 'name', name: n }); toast(`이름을 「${n}」(으)로 바꿨어요`, 1600); };
+$('chatName').onclick = () => openEnter(true);
 ['pointerdown', 'pointerup', 'wheel'].forEach(ev => { $('chatBar').addEventListener(ev, e => e.stopPropagation()); $('chatLog').addEventListener(ev, e => e.stopPropagation()); });
 chatSys('헌팅존 대화방이에요. 서로 존중해 주세요. 전화번호·주소 같은 개인정보는 올리지 마세요.');
 
@@ -1541,6 +1688,32 @@ function drawMapB() {
   for (const pp of NET.peers.values()) { const [x, y] = toMap(pp.root.position.x, pp.root.position.z); mg.fillStyle = '#ff6b9a'; mg.beginPath(); mg.arc(x, y, 7, 0, 7); mg.fill(); }
   const wp = me.root.getWorldPosition(new V3()); const [x, y] = toMap(wp.x, wp.z); mg.fillStyle = '#1e63e9'; mg.strokeStyle = '#fff'; mg.lineWidth = 4; mg.beginPath(); mg.arc(x, y, 11, 0, 7); mg.fill(); mg.stroke();
 }
+
+/* ───────── 16-6. 처음 입장 (닉네임 · 성별) ───────── */
+function setGender(p, g) { if (!p || !p.hairSets) return; p.gender = g === 'f' ? 'f' : 'm'; p.hairSets.m.forEach(m => m.visible = p.gender === 'm'); p.hairSets.f.forEach(m => m.visible = p.gender === 'f'); }
+const myGender = () => { try { return localStorage.getItem('gb3d_gender') === 'f' ? 'f' : 'm'; } catch (e) { return 'm'; } };
+function setMyTag() { if (me.nameTag) { me.root.remove(me.nameTag); me.nameTag.material.map.dispose(); me.nameTag.material.dispose(); } me.nameTag = nameSprite(myName()); me.nameTag.position.y = 2.2; me.nameTag.visible = !(mode === 'tan' || mode === 'boat'); me.root.add(me.nameTag); }
+let enterG = 'm';
+function openEnter(edit) {
+  enterG = myGender(); let n = ''; try { n = localStorage.getItem('gb3d_name') || ''; } catch (e) { }
+  $('enterName').value = edit ? n : (/^손님\d{4}$/.test(n) ? '' : n);
+  $('enterQ').textContent = edit ? '이름과 성별을 바꿀까요?' : '어떤 이름으로 들어갈까요?'; $('enterGo').textContent = edit ? '바꾸기' : '입장하기';
+  $('enterNo').style.display = edit ? '' : 'none';
+  document.querySelectorAll('#enter [data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === enterG));
+  $('enter').classList.add('show'); setTimeout(() => $('enterName').focus(), 60);
+}
+document.querySelectorAll('#enter [data-g]').forEach(b => b.onclick = () => { enterG = b.dataset.g; document.querySelectorAll('#enter [data-g]').forEach(x => x.classList.toggle('on', x === b)); setGender(me, enterG); });
+$('enterNo').onclick = () => { $('enter').classList.remove('show'); setGender(me, myGender()); };
+$('enterBox').addEventListener('submit', e => {
+  e.preventDefault(); const n = $('enterName').value.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 10);
+  if (!n) { toast('닉네임을 써 주세요 (10자까지)', 1800); $('enterName').focus(); return; }
+  try { localStorage.setItem('gb3d_name', n); localStorage.setItem('gb3d_gender', enterG); } catch (er) { }
+  setGender(me, enterG); setMyTag(); applyLook(me); $('enter').classList.remove('show'); sfx.tap();
+  netSend({ t: 'name', name: n, g: enterG }); toast(`${n}님, 환영해요!`, 1600);
+});
+['pointerdown', 'pointerup', 'wheel'].forEach(ev => $('enter').addEventListener(ev, e => e.stopPropagation()));
+setGender(me, myGender()); setMyTag();
+{ let has = false; try { has = !!localStorage.getItem('gb3d_gender'); } catch (e) { } if (!has) openEnter(false); }
 
 /* ───────── 17. 함께 있는 느낌 (서버 자리) ─────────
    서버를 붙이면 crowd 대신 실제 사람 위치를 받아 움직이게 한다.
@@ -1566,7 +1739,7 @@ function tick(dt) {
   elapsed += dt;
   if (stKind) { updateStage(dt); if (hp < 100 && stKind !== 'gonjang') setHP(hp + dt * 2); return; } // 열린 화면 동안 마당은 멈춰 둔다
   if (hp < 100) setHP(hp + dt * 2.5);
-  updateMine(dt); updateNPC(dt); updateStreet(dt); updateBusan(dt); updatePeers(dt); updChatUI(); updateLanterns(elapsed); updateRings(dt);
+  updateMine(dt); updateNPC(dt); updateStreet(dt); updateBusan(dt); updateBeach(dt); updatePeers(dt); updChatUI(); updateLanterns(elapsed); updateRings(dt);
   me.root.getWorldPosition(wpos); if (me.state === 'swing') wpos.y = 0;
   cam.focus.x = damp(cam.focus.x, wpos.x, 5, dt); cam.focus.z = damp(cam.focus.z, wpos.z, 5, dt);
   cam.yaw = damp(cam.yaw, cam.tYaw, 8, dt); cam.pitch = damp(cam.pitch, cam.tPitch, 8, dt); cam.dist = damp(cam.dist, cam.tDist, 8, dt);
