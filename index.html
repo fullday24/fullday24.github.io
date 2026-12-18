@@ -331,7 +331,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-18-1600';
+window.BUILD = '2026-12-18-1615';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -815,10 +815,10 @@ function pose(p, dt) {
       else { aAz = .15 + 2.2 * s2; aBz = -.15 - 2.2 * s2; lAz = .25 * s2; }
       break; }
     case 'yaho': aA = aB = -2.25; aAz = -.6; aBz = .6; headX = -.38; tX = -.08; break;
-    case 'c_coffee': { const sp = p.sip || 0; hipY = .15; lA = lB = -1.5; aA = -.75 - 1.5 * sp; aAz = -.18 - .3 * sp; aB = -.85; aBz = .3; headX = .12 - .35 * sp; break; }
-    case 'c_read': hipY = .15; lA = lB = -1.5; aA = aB = -1.15; aAz = -.45; aBz = .45; headX = .42; break;
+    case 'c_coffee': { const sp = p.sip || 0; hipY = .15; lA = lB = -1.5; aA = -.95 - 1.3 * sp; aAz = .1 - .3 * sp; aB = -.85; aBz = .3; headX = .2 - .4 * sp; break; }
+    case 'c_read': hipY = .15; lA = lB = -1.5; aA = aB = -1.0; aAz = -.22; aBz = .22; headX = .5; tX = .12; break;
     case 'c_laptop': hipY = .15; lA = lB = -1.5; aA = -1.1 + .06 * Math.sin(p.t * 22); aB = -1.1 + .06 * Math.sin(p.t * 22 + 2); aAz = -.28; aBz = .28; headX = .22; tX = .08; break;
-    case 'c_study': hipY = .15; lA = lB = -1.5; aA = -1.05 + .05 * Math.sin(p.t * 9); aAz = -.4 + .05 * Math.cos(p.t * 9); aB = -.9; aBz = .25; headX = .45; tX = .18; break;
+    case 'c_study': hipY = .15; lA = lB = -1.5; aA = -1.0 + .05 * Math.sin(p.t * 9); aAz = -.1 + .05 * Math.cos(p.t * 9); aB = -.9; aBz = .25; headX = .5; tX = .18; break;
     case 'sit': { p.nodT = Math.max(0, (p.nodT || 0) - dt); const n = p.nodT > 0 ? Math.sin((1 - p.nodT / 1.4) * Math.PI) : 0; hipY = .15; lA = lB = -1.5; tX = .16 + .5 * n; headX = .28 + .15 * n; aA = -.85 + .3 * n; aB = -.2; aAz = .12; aBz = -.12; break; }
     case 'guard': aA = -.25; hipY = .5 + Math.sin(p.t * 2) * .005; break;
   }
@@ -1438,15 +1438,15 @@ function spdMul() { return mode === 'bike' ? 2.1 : mode === 'moto' ? 3.4 : 1; }
 const PLAY = { surf: null, sx: 0, rides: 0, cafe: null, cafeT: 0, cafeN: 0, props: {}, eatT: 0, eatN: 0, fruit: null, peelT: 0, hn: { t: 0, n: 0 }, hikeR: 0, top: false, gymT: 0, gymN: 0, yahoT: 0, prevState: 'idle' };
 { // 내 소품 (커피잔 · 책 · 노트북 · 공책과 펜 · 한라봉 · 자전거 · 오토바이 · 해녀 물안경 · 테왁)
   const P = PLAY.props;
-  P.cup = new THREE.Group(); mk(P.cup, cyl(.05, .042, .1, 12), 0xffffff, 0, 0, 0); mk(P.cup, cyl(.044, .044, .01, 12), 0x5a3a22, 0, .046, 0); mk(P.cup, new THREE.TorusGeometry(.025, .008, 6, 10), 0xffffff, .055, 0, 0, 0, 0, Math.PI / 2); P.cup.position.set(0, -.42, .04); me.armA.add(P.cup);
-  P.book = new THREE.Group(); P.book.position.set(0, .2, .36); P.book.rotation.x = -.85; me.torso.add(P.book); mk(P.book, box(.46, .3, .02), 0xc0392b, 0, 0, -.012);
+  P.cup = new THREE.Group(); mk(P.cup, cyl(.05, .042, .1, 12), 0xffffff, 0, 0, 0); mk(P.cup, cyl(.044, .044, .01, 12), 0x5a3a22, 0, .046, 0); mk(P.cup, new THREE.TorusGeometry(.025, .008, 6, 10), 0xffffff, .055, 0, 0, 0, 0, Math.PI / 2); P.cup.position.set(YX + SEAT.x + .2, .825, SEAT.z - .5); yang.root.add(P.cup); P.saucer = mk(yang.root, cyl(.09, .09, .012, 14), 0xffffff, YX + SEAT.x + .2, .78, SEAT.z - .5); P.saucer.visible = false;
+  P.book = new THREE.Group(); P.book.position.set(YX + SEAT.x, .86, SEAT.z - .52); P.book.rotation.x = -1.15; yang.root.add(P.book); mk(P.book, box(.46, .3, .02), 0xc0392b, 0, 0, -.012);
   for (const s of [-1, 1]) { const pg = mk(P.book, box(.21, .28, .012), 0xfbf6ea, s * .11, 0, 0); pg.rotation.y = s * -.18; } P.page = mk(P.book, box(.21, .28, .006), 0xfffdf6, .11, 0, .01);
   { const piv = new THREE.Group(); P.book.add(piv); P.book.remove(P.page); P.page.position.set(.11, 0, 0); piv.add(P.page); piv.position.z = .012; P.pagePiv = piv; }
   P.laptop = new THREE.Group(); P.laptop.position.set(YX + SEAT.x, .78, SEAT.z - .72); yang.root.add(P.laptop); mk(P.laptop, box(.44, .025, .3), 0xb8bec6, 0, 0, 0); { const s = mk(P.laptop, box(.44, .29, .015), 0xb8bec6, 0, .145, -.15, -.25); const sc2 = new THREE.Mesh(box(.4, .25, .005), new THREE.MeshLambertMaterial({ color: 0x9fd0ff, emissive: 0x5aa0ff, emissiveIntensity: .5 })); sc2.position.z = .01; s.add(sc2); }
   { const c = document.createElement('canvas'); c.width = 256; c.height = 320; const g = c.getContext('2d'); g.fillStyle = '#fffef8'; g.fillRect(0, 0, 256, 320); g.strokeStyle = '#c9d8f0'; g.lineWidth = 2; for (let y = 30; y < 320; y += 24) { g.beginPath(); g.moveTo(10, y); g.lineTo(246, y); g.stroke(); }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; P.noteCv = c; P.noteTex = t; P.noteLine = 0;
     P.note = new THREE.Mesh(new THREE.PlaneGeometry(.32, .4), new THREE.MeshLambertMaterial({ map: t })); P.note.rotation.x = -Math.PI / 2; P.note.position.set(YX + SEAT.x + .05, .775, SEAT.z - .72); yang.root.add(P.note); }
-  P.pen = mk(me.armA, cyl(.008, .008, .16, 6), 0x1E63E9, 0, -.42, .06, 1.2);
+  P.pen = new THREE.Group(); yang.root.add(P.pen); mk(P.pen, cyl(.012, .006, .2, 8), 0x1E63E9, 0, .1, 0); mk(P.pen, cyl(.004, .001, .02, 6), 0x222222, 0, -.005, 0); P.pen.rotation.set(.5, 0, -.45);
   P.fruit = new THREE.Group(); P.fruit.position.set(0, .12, .4); me.torso.add(P.fruit); P.fruitM = mk(P.fruit, new THREE.SphereGeometry(.13, 14, 12), 0xff8c1a, 0, 0, 0); P.fruitM.material = P.fruitM.material.clone(); mk(P.fruit, new THREE.SphereGeometry(.055, 8, 6), 0xff8c1a, 0, .13, 0); mk(P.fruit, box(.08, .01, .04), 0x2f8f3a, .04, .17, 0, 0, 0, .4);
   for (let i = 0; i < 8; i++) { const m = mk(jeju.root, box(.08, .02, .06), 0xff8c1a, 0, -5, 0); jeju.peel.push({ m, v: new V3(), on: false }); }
   RIDE.bike = new THREE.Group(); me.root.add(RIDE.bike); { const B = RIDE.bike, F = 0x1E63E9; RIDE.bw = [];
@@ -1462,16 +1462,16 @@ const PLAY = { surf: null, sx: 0, rides: 0, cafe: null, cafeT: 0, cafeN: 0, prop
 PLAY.surf = surfBoard(yang.root, 0x1E63E9); PLAY.surf.visible = false;
 const surfMe = { g: PLAY.surf, p: me, x: 0, X: YX, t: 0 };
 function sitAt(x, y, z, ry) { me.root.position.set(x, y, z); me.root.rotation.set(0, ry, 0); }
-function startSurf() { walkTarget = null; walkNext = []; surfMe.x = clamp(me.root.position.x - YX, -22, 22); surfMe.t = 0; PLAY.rides = 0; scene.remove(me.root); PLAY.surf.add(me.root); me.root.position.set(0, .04, 0); me.root.rotation.set(0, 0, 0); PLAY.surf.visible = true; if (me.nameTag) me.nameTag.visible = false; cam.tPitch = .38; cam.tDist = 9; showCount('서핑 · 바다로 노 저어 나가는 중'); }
+function startSurf() { if (hp < 15) { toast('체력이 모자라요 · 커피나 한라봉으로 체력을 채워 주세요', 2400); mode = null; document.querySelectorAll('.bt[data-m]').forEach(b => b.classList.remove('on')); return; } walkTarget = null; walkNext = []; PLAY.sp = new V3(clamp(me.root.position.x, YX - 22, YX + 22), 0, -21); PLAY.sry = Math.PI; PLAY.surfT = null; PLAY.leg = 0; PLAY.rides = 0; scene.remove(me.root); PLAY.surf.add(me.root); me.root.position.set(0, .04, 0); me.root.rotation.set(0, 0, 0); PLAY.surf.visible = true; if (me.nameTag) me.nameTag.visible = false; cam.tPitch = .38; cam.tDist = 9; showCount('서핑 · 바다를 누르면 그쪽으로 타고 가요 · 모래사장을 누르면 나와요'); }
 function stopSurf() { const v = me.root.getWorldPosition(new V3()); PLAY.surf.remove(me.root); scene.add(me.root); me.root.position.set(clamp(v.x, YX - 30, YX + 30), 0, -16); me.root.rotation.set(0, 0, 0); PLAY.surf.visible = false; }
 function startCafe(m) {
   walkTarget = null; walkNext = []; sitAt(YX + SEAT.x, .3, SEAT.z, Math.PI); me.state = 'c_' + m; PLAY.cafe = m; PLAY.cafeT = 0; PLAY.cafeN = 0; me.sip = 0;
-  const P = PLAY.props; P.cup.visible = m === 'coffee'; P.book.visible = m === 'read'; P.laptop.visible = m === 'laptop'; P.note.visible = P.pen.visible = m === 'study';
+  const P = PLAY.props; P.cup.visible = P.saucer.visible = m === 'coffee'; P.cup.position.set(YX + SEAT.x + .2, .825, SEAT.z - .5); P.book.visible = m === 'read'; P.laptop.visible = m === 'laptop'; P.note.visible = P.pen.visible = m === 'study';
   if (m === 'study') { const g = P.noteCv.getContext('2d'); g.fillStyle = '#fffef8'; g.fillRect(0, 0, 256, 320); g.strokeStyle = '#c9d8f0'; g.lineWidth = 2; for (let y = 30; y < 320; y += 24) { g.beginPath(); g.moveTo(10, y); g.lineTo(246, y); g.stroke(); } P.noteLine = 0; P.noteTex.needsUpdate = true; }
   cam.tYaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)) + .6; cam.tPitch = .32; cam.tDist = 4.6;
   showCount({ coffee: '커피 마시는 중 · 바다가 보여요', read: '책 읽는 중', laptop: '노트북 하는 중', study: '공부하는 중' }[m] + ' · 땅을 누르면 일어나요');
 }
-function stopCafe() { const P = PLAY.props; P.cup.visible = P.book.visible = P.laptop.visible = P.note.visible = P.pen.visible = false; sitAt(YX + SEAT.x, 0, SEAT.z + 1.2, Math.PI); PLAY.cafe = null; }
+function stopCafe() { const P = PLAY.props; P.cup.visible = P.saucer.visible = P.book.visible = P.laptop.visible = P.note.visible = P.pen.visible = false; sitAt(YX + SEAT.x, 0, SEAT.z + 1.2, Math.PI); PLAY.cafe = null; }
 function startEat() { walkTarget = null; walkNext = []; me.state = 'eat'; me.bite = 0; PLAY.eatT = 0; PLAY.eatN = 0; PLAY.peelT = 0; const P = PLAY.props; P.fruit.visible = true; P.fruit.scale.setScalar(1); P.fruitM.material.color.setHex(0xff8c1a); showCount('한라봉 껍질 까는 중'); }
 function stopEat() { PLAY.props.fruit.visible = false; me.root.position.y = 0; }
 function startRide(m) { walkTarget = null; walkNext = []; RIDE.bike.visible = m === 'bike'; RIDE.moto.visible = m === 'moto'; me.state = rideSt('idle'); me.mv = false; showCount(m === 'bike' ? '자전거 타는 중 · 땅을 누르면 달려가요 · 버튼을 다시 누르면 내려요' : '오토바이 타는 중 · 땅을 누르면 달려가요 · 버튼을 다시 누르면 내려요'); if (S.master && S.fx) sfx.tap(); }
@@ -1479,7 +1479,7 @@ function stopRide() { RIDE.bike.visible = RIDE.moto.visible = false; walkTarget 
 function suit(on) { const w = me.look; PLAY.props.mask.visible = on; PLAY.props.tewak.visible = on; if (!on) { applyLook(me); return; } const K = M(0x161616); w.tMesh.material = K; w.armMeshes.forEach(m => m.material = K); w.legMeshes.forEach(m => m.material = K); w.shoeMeshes.forEach(m => m.material = K); w.beltMesh.material = M(0xf08a24); w.skirt.visible = w.trunks.visible = w.shirt.visible = w.tie.visible = false; }
 function startHaenyeo() { walkTarget = null; walkNext = []; suit(true); PLAY.hn = { t: 0, n: 0, z: clamp(me.root.position.z, 10, 60) }; sitAt(JX - 33, -.85, PLAY.hn.z, -Math.PI / 2); me.state = 'swim'; cam.tPitch = .45; cam.tDist = 8; cam.tYaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)) + Math.PI / 2; showCount('해녀 물질 · 물 위에서 숨 고르는 중'); }
 function stopHaenyeo() { suit(false); sitAt(JX - 25.5, 0, PLAY.hn.z, Math.PI / 2); }
-function startHike() { walkTarget = null; walkNext = []; PLAY.hikeR = MT.r1 + .2; PLAY.top = false; sitAt(JX, 0, MT.z - PLAY.hikeR, 0); me.state = 'walk'; cam.tYaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)) + Math.PI; cam.tPitch = .3; cam.tDist = 9; showCount('한라산 오르는 중 · 해발 0m'); }
+function startHike() { if (hp < 15) { toast('체력이 모자라요 · 한라봉을 먹거나 산스장에서 체력을 채워 주세요', 2400); mode = null; document.querySelectorAll('.bt[data-m]').forEach(b => b.classList.remove('on')); return; } walkTarget = null; walkNext = []; PLAY.hikeR = MT.r1 + .2; PLAY.top = false; sitAt(JX, 0, MT.z - PLAY.hikeR, 0); me.state = 'walk'; cam.tYaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)) + Math.PI; cam.tPitch = .3; cam.tDist = 9; showCount('한라산 오르는 중 · 해발 0m'); }
 function stopHike() { sitAt(JX, 0, 125, Math.PI); }
 function startGym() { walkTarget = null; walkNext = []; sitAt(JX + GYM.x - .6, GYM.y, GYM.z - .2, Math.PI); me.state = 'gym'; me.gk = 0; me.gph = 0; PLAY.gymN = 0; cam.tYaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)) + .5; cam.tPitch = .3; cam.tDist = 6.5; showCount('산스장 · 어깨 운동 0회'); }
 function stopGym() { sitAt(JX, 0, 125, Math.PI); }
@@ -1505,14 +1505,17 @@ function updateYang(dt) {
   waveWater(yang.water, t); yang.foam.forEach((f, i) => { const u = (Math.sin(t * .8 + i * 2.1) + 1) / 2; f.position.z = -18.4 + u * 1.7; f.material.opacity = .15 + .55 * (1 - u); });
   for (const s of yang.surfers) surfStep(s, dt);
   walkersStep(yang.walkers, dt); for (const p of yang.sitters) pose(p, dt); for (const p of yang.vols) pose(p, dt); pose(yang.teller, dt);
-  if (mode === 'surf') surfStep(surfMe, dt, () => { PLAY.rides++; showCount(`서핑 · 파도 ${PLAY.rides}번 탔어요!`); toast(`파도 ${PLAY.rides}번 탔어요!`, 1400); sfx.tick(); });
-  if (mode === 'surf' && PLAY.rides === 0) showCount(surfMe.t % 12 < 6 ? '서핑 · 바다로 노 저어 나가는 중' : '서핑 · 파도 타는 중!');
+  if (mode === 'surf') { const g = PLAY.surf, p = PLAY.sp, T = PLAY.surfT; let mv = false;
+    if (T) { const dx = T.x - p.x, dz = T.z - p.z, d = Math.hypot(dx, dz); if (d < .4) { PLAY.surfT = null; if (PLAY.leg > 3) { PLAY.rides++; toast(`파도 ${PLAY.rides}번 탔어요!`, 1400); sfx.tick(); } PLAY.leg = 0; } else { const v = Math.min(d, dt * 3.2); p.x += dx / d * v; p.z += dz / d * v; PLAY.leg += v; mv = true; PLAY.sry = angLerp(PLAY.sry, Math.atan2(dx, dz), 1 - Math.exp(-5 * dt)); } }
+    g.position.set(p.x, mv ? .34 + .06 * Math.sin(t * 3) : .27 + Math.sin(t * 1.6) * .05, p.z); g.rotation.set(mv ? -.08 : 0, PLAY.sry, mv ? -.12 * Math.sin(t * 1.4) : 0); g.foam.visible = mv; me.state = mv ? 'surf' : 'sit'; me.root.rotation.y = mv ? Math.PI / 2 : 0;
+    setHP(hp - dt * (mv ? 1.2 : .4)); if (hp <= 0) { setMode(null); toast('힘들어서 바다에서 나왔어요 · 커피나 한라봉으로 체력을 채워요', 2800); return; }
+    showCount(`서핑 · 파도 ${PLAY.rides}번 · 바다를 누르면 그쪽으로 · 모래사장을 누르면 나와요`); }
   if (PLAY.cafe) {
     const m = PLAY.cafe, P = PLAY.props; PLAY.cafeT += dt;
-    if (m === 'coffee') { const u = PLAY.cafeT % 5; me.sip = u > 3.6 ? Math.sin((u - 3.6) / 1.4 * Math.PI) : 0; if (u < (PLAY.cafeT - dt) % 5) { PLAY.cafeN++; if (PLAY.cafeN % 4 === 0) setHP(hp + 5); } showCount(`커피 ${Math.floor(PLAY.cafeN / 4)}잔 · ${PLAY.cafeN % 4}모금 · 땅을 누르면 일어나요`); }
+    if (m === 'coffee') { const u = PLAY.cafeT % 5; me.sip = u > 3.6 ? Math.sin((u - 3.6) / 1.4 * Math.PI) : 0; { const a = new V3(YX + SEAT.x + .2, .825, SEAT.z - .5), b = me.head.getWorldPosition(new V3()).add(new V3(.05, -.12, -.2)); P.cup.position.lerpVectors(a, b, Math.min(1, me.sip * 1.3)); P.cup.rotation.x = -.6 * me.sip; } if (u < (PLAY.cafeT - dt) % 5) { PLAY.cafeN++; setHP(hp + 3); } showCount(`커피 ${Math.floor(PLAY.cafeN / 4)}잔 · ${PLAY.cafeN % 4}모금 · 한 모금에 체력 +3 · 땅을 누르면 일어나요`); }
     if (m === 'read') { const u = PLAY.cafeT % 4; P.pagePiv.rotation.y = u > 3.3 ? -Math.PI * ease((u - 3.3) / .7) : 0; if (u < (PLAY.cafeT - dt) % 4) PLAY.cafeN++; showCount(`책 ${PLAY.cafeN * 2 + 1}쪽 읽는 중 · 땅을 누르면 일어나요`); }
     if (m === 'laptop') showCount(`노트북 작업 ${Math.floor(PLAY.cafeT / 6)}분째 · 땅을 누르면 일어나요`);
-    if (m === 'study') { const k = Math.floor(PLAY.cafeT / 1.6); if (k > P.noteLine && P.noteLine < 11) { const g = P.noteCv.getContext('2d'), y = 30 + P.noteLine * 24 - 6; g.strokeStyle = '#2a3550'; g.lineWidth = 2.4; g.beginPath(); let x = 16; g.moveTo(x, y); const end = R(150, 236); while (x < end) { x += R(5, 9); g.lineTo(x, y + R(-5, 3)); } g.stroke(); P.noteLine = k; P.noteTex.needsUpdate = true; } showCount(`공부 ${Math.floor(PLAY.cafeT / 6)}분째 · 공책 ${Math.min(11, P.noteLine)}줄 · 땅을 누르면 일어나요`); }
+    if (m === 'study') { const k = Math.floor(PLAY.cafeT / 1.6); if (k > P.noteLine && P.noteLine < 11) { const g = P.noteCv.getContext('2d'), y = 30 + P.noteLine * 24 - 6; g.strokeStyle = '#2a3550'; g.lineWidth = 2.4; g.beginPath(); let x = 16; g.moveTo(x, y); const end = R(150, 236); while (x < end) { x += R(5, 9); g.lineTo(x, y + R(-5, 3)); } g.stroke(); P.noteLine = k; P.noteTex.needsUpdate = true; } { const ln = Math.min(11, P.noteLine), fr = (PLAY.cafeT % 1.6) / 1.6, nx = YX + SEAT.x + .05 - .14 + .26 * fr, nz = SEAT.z - .72 - .2 + (30 + ln * 24) / 320 * .4; P.pen.position.set(nx + .01 * Math.sin(PLAY.cafeT * 30), .79 + .006 * Math.abs(Math.sin(PLAY.cafeT * 18)), nz); } showCount(`공부 ${Math.floor(PLAY.cafeT / 6)}분째 · 공책 ${Math.min(11, P.noteLine)}줄 · 땅을 누르면 일어나요`); }
   }
 }
 function updateJeju(dt) {
@@ -1525,7 +1528,7 @@ function updateJeju(dt) {
     PLAY.eatT += dt; const u = PLAY.eatT;
     if (u < 5) { PLAY.peelT -= dt; if (PLAY.peelT <= 0) { PLAY.peelT = .7; const pc = jeju.peel.find(q => !q.on) || jeju.peel[0]; P.fruit.getWorldPosition(pc.m.position); pc.v.set(R(-1, 1), R(1.5, 2.5), R(-1, 1)); pc.on = true; sfx.tick(); } P.fruitM.material.color.setHex(0xff8c1a).lerp(new THREE.Color(0xffc36b), u / 5); showCount(`한라봉 ${PLAY.eatN}개 · 껍질 까는 중`); }
     else if (u < 8) { const k = (u - 5) / 3, bite = Math.floor(k * 3); me.bite = Math.max(0, Math.sin((k * 3 % 1) * Math.PI)); P.fruit.scale.setScalar(Math.max(.05, 1 - bite * .32 - (k * 3 % 1) * .2)); showCount(`한라봉 ${PLAY.eatN}개 · 냠냠 먹는 중`); }
-    else { PLAY.eatN++; PLAY.eatT = 0; setHP(hp + 3); P.fruit.scale.setScalar(1); P.fruitM.material.color.setHex(0xff8c1a); me.bite = 0; const v = me.root.getWorldPosition(new V3()); v.y += 2.3; worldBubble(v, '새콤달콤 맛있어요!'); showCount(`한라봉 ${PLAY.eatN}개 · 체력 +3`); }
+    else { PLAY.eatN++; PLAY.eatT = 0; setHP(hp + 8); P.fruit.scale.setScalar(1); P.fruitM.material.color.setHex(0xff8c1a); me.bite = 0; const v = me.root.getWorldPosition(new V3()); v.y += 2.3; worldBubble(v, '새콤달콤 맛있어요!'); showCount(`한라봉 ${PLAY.eatN}개 · 체력 +8`); }
   }
   if (mode === 'bike' || mode === 'moto') { const sp = walkTarget ? (mode === 'bike' ? 2.1 : 3.4) * SPEED : 0; for (const w of (mode === 'bike' ? RIDE.bw : RIDE.mw)) w.rotation.x += dt * sp / (mode === 'bike' ? .31 : .26); me.mv = !!walkTarget; }
   if (mode === 'haenyeo') {
@@ -1538,11 +1541,11 @@ function updateJeju(dt) {
     if (u < 8.5) h.up = false; p.y = y; P.tewak.position.set(p.x + .9, .35 + Math.sin(t * 1.8) * .05, p.z + .4);
   }
   if (mode === 'hike') {
-    const p = me.root.position; if (!PLAY.top) { PLAY.hikeR = Math.max(MT.r0 - 1, PLAY.hikeR - dt * 1.25); me.state = 'walk'; me.speed = .75; p.set(JX, mtH(PLAY.hikeR) + .12, MT.z - PLAY.hikeR); me.root.rotation.set(0, 0, 0); } else p.y = MT.H + .06;
+    const p = me.root.position; if (!PLAY.top) { PLAY.hikeR = Math.max(MT.r0 - 1, PLAY.hikeR - dt * 1.25); setHP(hp - dt * 1.2); me.state = 'walk'; me.speed = .75; p.set(JX, mtH(PLAY.hikeR) + .12, MT.z - PLAY.hikeR); me.root.rotation.set(0, 0, 0); } else p.y = MT.H + .06;
     const alt = Math.round(p.y / MT.H * 1947); showCount(PLAY.top ? '백록담 정상 · 땅을 누르면 둘레를 걸어요 · 「등산」을 다시 누르면 내려가요' : `한라산 오르는 중 · 해발 ${alt}m`);
     if (!PLAY.top && PLAY.hikeR <= MT.r0 - .99) { PLAY.top = true; me.state = 'idle'; const v = p.clone(); v.y += 2.4; worldBubble(v, '정상 도착! 백록담이에요'); toast('한라산 정상 도착! 1,947m · 백록담 둘레를 걸어 보고, 「야호」를 눌러 보세요', 3400); }
   }
-  if (mode === 'gym') { me.gph += dt * 2.6; const n = Math.floor(me.gph / (Math.PI * 2)); if (n > PLAY.gymN) { PLAY.gymN = n; sfx.tick(); if (n % 8 === 0) { me.gk = (me.gk + 1) % 3; toast(`다음은 ${GYMS[me.gk]}!`, 1400); } } showCount(`산스장 · ${GYMS[me.gk]} ${PLAY.gymN}회 · 땅을 누르면 내려가요`); }
+  if (mode === 'gym') { me.gph += dt * 2.6; const n = Math.floor(me.gph / (Math.PI * 2)); if (n > PLAY.gymN) { PLAY.gymN = n; sfx.tick(); setHP(hp + 2); if (n % 8 === 0) { me.gk = (me.gk + 1) % 3; toast(`다음은 ${GYMS[me.gk]}!`, 1400); } } showCount(`산스장 · ${GYMS[me.gk]} ${PLAY.gymN}회 · 1회에 체력 +2 · 땅을 누르면 내려가요`); }
   if (PLAY.yahoT > 0) { PLAY.yahoT -= dt; if (PLAY.yahoT <= 0 && me.state === 'yaho') me.state = PLAY.prevState === 'yaho' ? 'idle' : PLAY.prevState; }
 }
 // 배경 소리: 바다(부산·양양) = 파도 + 갈매기 / 제주 = 산바람 + 새소리 / 서울 = 가야금
@@ -1638,7 +1641,7 @@ function tapGround(cx, cy) {
   walkTo(hit);
 }
 function walkTo(v) {
-  if (mode === 'swim' && v.z < -19) { const X = zx(); BEACH.swimT = new V3(clamp(v.x, X - 34, X + 34), 0, clamp(v.z, -42, -19.5)); spawnRing(BEACH.swimT); sfx.tap(); hideHintSoon(); return; }
+  if ((mode === 'swim' || mode === 'surf') && v.z < -19) { const X = zx(), T = new V3(clamp(v.x, X - 34, X + 34), 0, clamp(v.z, -42, -19.5)); if (mode === 'swim') BEACH.swimT = T; else PLAY.surfT = T; spawnRing(T); sfx.tap(); hideHintSoon(); return; }
   if (mode === 'jegi' || mode === 'swing' || BEACH_MODES.includes(mode) || (TAP_EXIT.includes(mode) && !onSummit())) setMode(null);
   const t = freeSpot(v.clone()); spawnRing(t); walkTarget = t; walkNext = []; sfx.tap(); hideHintSoon();
   const p = me.root.position, gz = 16;
@@ -1965,7 +1968,7 @@ $('giveYes').onclick = () => {
   if (!(n >= 100)) { toast('100 엽전부터 넣을 수 있어요', 1800); return; }
   if (n % 100) { toast('100 엽전 단위로만 넣을 수 있어요 (예: 100, 200, 300)', 2400); return; }
   if (n > SHOP.coins) { toast(`${won(n - SHOP.coins)}이 모자라요 · 「충전」에서 채울 수 있어요`, 2400); return; }
-  SHOP.coins -= n; SHOP.given[giveKind] = (SHOP.given[giveKind] || 0) + n; saveShop(); showCoins(); closeGive(); coinSound();
+  SHOP.coins -= n; SHOP.given[giveKind] = (SHOP.given[giveKind] || 0) + n; saveShop(); showCoins(); closeGive(); coinSound(); setHP(100); setTimeout(() => toast('따뜻한 기부 감사합니다 · 체력이 100으로 모두 회복됐어요', 2600), 900);
   if (giveKind === 'kettle') {
     for (const p of street.greeters) p.t = 0;
     worldBubble(new V3(KETTLE.x, 2.9, KETTLE.z + .9), '감사합니다! 메리 크리스마스');
@@ -2348,8 +2351,8 @@ const wpos = new V3(), lookAt = new V3();
 function frame() { tick(Math.min(clock.getDelta(), 1 / 20)); requestAnimationFrame(frame); }
 function tick(dt) {
   elapsed += dt;
-  if (stKind) { updateStage(dt); if (hp < 100 && stKind !== 'gonjang') setHP(hp + dt * 2); return; } // 열린 화면 동안 마당은 멈춰 둔다
-  if (hp < 100 && mode !== 'swim') setHP(hp + dt * 2.5);
+  if (stKind) { updateStage(dt); if (hp < 100 && stKind !== 'gonjang') setHP(hp + dt * .1); return; } // 열린 화면 동안 마당은 멈춰 둔다
+  if (hp < 100 && !['swim', 'surf', 'hike'].includes(mode)) setHP(hp + dt * .1); // 가만히 있으면 10초에 1씩 천천히
   updateMine(dt); updateNPC(dt); updateStreet(dt); updateBusan(dt); updateBeach(dt); updateYang(dt); updateJeju(dt); updBar(); updatePeers(dt); updChatUI(); updateLanterns(elapsed); updateRings(dt);
   me.root.getWorldPosition(wpos); if (me.state === 'swing') wpos.y = 0;
   cam.focus.x = damp(cam.focus.x, wpos.x, 5, dt); cam.focus.z = damp(cam.focus.z, wpos.z, 5, dt); cam.focus.y = damp(cam.focus.y, Math.max(0, wpos.y), 5, dt);
