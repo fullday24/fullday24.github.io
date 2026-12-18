@@ -331,7 +331,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-18-1540';
+window.BUILD = '2026-12-18-1550';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -1559,6 +1559,7 @@ function zoneAudioInit() {
 }
 function zoneSound() {
   $('musicT').textContent = { seoul: '가야금 합주 소리', busan: '파도·갈매기 소리', yang: '파도·갈매기 소리', jeju: '산바람·새소리' }[zone];
+  if (AC && busAmb) busAmb.gain.setTargetAtTime(S.amb && zone !== 'seoul' ? .8 : 0, AC.currentTime, .3); // 경복궁은 가야금 합주만
   if (!ZA) return; const t = AC.currentTime, sea = zone === 'busan' || zone === 'yang';
   ZA.wave.gain.setTargetAtTime(sea ? .75 : 0, t, .6); ZA.wind.gain.setTargetAtTime(zone === 'jeju' ? .6 : 0, t, .6);
 }
@@ -1672,14 +1673,14 @@ function ensureAudio() {
 }
 function applySound() {
   if (S.master) ensureAudio();
-  if (AC) { const t = AC.currentTime; out.gain.setTargetAtTime(S.master ? .9 : 0, t, .08); busAmb.gain.setTargetAtTime(S.amb ? .8 : 0, t, .3); busMusic.gain.setTargetAtTime(S.music ? .55 : 0, t, .3); }
+  if (AC) { const t = AC.currentTime; out.gain.setTargetAtTime(S.master ? .9 : 0, t, .08); busAmb.gain.setTargetAtTime(S.amb && zone !== 'seoul' ? .8 : 0, t, .3); busMusic.gain.setTargetAtTime(S.music ? .55 : 0, t, .3); }
   if (!S.master && window.speechSynthesis) speechSynthesis.cancel();
   const ico = S.master ? '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>';
   $('muteIco').innerHTML = ico; $('stSndIco').innerHTML = ico;
   const playing = S.master && S.music; $('music').classList.toggle('on', playing); $('bMusic').classList.toggle('on', playing);
   document.querySelectorAll('#sheet .sw').forEach(el => el.checked = S[el.dataset.k]);
 }
-function birdLoop() { setTimeout(birdLoop, 2500 + Math.random() * 5000); if (!S.master || !S.amb || !AC) return; const t0 = AC.currentTime + .05, n = 2 + Math.floor(Math.random() * 4), base = 2300 + Math.random() * 1400; for (let i = 0; i < n; i++) { const t = t0 + i * (.11 + Math.random() * .06), o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * 1.45, t + .06); o.frequency.exponentialRampToValueAtTime(base * .9, t + .1); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .11); o.connect(g); g.connect(busAmb); o.start(t); o.stop(t + .13); } }
+function birdLoop() { setTimeout(birdLoop, 2500 + Math.random() * 5000); if (!S.master || !S.amb || !AC || zone === 'seoul') return; const t0 = AC.currentTime + .05, n = 2 + Math.floor(Math.random() * 4), base = 2300 + Math.random() * 1400; for (let i = 0; i < n; i++) { const t = t0 + i * (.11 + Math.random() * .06), o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * 1.45, t + .06); o.frequency.exponentialRampToValueAtTime(base * .9, t + .1); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .11); o.connect(g); g.connect(busAmb); o.start(t); o.stop(t + .13); } }
 // 가야금 합주: 뜯는 소리 + 농현(떨림) + 낮은 지속음 + 장구
 const SCALE = [146.8, 164.8, 196, 220, 246.9, 293.7, 329.6, 392, 440, 493.9, 587.3];
 function pluck(f, t, vel = .32, dur = 1.8, bend = 0) {
@@ -1833,7 +1834,7 @@ function closeStage() { app.classList.remove('open'); stKind = null; autoOn = fa
 function updateStageText() {
   if (!ST) return; const n = ST.count[stKind] || 0; $('stN').textContent = n;
   if (stKind === 'gonjang') { $('stS1').textContent = hp <= 0 ? '체력이 바닥났어요' : `곤장 맞는 중 · 체력 ${Math.round(hp)}`; $('stS2').textContent = hp <= 0 ? '접고 마당에서 쉬면 다시 차요' : (autoOn ? '자동으로 계속 칩니다' : '눌러서 한 대 더'); }
-  else { const k = Math.floor(n / 108); $('stS1').textContent = n === 0 ? '석고대죄를 시작합니다' : `${['첫', '두', '세', '네', '다섯'][Math.min(k, 4)]} 번째 백팔배`; $('stS2').textContent = autoOn ? '자동으로 계속 절합니다' : '눌러서 한 번 더 절하기'; }
+  else { const k = Math.floor(n / 108); $('stS1').textContent = n === 0 ? '석고대죄를 시작합니다' : '절하는 중이에요'; $('stS2').textContent = autoOn ? '자동으로 계속 절합니다' : '눌러서 한 번 더 절하기'; }
 }
 function updateAuto() { $('autoIco').textContent = autoOn ? '❚❚' : '▷'; $('autoTxt').textContent = autoOn ? '멈춤' : '자동재생'; updateStageText(); }
 $('bAuto').onclick = () => { autoOn = !autoOn; autoT = 0; updateAuto(); };
