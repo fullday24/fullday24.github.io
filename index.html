@@ -330,7 +330,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-18-1710';
+window.BUILD = '2026-12-18-1730';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -2248,12 +2248,13 @@ const SWEAR = ['ㄴㅁ', '니미', '느금', 'ㅈㄲ', '조까', '좃까', '좆'
 const SWEAR1 = ['좃', '젓', '짜', '줏', '좆']; // 한 글자 욕: 혼자 쓸 때만
 function hasSwear(t) { const s = String(t || "").normalize("NFC").toLowerCase().replace(/[^가-힣ㄱ-ㅎㅏ-ㅣa-z\s]/g, ""), toks = s.split(/\s+/).filter(Boolean), cand = [...toks, s.replace(/[^ㄱ-ㅎㅏ-ㅣ]/g, "")]; let run = ""; for (const k of toks) { if (k.length === 1) run += k; else { if (run.length > 1) cand.push(run); run = ""; } } if (run.length > 1) cand.push(run); return cand.some(c => SWEAR.some(w => c.includes(w)) || SWEAR1.includes(c)); }
 const cleanChat = t => String(t || '').replace(/https?:\/\/\S+|www\.\S+/gi, '(링크 삭제)').replace(/\d[\d\s.-]{6,}\d/g, '(숫자 가림)').replace(/[<>]/g, '').trim().slice(0, 60);
+const myUid = () => { let u = null; try { u = localStorage.getItem('gb3d_uid'); if (!/^[a-z0-9]{8,24}$/.test(u || '')) { u = (Date.now().toString(36) + Math.random().toString(36).slice(2, 10)).slice(0, 20); localStorage.setItem('gb3d_uid', u); } } catch (e) { u = ''; } return u; }; // 오늘 몇 명 왔는지 세는 무작위 번호
 function netSend(o) { if (NET.ok && NET.ws) try { NET.ws.send(JSON.stringify(o)); } catch (e) { } }
 function netConnect() {
   if (NET.ws) return; clearTimeout(NET.retry);
   let ws; try { ws = new WebSocket(NET.url + '?room=' + ({ busan: 'haeundae', yang: 'yangyang', jeju: 'jeju' }[zone] || 'seoul')); } catch (e) { return; }
   NET.ws = ws; chatState('대화 서버에 연결하는 중…');
-  ws.onopen = () => { NET.ok = true; const p = me.root.position; ws.send(JSON.stringify({ t: 'hi', name: myName(), key: adminKey() || undefined, g: myGender(), eq: SHOP.eq, x: p.x, z: p.z, ry: me.root.rotation.y })); chatState(''); };
+  ws.onopen = () => { NET.ok = true; const p = me.root.position; ws.send(JSON.stringify({ t: 'hi', u: myUid(), name: myName(), key: adminKey() || undefined, g: myGender(), eq: SHOP.eq, x: p.x, z: p.z, ry: me.root.rotation.y })); chatState(''); };
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (er) { return; } netMsg(m); };
   ws.onclose = () => { const was = NET.ws === ws; NET.ok = false; if (was) NET.ws = null; for (const id of [...NET.peers.keys()]) removePeer(id); if (was) { chatState('대화 서버와 연결이 끊겼어요 · 다시 연결하는 중…'); NET.retry = setTimeout(netConnect, 5000); } };
   ws.onerror = () => { };
