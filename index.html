@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#4f86cf">
-<title>경복궁 — 링크로 들어오는 궁궐 마당</title>
+<title>힐링 — 잠시 쉬어 가는 나만의 휴식 공간</title>
+<meta name="description" content="궁궐 마당을 천천히 걷고, 해운대 바다에서 태닝·수영하며 쉬어 가세요. 링크 하나로 바로 들어오는 3D 휴식 공간이에요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fullday24.github.io/">
+<meta property="og:title" content="힐링 — 잠시 쉬어 가는 나만의 휴식 공간">
+<meta property="og:description" content="궁궐 마당을 천천히 걷고, 해운대 바다에서 태닝·수영하며 쉬어 가세요. 링크 하나로 바로 들어오는 3D 휴식 공간이에요.">
+<meta name="twitter:card" content="summary">
 <meta name="claude:search" content="휴대폰에서 바로 들어가는 3D 궁궐 마당입니다. 상투를 틀고 지게를 진 캐릭터로 돌길을 걷고, 제기차기와 그네타기를 하고, 곤장 맞기와 석고대죄를 장난스럽게 체험합니다. 단풍나무, 연꽃 연등, 근정전과 경회루, 2인 1조로 순찰하는 포졸이 있는 로우폴리 3D 공간이며 가야금 배경음악을 켤 수 있습니다.">
 <link rel="icon" href="data:,">
 <style>
@@ -60,6 +66,9 @@ svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap
 #enter .t{font-size:13px;font-weight:700;color:#cfe0ff;margin-bottom:8px}
 #enter .q{font-size:19px;font-weight:900;margin-bottom:14px}
 #enterName{width:100%;height:48px;border:0;border-radius:14px;padding:0 14px;font-size:17px;text-align:center;background:#fff;color:#14203a}
+#enterKey{display:none;width:100%;height:44px;border:0;border-radius:14px;padding:0 14px;font-size:15px;text-align:center;background:#EAF1FF;color:#0B3D91;margin-top:8px}
+#enterKey.show{display:block}
+#chatLines .cl.adm b{color:#ffcf3a}
 #enter .gsel{display:flex;gap:10px;margin:12px 0 8px}
 #enter .gsel button{flex:1;height:46px;border-radius:14px;font-size:16px;font-weight:800;background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.3)}
 #enter .gsel button.on{background:#EAF1FF;color:#0B3D91;border-color:#fff}
@@ -291,12 +300,12 @@ select option{color:#222}
   <div id="ask"><div class="card dark" role="dialog" aria-modal="true" aria-labelledby="askQ"><div class="t">운명전 · 운명노트</div><div class="q" id="askQ">사주 보러 이동하시겠습니까?</div><div class="s">운명노트 사주 사이트로 넘어가요</div><div class="btns"><button id="askNo">아니오</button><button id="askYes">예</button></div></div></div>
 
   <button id="sandBtn" class="ui" type="button">모래 토닥토닥<small id="sandN">0 / 60</small></button>
-  <div id="enter"><form class="card dark" id="enterBox" role="dialog" aria-modal="true" aria-labelledby="enterQ" autocomplete="off"><div class="t">경복궁 마당 · 입장</div><div class="q" id="enterQ">어떤 이름으로 들어갈까요?</div><input id="enterName" maxlength="10" placeholder="닉네임 (10자까지)" enterkeyhint="done"><div class="gsel"><button type="button" data-g="m" class="on">남자</button><button type="button" data-g="f">여자</button></div><div class="s">닉네임은 헌팅존 대화에서 다른 손님에게 보여요</div><div class="btns"><button type="button" id="enterNo">취소</button><button type="submit" id="enterGo">입장하기</button></div></form></div>
+  <div id="enter"><form class="card dark" id="enterBox" role="dialog" aria-modal="true" aria-labelledby="enterQ" autocomplete="off"><div class="t">힐링 · 입장</div><div class="q" id="enterQ">어떤 이름으로 들어갈까요?</div><input id="enterName" maxlength="10" placeholder="닉네임 (10자까지)" enterkeyhint="done"><input id="enterKey" type="password" maxlength="64" placeholder="관리자 비밀번호" autocomplete="current-password"><div class="gsel"><button type="button" data-g="m" class="on">남자</button><button type="button" data-g="f">여자</button></div><div class="s">닉네임은 헌팅존 대화에서 다른 손님에게 보여요</div><div class="btns"><button type="button" id="enterNo">취소</button><button type="submit" id="enterGo">입장하기</button></div></form></div>
   <div id="chatLog" class="ui dark"><div class="hd"><span id="chatWho">헌팅존</span><i id="chatState"></i></div><div id="chatLines"></div></div>
   <form id="chatBar" class="ui dark" autocomplete="off"><button type="button" id="chatName">이름</button><input id="chatIn" maxlength="60" placeholder="헌팅존 대화 · 말을 써 보세요" enterkeyhint="send"><button id="chatSend" type="submit">보내기</button></form>
   <div id="give"><div class="card dark" role="dialog" aria-modal="true" aria-labelledby="giveQ"><div class="t" id="giveT">헌금</div><div class="q" id="giveQ">얼마를 넣을까요?</div><div class="s" id="giveS"></div><div class="amt"><button data-a="-100">−100</button><input id="giveN" type="number" inputmode="numeric" min="100" step="100" value="100" aria-label="헌금할 엽전"><button data-a="100">+100</button></div><div class="quick"><button data-q="100">100</button><button data-q="500">500</button><button data-q="1000">1,000</button><button data-q="all">전부</button></div><div class="btns"><button id="giveNo">그만두기</button><button id="giveYes">헌금하기</button></div><div class="tot" id="giveTot"></div></div></div>
 
-  <div id="loading">경복궁 문을 여는 중…</div>
+  <div id="loading">힐링 공간을 여는 중…</div>
 </div>
 
 <script type="module">
@@ -1532,8 +1541,9 @@ function startTan() {
   if (me.nameTag) me.nameTag.visible = false; cam.tPitch = .75; cam.tDist = 6.5; showCount(`태닝 ${Math.round(tan * 100)}% · 땅을 누르면 일어나요`);
 }
 function startSwim() {
+  if (hp < 15) { toast('체력이 모자라요 · 조금 쉬었다가 수영해요', 2200); mode = null; document.querySelectorAll('.bt[data-m]').forEach(b => b.classList.remove('on')); return; }
   walkTarget = null; walkNext = []; const lx = clamp(me.root.position.x - BX, -28, 28); me.root.position.set(BX + lx, -.85, -24); me.root.rotation.set(0, Math.PI / 2, 0); me.state = 'swim'; BEACH.swimDir = 1; BEACH.swimD = 0; BEACH.swimHP = 0;
-  cam.tPitch = .42; cam.tDist = 7.5; showCount('수영 0m · 땅을 누르면 나와요');
+  cam.tPitch = .42; cam.tDist = 7.5; showCount('수영 0m · 수영하면 체력이 줄어요');
 }
 function startSand() {
   walkTarget = null; walkNext = []; me.root.position.set(BX + BEACH.sand.x, 0, BEACH.sand.z); me.root.rotation.set(0, Math.PI, 0); me.state = 'dig'; me.pat = 0;
@@ -1571,8 +1581,9 @@ function updateBeach(dt) {
   } else if (mode === 'swim') {
     const p = me.root.position, lx = p.x - BX; p.x += BEACH.swimDir * dt * 1.1; if ((BEACH.swimDir > 0 && lx > 30) || (BEACH.swimDir < 0 && lx < -30)) BEACH.swimDir *= -1;
     p.y = -.85 + Math.sin(elapsed * 1.6) * .06; me.root.rotation.y = angLerp(me.root.rotation.y, BEACH.swimDir > 0 ? Math.PI / 2 : -Math.PI / 2, 1 - Math.exp(-3 * dt));
-    BEACH.swimD += dt * 1.1; BEACH.swimHP += dt * 1.1; if (BEACH.swimHP >= 5) { BEACH.swimHP = 0; setHP(hp + 1); sfx.tick(); }
-    showCount(`수영 ${Math.floor(BEACH.swimD)}m · 땅을 누르면 나와요`);
+    BEACH.swimD += dt * 1.1; setHP(hp - dt * 1.5);
+    if (hp <= 0) { setMode(null); toast('힘들어서 물 밖으로 나왔어요 · 쉬면 체력이 다시 차요', 2800); return; }
+    showCount(`수영 ${Math.floor(BEACH.swimD)}m · 체력 −1.5/초 · 땅을 누르면 나와요`);
   }
 }
 /* ───────── 16-4. 이동 (서울 경복궁 ↔ 부산 해운대) ───────── */
@@ -1605,42 +1616,42 @@ $('moveBtn').onclick = openMove; $('place').onclick = openMove;
    대화 서버: 클라우드플레어 워커 fullday24-chat (같은 방 사람끼리 위치·옷·대화만 주고받아요. 대화는 저장하지 않아요) */
 const NET = { url: 'wss://fullday24-chat.oksaju-payment.workers.dev/ws?room=haeundae', ws: null, id: null, peers: new Map(), ok: false, sendT: 0, last: '', retry: null };
 { const q = new URLSearchParams(location.search).get('chat'); if (q && location.hostname === 'localhost' && /^ws:\/\/localhost:\d+$/.test(q)) NET.url = q + '/ws?room=haeundae'; } // 내 컴퓨터 시험용
-const myName = () => { let n = null; try { n = localStorage.getItem('gb3d_name'); } catch (e) { } if (!n) { n = '손님' + Math.floor(1000 + Math.random() * 9000); try { localStorage.setItem('gb3d_name', n); } catch (e) { } } return n; };
+const myName = () => { let n = null; try { n = localStorage.getItem('gb3d_name'); } catch (e) { } if (n && isReserved(n) && !adminKey()) return '손님'; if (!n) { n = '손님' + Math.floor(1000 + Math.random() * 9000); try { localStorage.setItem('gb3d_name', n); } catch (e) { } } return n; };
 const cleanChat = t => String(t || '').replace(/https?:\/\/\S+|www\.\S+/gi, '(링크 삭제)').replace(/\d[\d\s.-]{6,}\d/g, '(숫자 가림)').replace(/[<>]/g, '').trim().slice(0, 60);
 function netSend(o) { if (NET.ok && NET.ws) try { NET.ws.send(JSON.stringify(o)); } catch (e) { } }
 function netConnect() {
   if (NET.ws || zone !== 'busan') return; clearTimeout(NET.retry);
   let ws; try { ws = new WebSocket(NET.url); } catch (e) { return; }
   NET.ws = ws; chatState('대화 서버에 연결하는 중…');
-  ws.onopen = () => { NET.ok = true; const p = me.root.position; ws.send(JSON.stringify({ t: 'hi', name: myName(), g: myGender(), eq: SHOP.eq, x: p.x, z: p.z, ry: me.root.rotation.y })); chatState(''); };
+  ws.onopen = () => { NET.ok = true; const p = me.root.position; ws.send(JSON.stringify({ t: 'hi', name: myName(), key: adminKey() || undefined, g: myGender(), eq: SHOP.eq, x: p.x, z: p.z, ry: me.root.rotation.y })); chatState(''); };
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (er) { return; } netMsg(m); };
   ws.onclose = () => { const was = NET.ws === ws; NET.ok = false; if (was) NET.ws = null; for (const id of [...NET.peers.keys()]) removePeer(id); if (was && zone === 'busan') { chatState('대화 서버와 연결이 끊겼어요 · 다시 연결하는 중…'); NET.retry = setTimeout(netConnect, 5000); } };
   ws.onerror = () => { };
 }
 function netClose() { clearTimeout(NET.retry); const w = NET.ws; NET.ws = null; NET.ok = false; if (w) { w.onclose = null; try { w.close(); } catch (e) { } } for (const id of [...NET.peers.keys()]) removePeer(id); }
-function nameSprite(text) {
+function nameSprite(text, adm) {
   const c = document.createElement('canvas'); c.width = 256; c.height = 64; const g = c.getContext('2d');
   g.font = '700 30px "Malgun Gothic","Apple SD Gothic Neo",sans-serif'; const w = Math.min(244, g.measureText(text).width + 28);
-  g.fillStyle = 'rgba(20,24,34,.62)'; g.beginPath(); g.roundRect(128 - w / 2, 8, w, 48, 24); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 128, 33, 230);
+  g.fillStyle = adm ? 'rgba(176,124,0,.9)' : 'rgba(20,24,34,.62)'; g.beginPath(); g.roundRect(128 - w / 2, 8, w, 48, 24); g.fill(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, 128, 33, 230);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); s.scale.set(1.6, .4, 1); return s;
 }
 function addPeer(o) {
   if (!o || o.id === NET.id || NET.peers.has(o.id)) return;
   const p = person('player', { ...PLAYER_CLOTHES }); const x = Number.isFinite(+o.x) ? +o.x : BX, z = Number.isFinite(+o.z) ? +o.z : 4;
   p.root.position.set(x, 0, z); p.tx = x; p.tz = z; p.ry = +o.ry || 0; p.root.rotation.y = p.ry; applyLook(p, o.eq || {}); setGender(p, o.g); p.bs = o.s || '';
-  p.sprite = nameSprite(o.name || '손님'); p.sprite.position.y = 2.2; p.root.add(p.sprite); p.name = o.name || '손님';
+  p.sprite = nameSprite(o.name || '손님', o.adm); p.sprite.position.y = 2.2; p.root.add(p.sprite); p.name = o.name || '손님';
   busan.root.add(p.root); NET.peers.set(o.id, p);
 }
 function removePeer(id) { const p = NET.peers.get(id); if (!p) return; busan.root.remove(p.root); p.sprite.material.map.dispose(); p.sprite.material.dispose(); NET.peers.delete(id); }
 function netMsg(m) {
-  if (m.t === 'welcome') { NET.id = m.id; (m.peers || []).forEach(addPeer); (m.recent || []).forEach(c => chatLine(c.name, c.text, false)); chatPeople(); }
+  if (m.t === 'welcome') { NET.id = m.id; (m.peers || []).forEach(addPeer); (m.recent || []).forEach(c => chatLine(c.name, c.text, false, c.adm)); chatPeople(); }
   else if (m.t === 'join') { addPeer(m); chatSys(`${m.name || '손님'}님이 들어왔어요`); chatPeople(); }
   else if (m.t === 'bye') { const p = NET.peers.get(m.id); if (p) chatSys(`${p.name}님이 나갔어요`); removePeer(m.id); chatPeople(); }
   else if (m.t === 'pos') { const p = NET.peers.get(m.id); if (p) { p.tx = +m.x; p.tz = +m.z; p.ry = +m.ry; p.bs = m.s || ''; } }
   else if (m.t === 'eq') { const p = NET.peers.get(m.id); if (p) applyLook(p, m.eq || {}); }
-  else if (m.t === 'name') { const p = NET.peers.get(m.id); if (p) { p.root.remove(p.sprite); p.sprite.material.map.dispose(); p.sprite = nameSprite(m.name); p.sprite.position.y = 2.2; p.root.add(p.sprite); p.name = m.name; setGender(p, m.g); } }
+  else if (m.t === 'name') { const p = NET.peers.get(m.id); if (p) { p.root.remove(p.sprite); p.sprite.material.map.dispose(); p.sprite = nameSprite(m.name, m.adm); p.sprite.position.y = 2.2; p.root.add(p.sprite); p.name = m.name; setGender(p, m.g); } }
   else if (m.t === 'chat') {
-    const mine = m.id === NET.id; chatLine(m.name, m.text, mine);
+    const mine = m.id === NET.id; chatLine(m.name, m.text, mine, m.adm);
     const p = mine ? me : NET.peers.get(m.id); if (p && zone === 'busan') { const v = p.root.getWorldPosition(new V3()); v.y = 2.6; worldBubble(v, m.text); }
   }
   else if (m.t === 'slow') toast('조금 천천히 보내 주세요', 1400);
@@ -1665,7 +1676,7 @@ function updChatUI() { const s = inHunting(); if (s === chatShown) return; chatS
 function chatPeople() { $('chatWho').textContent = NET.ok ? `헌팅존 · 지금 ${NET.peers.size + 1}명` : '헌팅존'; }
 function chatState(t) { $('chatState').textContent = t; chatPeople(); }
 function chatAdd(el) { const box = $('chatLines'); box.appendChild(el); while (box.children.length > 40) box.firstChild.remove(); box.scrollTop = box.scrollHeight; }
-function chatLine(name, text, mine) { const d = document.createElement('div'); d.className = 'cl' + (mine ? ' me' : ''); const b = document.createElement('b'); b.textContent = name + ' '; d.appendChild(b); d.appendChild(document.createTextNode(text)); chatAdd(d); }
+function chatLine(name, text, mine, adm) { const d = document.createElement('div'); d.className = 'cl' + (adm ? ' adm' : mine ? ' me' : ''); const b = document.createElement('b'); b.textContent = name + ' '; d.appendChild(b); d.appendChild(document.createTextNode(text)); chatAdd(d); }
 function chatSys(text) { const d = document.createElement('div'); d.className = 'cl sys'; d.textContent = text; chatAdd(d); }
 $('chatBar').addEventListener('submit', e => {
   e.preventDefault(); const t = cleanChat($('chatIn').value); if (!t) return;
@@ -1690,9 +1701,13 @@ function drawMapB() {
 }
 
 /* ───────── 16-6. 처음 입장 (닉네임 · 성별) ───────── */
+const RESERVED = ['관리자', '운영자', '운영진', '운영팀', '관리인', '어드민', 'admin', '매니저'];
+const isReserved = n => { const t = String(n || '').replace(/\s+/g, '').toLowerCase(); return RESERVED.some(w => t.includes(w)); };
+const adminKey = () => { try { return localStorage.getItem('gb3d_admin') || ''; } catch (e) { return ''; } };
+const CHAT_HTTP = NET.url.replace(/^ws/, 'http').replace(/\/ws\?.*$/, '');
 function setGender(p, g) { if (!p || !p.hairSets) return; p.gender = g === 'f' ? 'f' : 'm'; p.hairSets.m.forEach(m => m.visible = p.gender === 'm'); p.hairSets.f.forEach(m => m.visible = p.gender === 'f'); }
 const myGender = () => { try { return localStorage.getItem('gb3d_gender') === 'f' ? 'f' : 'm'; } catch (e) { return 'm'; } };
-function setMyTag() { if (me.nameTag) { me.root.remove(me.nameTag); me.nameTag.material.map.dispose(); me.nameTag.material.dispose(); } me.nameTag = nameSprite(myName()); me.nameTag.position.y = 2.2; me.nameTag.visible = !(mode === 'tan' || mode === 'boat'); me.root.add(me.nameTag); }
+function setMyTag() { if (me.nameTag) { me.root.remove(me.nameTag); me.nameTag.material.map.dispose(); me.nameTag.material.dispose(); } me.nameTag = nameSprite(myName(), isReserved(myName()) && !!adminKey()); me.nameTag.position.y = 2.2; me.nameTag.visible = !(mode === 'tan' || mode === 'boat'); me.root.add(me.nameTag); }
 let enterG = 'm';
 function openEnter(edit) {
   enterG = myGender(); let n = ''; try { n = localStorage.getItem('gb3d_name') || ''; } catch (e) { }
@@ -1700,20 +1715,31 @@ function openEnter(edit) {
   $('enterQ').textContent = edit ? '이름과 성별을 바꿀까요?' : '어떤 이름으로 들어갈까요?'; $('enterGo').textContent = edit ? '바꾸기' : '입장하기';
   $('enterNo').style.display = edit ? '' : 'none';
   document.querySelectorAll('#enter [data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === enterG));
+  $('enterKey').value = ''; $('enterKey').classList.toggle('show', isReserved($('enterName').value) && !adminKey());
   $('enter').classList.add('show'); setTimeout(() => $('enterName').focus(), 60);
 }
+$('enterName').addEventListener('input', () => $('enterKey').classList.toggle('show', isReserved($('enterName').value) && !adminKey()));
 document.querySelectorAll('#enter [data-g]').forEach(b => b.onclick = () => { enterG = b.dataset.g; document.querySelectorAll('#enter [data-g]').forEach(x => x.classList.toggle('on', x === b)); setGender(me, enterG); });
 $('enterNo').onclick = () => { $('enter').classList.remove('show'); setGender(me, myGender()); };
-$('enterBox').addEventListener('submit', e => {
+$('enterBox').addEventListener('submit', async e => {
   e.preventDefault(); const n = $('enterName').value.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 10);
   if (!n) { toast('닉네임을 써 주세요 (10자까지)', 1800); $('enterName').focus(); return; }
+  if (isReserved(n) && !adminKey()) { // 관리자 이름은 비밀번호 확인
+    const k = $('enterKey').value; if (!k) { $('enterKey').classList.add('show'); toast('「' + n + '」 같은 이름은 관리자만 쓸 수 있어요 · 비밀번호를 넣어 주세요', 2800); $('enterKey').focus(); return; }
+    $('enterGo').disabled = true; let ok = false;
+    try { const r = await fetch(CHAT_HTTP + '/admin', { method: 'POST', body: JSON.stringify({ key: k }) }); ok = !!(await r.json()).ok; } catch (er) { }
+    $('enterGo').disabled = false;
+    if (!ok) { toast('관리자 비밀번호가 맞지 않아요', 2200); $('enterKey').value = ''; $('enterKey').focus(); return; }
+    try { localStorage.setItem('gb3d_admin', k); } catch (er) { } $('enterKey').classList.remove('show');
+    if (NET.ws) { netClose(); netConnect(); } // 관리자로 다시 연결
+  }
   try { localStorage.setItem('gb3d_name', n); localStorage.setItem('gb3d_gender', enterG); } catch (er) { }
   setGender(me, enterG); setMyTag(); applyLook(me); $('enter').classList.remove('show'); sfx.tap();
-  netSend({ t: 'name', name: n, g: enterG }); toast(`${n}님, 환영해요!`, 1600);
+  netSend({ t: 'name', name: n, g: enterG, key: adminKey() || undefined }); toast(`${n}님, 환영해요!`, 1600);
 });
 ['pointerdown', 'pointerup', 'wheel'].forEach(ev => $('enter').addEventListener(ev, e => e.stopPropagation()));
 setGender(me, myGender()); setMyTag();
-{ let has = false; try { has = !!localStorage.getItem('gb3d_gender'); } catch (e) { } if (!has) openEnter(false); }
+{ let has = false, n = ''; try { has = !!localStorage.getItem('gb3d_gender'); n = localStorage.getItem('gb3d_name') || ''; } catch (e) { } if (!has || (isReserved(n) && !adminKey())) openEnter(false); }
 
 /* ───────── 17. 함께 있는 느낌 (서버 자리) ─────────
    서버를 붙이면 crowd 대신 실제 사람 위치를 받아 움직이게 한다.
@@ -1738,7 +1764,7 @@ function frame() { tick(Math.min(clock.getDelta(), 1 / 20)); requestAnimationFra
 function tick(dt) {
   elapsed += dt;
   if (stKind) { updateStage(dt); if (hp < 100 && stKind !== 'gonjang') setHP(hp + dt * 2); return; } // 열린 화면 동안 마당은 멈춰 둔다
-  if (hp < 100) setHP(hp + dt * 2.5);
+  if (hp < 100 && mode !== 'swim') setHP(hp + dt * 2.5);
   updateMine(dt); updateNPC(dt); updateStreet(dt); updateBusan(dt); updateBeach(dt); updatePeers(dt); updChatUI(); updateLanterns(elapsed); updateRings(dt);
   me.root.getWorldPosition(wpos); if (me.state === 'swing') wpos.y = 0;
   cam.focus.x = damp(cam.focus.x, wpos.x, 5, dt); cam.focus.z = damp(cam.focus.z, wpos.z, 5, dt);
