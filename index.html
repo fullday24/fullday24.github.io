@@ -1645,8 +1645,8 @@ function addPeer(o) {
 function removePeer(id) { const p = NET.peers.get(id); if (!p) return; busan.root.remove(p.root); p.sprite.material.map.dispose(); p.sprite.material.dispose(); NET.peers.delete(id); }
 function netMsg(m) {
   if (m.t === 'welcome') { NET.id = m.id; (m.peers || []).forEach(addPeer); (m.recent || []).forEach(c => chatLine(c.name, c.text, false, c.adm)); chatPeople(); }
-  else if (m.t === 'join') { addPeer(m); chatSys(`${m.name || '손님'}님이 들어왔어요`); chatPeople(); }
-  else if (m.t === 'bye') { const p = NET.peers.get(m.id); if (p) chatSys(`${p.name}님이 나갔어요`); removePeer(m.id); chatPeople(); }
+  else if (m.t === 'join') { addPeer(m); chatPeople(); }
+  else if (m.t === 'bye') { const p = NET.peers.get(m.id); removePeer(m.id); chatPeople(); }
   else if (m.t === 'pos') { const p = NET.peers.get(m.id); if (p) { p.tx = +m.x; p.tz = +m.z; p.ry = +m.ry; p.bs = m.s || ''; } }
   else if (m.t === 'eq') { const p = NET.peers.get(m.id); if (p) applyLook(p, m.eq || {}); }
   else if (m.t === 'name') { const p = NET.peers.get(m.id); if (p) { p.root.remove(p.sprite); p.sprite.material.map.dispose(); p.sprite = nameSprite(m.name, m.adm); p.sprite.position.y = 2.2; p.root.add(p.sprite); p.name = m.name; setGender(p, m.g); } }
