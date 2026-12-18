@@ -4,15 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#4f86cf">
-<title>힐링 — 잠시 쉬어 가는 나만의 휴식 공간</title>
-<meta name="description" content="궁궐 마당을 천천히 걷고, 해운대 바다에서 태닝·수영하며 쉬어 가세요. 링크 하나로 바로 들어오는 3D 휴식 공간이에요.">
+<title>풀데이24 — 설치 없이 휴대폰으로 떠나는 3D 국내여행</title>
+<meta name="description" content="설치·가입 없이 휴대폰으로 바로 들어가는 무료 3D 게임이에요. 경복궁에서 제기차기, 해운대 바나나보트, 양양 서핑과 카페, 제주 올레길과 한라산 등산까지 하루에 떠나는 국내여행을 즐겨 보세요.">
+<meta name="keywords" content="풀데이24,무료 3D 게임,설치 없는 게임,웹게임,모바일 웹게임,힐링 게임,경복궁,해운대,양양,한라산,제주 올레길,메타버스">
+<link rel="canonical" href="https://fullday24.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="풀데이24">
+<meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://fullday24.github.io/">
-<meta property="og:title" content="힐링 — 잠시 쉬어 가는 나만의 휴식 공간">
-<meta property="og:description" content="궁궐 마당을 천천히 걷고, 해운대 바다에서 태닝·수영하며 쉬어 가세요. 링크 하나로 바로 들어오는 3D 휴식 공간이에요.">
-<meta name="twitter:card" content="summary">
+<meta property="og:title" content="풀데이24 — 휴대폰으로 떠나는 3D 국내여행">
+<meta property="og:description" content="설치·가입 없이 바로! 경복궁·해운대·양양·제주를 걷고 다른 손님과 대화해요.">
+<meta property="og:image" content="https://fullday24.github.io/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="풀데이24 — 경복궁, 해운대, 양양, 제주">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://fullday24.github.io/og.png">
 <meta name="claude:search" content="휴대폰에서 바로 들어가는 3D 궁궐 마당입니다. 상투를 틀고 지게를 진 캐릭터로 돌길을 걷고, 제기차기와 그네타기를 하고, 곤장 맞기와 석고대죄를 장난스럽게 체험합니다. 단풍나무, 연꽃 연등, 근정전과 경회루, 2인 1조로 순찰하는 포졸이 있는 로우폴리 3D 공간이며 가야금 배경음악을 켤 수 있습니다.">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="icon180.png">
+<link rel="apple-touch-icon" href="icon180.png">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;background:#1c2433;overflow:hidden;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
@@ -49,6 +59,9 @@ svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap
 #setBtn{top:calc(env(safe-area-inset-top) + 190px);left:12px;height:34px;padding:0 12px 0 10px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
 #moveBtn{top:calc(env(safe-area-inset-top) + 148px);left:12px;height:34px;padding:0 12px 0 10px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
 #moveBtn svg{width:18px;height:18px}
+#inviteBtn{top:calc(env(safe-area-inset-top) + 106px);right:12px;height:34px;padding:0 12px 0 10px;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:rgba(30,99,233,.82)!important}
+#inviteBtn svg{width:18px;height:18px}
+#app.open #inviteBtn{opacity:0;pointer-events:none}
 #moveP{top:calc(env(safe-area-inset-top) + 64px);width:90%;max-width:360px;max-height:calc(100% - 180px);overflow-y:auto}
 #moveP h3{margin:0 0 10px}
 #moveP [data-z]{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:14px 16px;margin-bottom:8px;border-radius:18px;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.22);text-align:left}
@@ -233,6 +246,7 @@ select option{color:#222}
   <button id="chargeBtn" class="ui dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><rect x="9.6" y="9.6" width="4.8" height="4.8"/></svg>충전</button>
   <button id="setBtn" class="ui dark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</button>
   <button id="moveBtn" class="ui dark"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>이동</button>
+  <button id="inviteBtn" class="ui dark"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.4 2.8-5.2 5.5-5.2s4.9 1.8 5.5 5.2M18 8v6M15 11h6"/></svg>친구 부르기</button>
   <div id="hint" class="ui">눌러 이동 · 쓸어 둘러보기 · 두 손가락 확대/축소</div>
   <div id="mcount" class="ui"><b class="dark" id="mcountT"></b></div>
   <div id="toast" class="ui dark"></div>
@@ -318,19 +332,19 @@ select option{color:#222}
   <div id="ask"><div class="card dark" role="dialog" aria-modal="true" aria-labelledby="askQ"><div class="t">운명전 · 운명노트</div><div class="q" id="askQ">사주 보러 이동하시겠습니까?</div><div class="s">운명노트 사주 사이트로 넘어가요</div><div class="btns"><button id="askNo">아니오</button><button id="askYes">예</button></div></div></div>
 
   <button id="sandBtn" class="ui" type="button">모래 토닥토닥<small id="sandN">0 / 60</small></button>
-  <div id="enter"><form class="card dark" id="enterBox" role="dialog" aria-modal="true" aria-labelledby="enterQ" autocomplete="off"><div class="t">힐링 · 입장</div><div class="q" id="enterQ">어떤 이름으로 들어갈까요?</div><input id="enterName" maxlength="10" placeholder="닉네임 (10자까지)" enterkeyhint="done"><input id="enterKey" type="password" maxlength="64" placeholder="관리자 비밀번호" autocomplete="current-password"><div class="gsel"><button type="button" data-g="m" class="on">남자</button><button type="button" data-g="f">여자</button></div><div class="s">닉네임은 헌팅존 대화에서 다른 손님에게 보여요</div><div class="btns"><button type="button" id="enterNo">취소</button><button type="submit" id="enterGo">입장하기</button></div></form></div>
+  <div id="enter"><form class="card dark" id="enterBox" role="dialog" aria-modal="true" aria-labelledby="enterQ" autocomplete="off"><div class="t">풀데이24 · 입장</div><div class="q" id="enterQ">어떤 이름으로 들어갈까요?</div><input id="enterName" maxlength="10" placeholder="닉네임 (10자까지)" enterkeyhint="done"><input id="enterKey" type="password" maxlength="64" placeholder="관리자 비밀번호" autocomplete="current-password"><div class="gsel"><button type="button" data-g="m" class="on">남자</button><button type="button" data-g="f">여자</button></div><div class="s">닉네임은 헌팅존 대화에서 다른 손님에게 보여요</div><div class="btns"><button type="button" id="enterNo">취소</button><button type="submit" id="enterGo">입장하기</button></div></form></div>
   <div id="chatAsk"><div class="card dark" role="dialog" aria-modal="true" aria-labelledby="chatAskQ"><div class="t">부산 해운대 · 헌팅존</div><div class="q" id="chatAskQ">채팅 기능을<br>활성화 하시겠습니까?</div><div class="s">켜면 헌팅존 손님들과 글로 대화할 수 있어요.<br>욕설·전화번호는 쓸 수 없어요.</div><div class="btns"><button id="chatAskNo">아니오</button><button id="chatAskYes">예</button></div></div></div>
   <button id="chatOnBtn" class="ui dark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>채팅 켜기</button>
   <div id="chatLog" class="ui dark"><div class="hd"><span id="chatWho">헌팅존</span><i id="chatState"></i></div><div id="chatLines"></div></div>
   <form id="chatBar" class="ui dark" autocomplete="off"><button type="button" id="chatName">이름</button><input id="chatIn" maxlength="60" placeholder="헌팅존 대화 · 말을 써 보세요" enterkeyhint="send"><button id="chatSend" type="submit">보내기</button><button type="button" id="chatOff">끄기</button></form>
   <div id="give"><div class="card dark" role="dialog" aria-modal="true" aria-labelledby="giveQ"><div class="t" id="giveT">헌금</div><div class="q" id="giveQ">얼마를 넣을까요?</div><div class="s" id="giveS"></div><div class="amt"><button data-a="-100">−100</button><input id="giveN" type="number" inputmode="numeric" min="100" step="100" value="100" aria-label="헌금할 엽전"><button data-a="100">+100</button></div><div class="quick"><button data-q="100">100</button><button data-q="500">500</button><button data-q="1000">1,000</button><button data-q="all">전부</button></div><div class="btns"><button id="giveNo">그만두기</button><button id="giveYes">헌금하기</button></div><div class="tot" id="giveTot"></div></div></div>
 
-  <div id="loading">힐링 공간을 여는 중…</div>
+  <div id="loading">풀데이24를 여는 중…</div>
 </div>
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-18-1730';
+window.BUILD = '2026-12-19-0900';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -2237,7 +2251,14 @@ function goZone(z) {
 function updMoveP() { document.querySelectorAll('#moveP [data-z]').forEach(b => { b.classList.toggle('on', b.dataset.z === zone); b.querySelector('em').textContent = b.dataset.z === zone ? '지금 여기' : '이동하기'; }); }
 document.querySelectorAll('#moveP [data-z]').forEach(b => b.onclick = () => goZone(b.dataset.z));
 const openMove = () => { const s = $('moveP'); const show = !s.classList.contains('show'); closePanels(); if (show) { updMoveP(); s.classList.add('show'); } };
-$('moveBtn').onclick = openMove; $('place').onclick = openMove;
+$('moveBtn').onclick = openMove;
+/* 친구 부르기: 휴대폰 공유창(카톡·문자 등) → 안 되면 링크 복사 */
+$('inviteBtn').onclick = async () => {
+  const url = 'https://fullday24.github.io/', text = '휴대폰으로 떠나는 3D 국내여행 풀데이24! 설치 없이 바로 들어와서 같이 놀아요 🌿';
+  try { if (navigator.share) { await navigator.share({ title: '풀데이24', text, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text + '\n' + url); toast('링크를 복사했어요. 카톡에 붙여 넣어 친구를 불러 주세요', 2800); }
+  catch (e) { prompt('아래 링크를 복사해서 친구에게 보내 주세요', url); }
+}; $('place').onclick = openMove;
 
 /* ───────── 16-5. 헌팅존 대화 (다른 플레이어와 실시간) ─────────
    대화 서버: 클라우드플레어 워커 fullday24-chat (같은 방 사람끼리 위치·옷·대화만 주고받아요. 대화는 저장하지 않아요) */
