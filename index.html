@@ -327,6 +327,11 @@ select option{color:#222}
   <div id="loading">힐링 공간을 여는 중…</div>
 </div>
 
+<script>
+// 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
+window.BUILD = '2026-12-18-1505';
+fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
+</script>
 <script type="module">
 import * as THREE from './vendor/three.module.js';
 
@@ -830,7 +835,7 @@ const SPEED = 2.7;
 function blocked(x, z) { if (zone === 'busan') return blockedB(x - BX, z); if (zone === 'yang') return blockedY(x - YX, z); if (zone === 'jeju') return blockedJ(x - JX, z); if (z < -42.5 || z > STREET.z1 - .5) return true; if (z <= 16.45 ? (x < -22.8 || x > 22.8) : (x < -STREET.walk || x > STREET.walk)) return true; for (const [a, b, c, d] of BLOCKS) if (x > a && x < c && z > b && z < d) return true; return false; }
 function freeSpot(v) {
   if (zone === 'yang' || zone === 'jeju') return freeSpotZ(v);
-  if (zone === 'busan') { let lx = clamp(v.x - BX, -37.5, 37.5); v.z = clamp(v.z, -29.5, 43.5); for (const [a, b, c, dd] of BBLOCKS) if (lx > a && lx < c && v.z > b && v.z < dd) { const o = [[lx - a, a - .2, v.z], [c - lx, c + .2, v.z], [v.z - b, lx, b - .2], [dd - v.z, lx, dd + .2]].sort((q, r) => q[0] - r[0]); lx = o[0][1]; v.z = o[0][2]; } v.x = BX + lx; return v; }
+  if (zone === 'busan') { let lx = clamp(v.x - BX, -45.5, 45.5); v.z = clamp(v.z, -29.5, 53.5); for (const [a, b, c, dd] of BBLOCKS) if (lx > a && lx < c && v.z > b && v.z < dd) { const o = [[lx - a, a - .2, v.z], [c - lx, c + .2, v.z], [v.z - b, lx, b - .2], [dd - v.z, lx, dd + .2]].sort((q, r) => q[0] - r[0]); lx = o[0][1]; v.z = o[0][2]; } v.x = BX + lx; return v; }
   v.z = clamp(v.z, -42, STREET.z1 - .8); v.x = v.z > 16.45 ? clamp(v.x, -STREET.walk + .3, STREET.walk - .3) : clamp(v.x, -22.5, 22.5);
   for (const [a, b, c, d] of BLOCKS) if (v.x > a && v.x < c && v.z > b && v.z < d) { const opts = [[v.x - a, a - .2, v.z], [c - v.x, c + .2, v.z], [v.z - b, v.x, b - .2], [d - v.z, v.x, d + .2]].sort((p, q) => p[0] - q[0]); v.x = opts[0][1]; v.z = opts[0][2]; }
   return v;
@@ -950,8 +955,8 @@ function updateStreet(dt) {
    서울(경복궁)에서 동쪽으로 멀리(x = 400) 떨어진 자리에 따로 만들어 두고, 이동할 때 보이게만 바꿔요. */
 let zone = 'seoul';
 const BX = 400;
-const HZ = { x0: -16, x1: 16, z0: 17, z1: 44 };           // 헌팅존 광장 (부산 안 좌표)
-const JEOM = { x: -19.5, z: 28 }, CHARITY = { x: 18.5, z: 28 };
+const HZ = { x0: -24, x1: 24, z0: 17, z1: 54 };           // 헌팅존 광장 (부산 안 좌표)
+const JEOM = { x: -29, z: 34 }, CHARITY = { x: 28, z: 34 };
 const BBLOCKS = [];
 const busan = { root: new THREE.Group(), baked: null, water: null, wbase: null, foam: [], swimmers: [], walkers: [], volunteer: null };
 scene.add(busan.root); busan.root.visible = false;
@@ -969,7 +974,7 @@ const swimLook = (kind, col, female) => { const p = person(kind, { top: female ?
   flat(120, 3, M(0xb08a5a), 0, .006, 7.5);                       // 나무 산책로
   flat(120, 6, M(0x4b4e54), 0, .006, 12);                        // 차도
   flat(120, 2, M(0xbab3a7), 0, .006, 16);                        // 보도
-  flat(130, 60, M(0xb9b4ab), 0, .004, 47);                       // 도시 땅
+  flat(130, 70, M(0xb9b4ab), 0, .004, 52);                       // 도시 땅
   // 헌팅존 바닥 (분홍·하늘 타일)
   { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
     for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? '#f6c1d3' : '#cfe3ff'; g.fillRect(i * 64, j * 64, 64, 64); }
@@ -1017,14 +1022,14 @@ const swimLook = (kind, col, female) => { const p = person(kind, { top: female ?
   plaque(busan.root, '헌팅존', BX, 4.05, HZ.z0 + .1, 5.2, 1.4, Math.PI, '#e0406a', '#FFFFFF');
   for (const x of [-6.2, 6.2]) for (let k = 0; k < 5; k++) mk(BK, new THREE.SphereGeometry(.16, 8, 6), [0xff6b9a, 0xffffff, 0x6fb1ff, 0xffd54a, 0xff6b9a][k], BX + x, .9 + k * .85, HZ.z0 + .52);
   // 가운데 하트 분수
-  mk(BK, cyl(3, 3.2, .55, 24), 0xd9d4ca, BX, .27, 30.5); mk(BK, cyl(2.7, 2.7, .05, 24), 0x6fc3e8, BX, .53, 30.5);
-  { const h = new THREE.Group(); h.position.set(BX, 1.65, 30.5); h.rotation.z = Math.PI; BK.add(h);
+  mk(BK, cyl(3, 3.2, .55, 24), 0xd9d4ca, BX, .27, 35.5); mk(BK, cyl(2.7, 2.7, .05, 24), 0x6fc3e8, BX, .53, 35.5);
+  { const h = new THREE.Group(); h.position.set(BX, 1.65, 35.5); h.rotation.z = Math.PI; BK.add(h);
     mk(h, new THREE.SphereGeometry(.55, 14, 10), 0xff6b9a, -.38, -.15, 0); mk(h, new THREE.SphereGeometry(.55, 14, 10), 0xff6b9a, .38, -.15, 0); mk(h, new THREE.ConeGeometry(.92, 1.2, 14), 0xff6b9a, 0, .45, 0);
-    mk(BK, cyl(.15, .2, .9, 8), 0xd9d4ca, BX, .95, 30.5); }
-  BBLOCKS.push([-3.3, 27.2, 3.3, 33.8]);
+    mk(BK, cyl(.15, .2, .9, 8), 0xd9d4ca, BX, .95, 35.5); }
+  BBLOCKS.push([-3.3, 32.2, 3.3, 38.8]);
   const bb = (x, z, ry) => { const g = new THREE.Group(); g.position.set(BX + x, 0, z); g.rotation.y = ry; BK.add(g); mk(g, box(1.6, .08, .42), 0xffffff, 0, .44, 0); mk(g, box(1.6, .3, .06), 0x6fb1ff, 0, .72, -.2); for (const s2 of [-1, 1]) { mk(g, box(.08, .44, .38), 0x3a3f47, s2 * .68, .22, 0); mk(g, box(.06, .7, .06), 0x3a3f47, s2 * .68, .55, -.2); } };
-  bb(-9, 22, Math.PI / 2); bb(9, 22, -Math.PI / 2); bb(-9, 39, Math.PI / 2); bb(9, 39, -Math.PI / 2); bb(-13.5, 30.5, Math.PI / 2); bb(13.5, 30.5, -Math.PI / 2);
-  for (const [x, z] of [[-15, 18], [15, 18], [-15, 43], [15, 43], [-15, 30.5], [15, 30.5]]) { mk(BK, cyl(.06, .08, 4.2, 6), 0x3a3f47, BX + x, 2.1, z); mk(BK, new THREE.SphereGeometry(.28, 10, 8), 0xfff1c4, BX + x, 4.3, z); }
+  for (const [x, z] of [[-9, 26], [-9, 45], [-18, 24], [-18, 35.5], [-18, 47]]) { bb(x, z, Math.PI / 2); bb(-x, z, -Math.PI / 2); }
+  for (const [x, z] of [[-23, 18], [23, 18], [-23, 35.5], [23, 35.5], [-23, 53], [23, 53], [-11, 53], [11, 53]]) { mk(BK, cyl(.06, .08, 4.2, 6), 0x3a3f47, BX + x, 2.1, z); mk(BK, new THREE.SphereGeometry(.28, 10, 8), 0xfff1c4, BX + x, 4.3, z); }
   // 해운대점집 (운명노트로 이어져요)
   { const g = new THREE.Group(); g.position.set(BX + JEOM.x, 0, JEOM.z); BK.add(g);
     mk(g, box(6.4, .3, 8.4), 0xa9a59c, 0, .15, 0); mk(g, box(6, 4.2, 8), 0xEAF1FF, 0, 2.4, 0);
@@ -1049,9 +1054,9 @@ const swimLook = (kind, col, female) => { const p = person(kind, { top: female ?
   const BC = [0xdfe6ee, 0xcfd3d8, 0xa9b4c2, 0xe2ddd3, 0x8f9aa8, 0xb7c3cf];
   const tower = (x, z, w, d, h, i) => { const b = new THREE.Group(); b.position.set(BX + x, 0, z); BK.add(b); mk(b, box(w, h, d), BC[i % BC.length], 0, h / 2, 0);
     for (let y = 3.2; y < h - .8; y += 1.6) mk(b, box(w - 1, .9, .06), 0x3e6f9a, 0, y, -d / 2 - .03); mk(b, box(w - .8, 2, .08), 0x86b0d6, 0, 1.1, -d / 2 - .04); mk(b, box(w + .2, .3, d + .2), 0x7d838c, 0, h + .15, 0); };
-  let i = 0; for (let x = -36; x < 36; x += 9) tower(x + 4.5, 52, 8.4, 12, R(18, 38), i++);
-  for (const sd of [-1, 1]) for (let z = 20; z < 44; z += 8) { const b = new THREE.Group(); b.position.set(BX + sd * 31, 0, z + 4); BK.add(b); const h = R(9, 18); mk(b, box(12, h, 7.6), BC[(i++) % BC.length], 0, h / 2, 0); for (let y = 3; y < h - .8; y += 1.5) mk(b, box(.06, .85, 6.6), 0x3e6f9a, -sd * 6.03, y, 0); mk(b, box(.08, 2, 6.8), 0x86b0d6, -sd * 6.04, 1.1, 0); }
-  BBLOCKS.push([-50, 44.5, 50, 70], [-50, 17, -24.8, 70], [24.8, 17, 50, 70]);
+  let i = 0; for (let x = -45; x < 45; x += 9) tower(x + 4.5, 63, 8.4, 12, R(18, 38), i++);
+  for (const sd of [-1, 1]) for (let z = 20; z < 52; z += 8) { const b = new THREE.Group(); b.position.set(BX + sd * 40, 0, z + 4); BK.add(b); const h = R(9, 18); mk(b, box(12, h, 7.6), BC[(i++) % BC.length], 0, h / 2, 0); for (let y = 3; y < h - .8; y += 1.5) mk(b, box(.06, .85, 6.6), 0x3e6f9a, -sd * 6.03, y, 0); mk(b, box(.08, 2, 6.8), 0x86b0d6, -sd * 6.04, 1.1, 0); }
+  BBLOCKS.push([-60, 56.5, 60, 80], [-60, 17, -33.8, 80], [33.8, 17, 60, 80]);
   busan.baked = new THREE.Mesh(geomOf(BK), bakedMat); busan.baked.castShadow = busan.baked.receiveShadow = true; busan.baked.frustumCulled = false; busan.root.add(busan.baked);
   // 바다에서 수영하는 사람들 · 해변을 걷는 사람들
   [[-20, -26, 1], [-6, -30, -1], [5, -24, 1], [16, -29, -1], [27, -25, 1]].forEach(([x, z, dir], k) => {
@@ -1063,7 +1068,7 @@ const swimLook = (kind, col, female) => { const p = person(kind, { top: female ?
   // 불우이웃돕기 자원봉사자
   { const p = person('staff', { top: 0xc8102e, bot: 0x2a2a35, belt: 0x111111, shoe: 0x1a1a1a }); p.root.position.set(BX + CHARITY.x + .9, 0, CHARITY.z); p.root.rotation.y = -Math.PI / 2; p.state = 'greet'; busan.root.add(p.root); busan.volunteer = p; }
 }
-function blockedB(lx, lz) { if (lx < -38 || lx > 38 || lz < -30 || lz > 44) return true; for (const [a, b, c, d] of BBLOCKS) if (lx > a && lx < c && lz > b && lz < d) return true; return false; }
+function blockedB(lx, lz) { if (lx < -46 || lx > 46 || lz < -30 || lz > 54) return true; for (const [a, b, c, d] of BBLOCKS) if (lx > a && lx < c && lz > b && lz < d) return true; return false; }
 function updateBusan(dt) {
   if (zone !== 'busan') return;
   const w = busan.water, pa = w.geometry.attributes.position, b = busan.wbase, t = elapsed;
@@ -1713,7 +1718,7 @@ function setHP(v) { hp = clamp(v, 0, 100); $('hpv').textContent = Math.round(hp)
 // 지도
 const MAPSPOTS = [['광개토대왕', 0, 52], ['헌금함', 5.4, 47], ['광화문 거리', 0, 30], ['경복궁 입구', 0, 14.5], ['연등길', -2, -2], ['그네', SWING.x - 1.4, SWING.z], ['경회루', -7, -12], ['근정전', 0, -21.5], ['운명전', 10, -12]];
 const mapC = $('mapC'), mg = mapC.getContext('2d');
-const MAPV = { seoul: { s: 5.7, t: 62 }, busan: { s: 5.7, t: 62 }, yang: { s: 5.7, t: 62 }, jeju: { s: 2.75, t: 212 } };
+const MAPV = { seoul: { s: 5.7, t: 62 }, busan: { s: 4.9, t: 72 }, yang: { s: 5.7, t: 62 }, jeju: { s: 2.75, t: 212 } };
 const spotsOf = () => ({ busan: BSPOTS, yang: YSPOTS, jeju: JSPOTS }[zone] || MAPSPOTS);
 const toMap = (x, z) => [300 + (x - zx()) * MAPV[zone].s, 18 + (MAPV[zone].t - z) * MAPV[zone].s];
 function drawMap() {
@@ -1812,20 +1817,20 @@ function updateStage(dt) {
 /* ───────── 16-1. 상점 (게임 안 엽전으로 사는 옷·악세사리) ───────── */
 const CLOTHES = [
   { id: 'tee', name: '흰티', slot: 'top', price: 100, color: '#ffffff', ic: 'tee', c: { top: 0xffffff } },
-  { id: 'jeans', name: '청바지', slot: 'bottom', price: 150, color: '#3d5f9e', ic: 'jeans', c: { bot: 0x3d5f9e } },
-  { id: 'skirt', name: '치마', slot: 'bottom', price: 150, color: '#d45c7a', ic: 'skirt', c: { skirt: 0xd45c7a, bot: SKIN } },
-  { id: 'dress', name: '원피스', slot: 'outfit', price: 250, color: '#f2c94c', ic: 'dress', c: { top: 0xf2c94c, arm: SKIN, bot: SKIN, skirt: 0xf2c94c, belt: 0xf2c94c } },
-  { id: 'hanbok', name: '한복', slot: 'outfit', price: 400, color: '#8fd3c1', ic: 'hanbok', c: { top: 0x8fd3c1, bot: 0x3a4f8a, belt: 0xd9485f } },
-  { id: 'suit', name: '정장', slot: 'outfit', price: 500, color: '#2b2f3a', ic: 'suit', c: { top: 0x2b2f3a, bot: 0x2b2f3a, shirt: true, tie: true, shoe: 0x1a1a1a, belt: 0x111111 } },
-  { id: 'swimM', name: '수영복(남자)', slot: 'outfit', price: 200, color: '#1e63e9', ic: 'trunks', c: { top: SKIN, bot: SKIN, trunks: 0x1e63e9, belt: SKIN, shoe: SKIN } },
-  { id: 'swimW', name: '수영복(여자)', slot: 'outfit', price: 200, color: '#e0405a', ic: 'swimsuit', c: { top: 0xe0405a, arm: SKIN, bot: SKIN, trunks: 0xe0405a, belt: 0xe0405a, shoe: SKIN } },
-  { id: 'jacket', name: '자켓', slot: 'top', price: 300, color: '#8a5a34', ic: 'jacket', c: { top: 0x8a5a34, shirt: true } },
+  { id: 'jeans', name: '청바지', slot: 'bottom', price: 100, color: '#3d5f9e', ic: 'jeans', c: { bot: 0x3d5f9e } },
+  { id: 'skirt', name: '치마', slot: 'bottom', price: 100, color: '#d45c7a', ic: 'skirt', c: { skirt: 0xd45c7a, bot: SKIN } },
+  { id: 'dress', name: '원피스', slot: 'outfit', price: 100, color: '#f2c94c', ic: 'dress', c: { top: 0xf2c94c, arm: SKIN, bot: SKIN, skirt: 0xf2c94c, belt: 0xf2c94c } },
+  { id: 'hanbok', name: '한복', slot: 'outfit', price: 100, color: '#8fd3c1', ic: 'hanbok', c: { top: 0x8fd3c1, bot: 0x3a4f8a, belt: 0xd9485f } },
+  { id: 'suit', name: '정장', slot: 'outfit', price: 100, color: '#2b2f3a', ic: 'suit', c: { top: 0x2b2f3a, bot: 0x2b2f3a, shirt: true, tie: true, shoe: 0x1a1a1a, belt: 0x111111 } },
+  { id: 'swimM', name: '수영복(남자)', slot: 'outfit', price: 100, color: '#1e63e9', ic: 'trunks', c: { top: SKIN, bot: SKIN, trunks: 0x1e63e9, belt: SKIN, shoe: SKIN } },
+  { id: 'swimW', name: '수영복(여자)', slot: 'outfit', price: 100, color: '#e0405a', ic: 'swimsuit', c: { top: 0xe0405a, arm: SKIN, bot: SKIN, trunks: 0xe0405a, belt: 0xe0405a, shoe: SKIN } },
+  { id: 'jacket', name: '자켓', slot: 'top', price: 100, color: '#8a5a34', ic: 'jacket', c: { top: 0x8a5a34, shirt: true } },
 ];
 const ACCS = [
-  { id: 'sunglasses', name: '선글라스', price: 120, color: '#222831', ic: 'glasses' },
+  { id: 'sunglasses', name: '선글라스', price: 100, color: '#222831', ic: 'glasses' },
   { id: 'hat', name: '모자', price: 100, color: '#e3c27a', ic: 'hat' },
-  { id: 'watch', name: '시계', price: 300, color: '#dfe6ee', ic: 'watch' },
-  { id: 'necklace', name: '목걸이', price: 250, color: '#e2b13c', ic: 'necklace' },
+  { id: 'watch', name: '시계', price: 100, color: '#dfe6ee', ic: 'watch' },
+  { id: 'necklace', name: '목걸이', price: 100, color: '#e2b13c', ic: 'necklace' },
 ];
 const ICONS = {
   tee: '<path d="M8.5 4L4 7l2 3 2-1v11h8V9l2 1 2-3-4.5-3c-1 1.6-3.5 1.6-4.5 0z"/>',
@@ -2213,13 +2218,13 @@ $('chatName').onclick = () => openEnter(true);
 ['pointerdown', 'pointerup', 'wheel'].forEach(ev => { $('chatBar').addEventListener(ev, e => e.stopPropagation()); $('chatOnBtn').addEventListener(ev, e => e.stopPropagation()); $('chatAsk').addEventListener(ev, e => e.stopPropagation()); });
 chatSys('헌팅존 대화방이에요. 서로 존중해 주세요. 전화번호·주소 같은 개인정보는 올리지 마세요.');
 
-const BSPOTS = [['해운대점집', BX + JEOM.x, 34.2], ['불우이웃돕기', BX + CHARITY.x, 32.6], ['헌팅존', BX, 21], ['해수욕장', BX - 8, -2], ['바다', BX + 6, -24]];
+const BSPOTS = [['해운대점집', BX + JEOM.x, JEOM.z + 6.2], ['불우이웃돕기', BX + CHARITY.x, CHARITY.z + 4.6], ['헌팅존', BX, 21], ['해수욕장', BX - 8, -2], ['바다', BX + 6, -24]];
 function drawMapB() {
   mg.clearRect(0, 0, 600, 640);
   const rect = (x0, z0, x1, z1, c) => { const [a, b] = toMap(BX + x0, z1), [cc, dd] = toMap(BX + x1, z0); mg.fillStyle = c; mg.fillRect(a, b, cc - a, dd - b); };
   rect(-60, -60, 60, 70, '#b9b4ab'); rect(-60, -60, 60, -18, '#2f86b8'); rect(-60, -18, 60, 6, '#e9d3a4'); rect(-60, 6, 60, 9, '#b08a5a'); rect(-60, 9, 60, 15, '#4b4e54');
-  rect(HZ.x0, HZ.z0, HZ.x1, HZ.z1, '#f6c1d3'); rect(-3, 27.5, 3, 33.5, '#6fc3e8'); rect(JEOM.x - 3, JEOM.z - 4, JEOM.x + 3, JEOM.z + 4, '#0B3D91'); rect(CHARITY.x - 1.6, CHARITY.z - 1.4, CHARITY.x + 1, CHARITY.z + 1.4, '#c8102e');
-  rect(-40, 44.5, 40, 70, '#8f9aa8'); rect(-40, 17, -24.8, 44.5, '#8f9aa8'); rect(24.8, 17, 40, 44.5, '#8f9aa8');
+  rect(HZ.x0, HZ.z0, HZ.x1, HZ.z1, '#f6c1d3'); rect(-3, 32.5, 3, 38.5, '#6fc3e8'); rect(JEOM.x - 3, JEOM.z - 4, JEOM.x + 3, JEOM.z + 4, '#0B3D91'); rect(CHARITY.x - 1.6, CHARITY.z - 1.4, CHARITY.x + 1, CHARITY.z + 1.4, '#c8102e');
+  rect(-60, 56.5, 60, 80, '#8f9aa8'); rect(-60, 17, -33.8, 56.5, '#8f9aa8'); rect(33.8, 17, 60, 56.5, '#8f9aa8');
   mg.font = '700 20px sans-serif'; mg.textAlign = 'center';
   for (const [n, x, z] of BSPOTS) { const [px, py] = toMap(x, z); mg.fillStyle = 'rgba(20,24,34,.62)'; const w = mg.measureText(n).width + 20; mg.beginPath(); mg.roundRect(px - w / 2, py - 16, w, 30, 15); mg.fill(); mg.fillStyle = '#fff'; mg.fillText(n, px, py + 7); }
   for (const pp of NET.peers.values()) { const [x, y] = toMap(pp.root.position.x, pp.root.position.z); mg.fillStyle = '#ff6b9a'; mg.beginPath(); mg.arc(x, y, 7, 0, 7); mg.fill(); }
