@@ -80,7 +80,7 @@ svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap
 #app.open #sandBtn{opacity:0;pointer-events:none}
 #travelFade{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:linear-gradient(#4f86cf,#d9e4ec);color:#fff;font-size:15px;font-weight:800;opacity:0;transition:opacity .45s;pointer-events:none}
 #travelFade.on{opacity:1}
-#chatLog{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 152px);max-height:140px;display:none;flex-direction:column;padding:4px 6px;background:transparent!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.55);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34px);mask-image:linear-gradient(to bottom,transparent 0,#000 34px)}
+#chatLog{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 152px);max-height:150px;display:none;flex-direction:column;padding:8px 12px;border-radius:18px!important;pointer-events:none}
 #chatLog *{pointer-events:none}
 #chatLog.show{display:flex}
 #chatLog .hd{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;margin-bottom:4px}
@@ -89,8 +89,7 @@ svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap
 #chatLines .cl b{color:#9cc0ff}
 #chatLines .cl.me b{color:#ffd54a}
 #chatLines .cl.sys{opacity:.7;font-size:11.5px}
-#chatBar{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 98px);height:46px;display:none;gap:6px;padding:5px;border-radius:999px!important;align-items:center;background:rgba(22,26,36,.22)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-#chatBar input{background:rgba(255,255,255,.82)!important}
+#chatBar{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 98px);height:46px;display:none;gap:6px;padding:5px;border-radius:999px!important;align-items:center}
 #chatOnBtn{left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 100px);height:40px;padding:0 16px;display:none;align-items:center;gap:6px;font-size:14px;font-weight:800}
 #chatOnBtn.show{display:flex}
 #app.open #chatOnBtn{opacity:0;pointer-events:none}
@@ -331,7 +330,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-18-1615';
+window.BUILD = '2026-12-18-1630';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -1905,7 +1904,8 @@ let SHOP = { coins: 0, given: { kettle: 0, beggar: 0 }, owned: [], eq: { top: nu
 try { const d = JSON.parse(localStorage.getItem(SHOP_KEY) || 'null'); if (d && typeof d.coins === 'number') SHOP = { ...SHOP, ...d, eq: { ...SHOP.eq, ...(d.eq || {}), acc: { ...((d.eq || {}).acc || {}) } } }; } catch (e) { }
 const saveShop = () => { try { localStorage.setItem(SHOP_KEY, JSON.stringify(SHOP)); } catch (e) { } };
 const won = n => n.toLocaleString('ko-KR') + ' 엽전';
-function showCoins() { $('coins').textContent = won(SHOP.coins); $('shopCoins').textContent = won(SHOP.coins); const ch = $('chargeHave'); if (ch) ch.textContent = won(SHOP.coins); }
+const isAdmin = () => { try { return isReserved(myName()) && !!adminKey(); } catch (e) { return false; } }; // 관리자는 엽전 무제한
+function showCoins() { const w = isAdmin() ? '무제한 엽전' : won(SHOP.coins); $('coins').textContent = w; $('shopCoins').textContent = isAdmin() ? '무제한' : won(SHOP.coins); const ch = $('chargeHave'); if (ch) ch.textContent = w; }
 function earn(n) { SHOP.coins += n; saveShop(); showCoins(); }
 function lookColors(eq = SHOP.eq) {
   const c = { top: PLAYER_CLOTHES.top, arm: null, bot: PLAYER_CLOTHES.bot, shoe: PLAYER_CLOTHES.shoe, belt: PLAYER_CLOTHES.belt, skirt: null, trunks: null, shirt: false, tie: false };
@@ -1939,8 +1939,8 @@ function wear(it, acc) {
 $('shopGrid').addEventListener('click', e => {
   const b = e.target.closest('button[data-id]'); if (!b) return; const acc = shopTab === 'a'; const it = (acc ? ACCS : CLOTHES).find(x => x.id === b.dataset.id);
   if (!SHOP.owned.includes(it.id)) {
-    if (SHOP.coins < it.price) { toast(`${won(it.price - SHOP.coins)}이 모자라요 · 왼쪽 위 「충전」을 눌러 주세요`, 2600); return; }
-    SHOP.coins -= it.price; SHOP.owned.push(it.id); sfx.tick(); toast(`${it.name}을(를) 샀어요! 바로 ${acc ? '착용' : '입었'}어요`, 1800);
+    if (!isAdmin() && SHOP.coins < it.price) { toast(`${won(it.price - SHOP.coins)}이 모자라요 · 왼쪽 위 「충전」을 눌러 주세요`, 2600); return; }
+    if (!isAdmin()) SHOP.coins -= it.price; SHOP.owned.push(it.id); sfx.tick(); toast(`${it.name}을(를) 샀어요! 바로 ${acc ? '착용' : '입었'}어요`, 1800);
     if (!isWorn(it, acc)) wear(it, acc); else { saveShop(); renderShop(); }
     return;
   }
@@ -1954,7 +1954,7 @@ applyLook(me); showCoins();
 if (!SHOP.given) SHOP.given = { kettle: 0, beggar: 0 };
 const GIVE_TXT = { ...GIVE_EXTRA, charity: ['해운대 · 불우이웃돕기', '불우이웃돕기 헌금함에 얼마를 넣을까요?'], kettle: ['광화문 거리 · 헌금함', '헌금함에 얼마를 넣을까요?'], beggar: ['경복궁 입구 · 거지의 통', '통에 엽전을 얼마나 넣을까요?'] };
 let giveKind = null;
-function updGive() { $('giveS').textContent = `가진 엽전: ${won(SHOP.coins)} · 100 엽전 단위로 넣어요`; const tot = SHOP.given[giveKind] || 0; $('giveTot').textContent = tot ? `지금까지 ${won(tot)}을 넣었어요` : ''; }
+function updGive() { $('giveS').textContent = `가진 엽전: ${isAdmin() ? '무제한' : won(SHOP.coins)} · 100 엽전 단위로 넣어요`; const tot = SHOP.given[giveKind] || 0; $('giveTot').textContent = tot ? `지금까지 ${won(tot)}을 넣었어요` : ''; }
 function openGive(kind) { closePanels(); if (mode) setMode(null); giveKind = kind; $('giveT').textContent = GIVE_TXT[kind][0]; $('giveQ').textContent = GIVE_TXT[kind][1]; $('giveN').value = 100; updGive(); $('give').classList.add('show'); sfx.tap(); }
 const closeGive = () => $('give').classList.remove('show');
 $('giveNo').onclick = closeGive;
@@ -1967,8 +1967,8 @@ $('giveYes').onclick = () => {
   const n = Math.floor(Number($('giveN').value));
   if (!(n >= 100)) { toast('100 엽전부터 넣을 수 있어요', 1800); return; }
   if (n % 100) { toast('100 엽전 단위로만 넣을 수 있어요 (예: 100, 200, 300)', 2400); return; }
-  if (n > SHOP.coins) { toast(`${won(n - SHOP.coins)}이 모자라요 · 「충전」에서 채울 수 있어요`, 2400); return; }
-  SHOP.coins -= n; SHOP.given[giveKind] = (SHOP.given[giveKind] || 0) + n; saveShop(); showCoins(); closeGive(); coinSound(); setHP(100); setTimeout(() => toast('따뜻한 기부 감사합니다 · 체력이 100으로 모두 회복됐어요', 2600), 900);
+  if (!isAdmin() && n > SHOP.coins) { toast(`${won(n - SHOP.coins)}이 모자라요 · 「충전」에서 채울 수 있어요`, 2400); return; }
+  if (!isAdmin()) SHOP.coins -= n; SHOP.given[giveKind] = (SHOP.given[giveKind] || 0) + n; saveShop(); showCoins(); closeGive(); coinSound(); setHP(100); setTimeout(() => toast('따뜻한 기부 감사합니다 · 체력이 100으로 모두 회복됐어요', 2600), 900);
   if (giveKind === 'kettle') {
     for (const p of street.greeters) p.t = 0;
     worldBubble(new V3(KETTLE.x, 2.9, KETTLE.z + .9), '감사합니다! 메리 크리스마스');
@@ -1984,7 +1984,7 @@ $('giveYes').onclick = () => {
     worldBubble(new V3(BEGGAR.x, 1.6, BEGGAR.z), '고맙습니다… 복 받으실 거예요');
     if (S.master && S.fx) setTimeout(() => say('고맙습니다. 복 받으실 거예요', .8, .9), 250);
   }
-  toast(`${won(n)}을 넣었어요 · 남은 엽전 ${won(SHOP.coins)}`, 2200);
+  toast(`${won(n)}을 넣었어요 · 남은 엽전 ${isAdmin() ? '무제한' : won(SHOP.coins)}`, 2200);
 };
 if (SHOP.given.beggar > 0) street.canCoins.visible = true;
 
@@ -2291,6 +2291,7 @@ function drawMapB() {
 const RESERVED = ['관리자', '운영자', '운영진', '운영팀', '관리인', '어드민', 'admin', '매니저'];
 const isReserved = n => { const t = String(n || '').replace(/\s+/g, '').toLowerCase(); return RESERVED.some(w => t.includes(w)); };
 const adminKey = () => { try { return localStorage.getItem('gb3d_admin') || ''; } catch (e) { return ''; } };
+showCoins(); // 관리자면 「무제한」으로 보여요
 const CHAT_HTTP = NET.url.replace(/^ws/, 'http').replace(/\/ws(\?.*)?$/, '');
 function setGender(p, g) { if (!p || !p.hairSets) return; p.gender = g === 'f' ? 'f' : 'm'; p.hairSets.m.forEach(m => m.visible = p.gender === 'm'); p.hairSets.f.forEach(m => m.visible = p.gender === 'f'); }
 const myGender = () => { try { return localStorage.getItem('gb3d_gender') === 'f' ? 'f' : 'm'; } catch (e) { return 'm'; } };
@@ -2322,7 +2323,7 @@ $('enterBox').addEventListener('submit', async e => {
     if (NET.ws) { netClose(); netConnect(); } // 관리자로 다시 연결
   }
   try { localStorage.setItem('gb3d_name', n); localStorage.setItem('gb3d_gender', enterG); } catch (er) { }
-  setGender(me, enterG); setMyTag(); applyLook(me); $('enter').classList.remove('show'); sfx.tap();
+  setGender(me, enterG); setMyTag(); applyLook(me); showCoins(); $('enter').classList.remove('show'); sfx.tap();
   netSend({ t: 'name', name: n, g: enterG, key: adminKey() || undefined }); toast(`${n}님, 환영해요!`, 1600);
 });
 ['pointerdown', 'pointerup', 'wheel'].forEach(ev => $('enter').addEventListener(ev, e => e.stopPropagation()));
