@@ -329,7 +329,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-18-1515';
+window.BUILD = '2026-12-18-1525';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -1311,6 +1311,20 @@ const YSPOTS = [['스터디카페', YX, 33.5], ['점보기', YX - 2.2, 27.6], ['
   { const g = new THREE.Group(); g.position.set(X + 8, 0, 71); BK.add(g); for (const [a, b] of [[-1.4, -1.4], [1.4, -1.4], [-1.4, 1.4], [1.4, 1.4]]) mk(g, cyl(.12, .12, 2.6, 8), 0x8a5a34, a, 1.3, b); mk(g, new THREE.ConeGeometry(2.6, 1.2, 4), 0x3a3a3a, 0, 3.1, 0, 0, Math.PI / 4); mk(g, box(2.6, .2, 2.6), 0xb08a5a, 0, .5, 0); }
   plaque(root, '올레길 쉼터', X + 5.9, 2.1, 71, 1.8, .45, Math.PI / 2, '#1d6fb8', '#FFFFFF');
   JBLOCKS.push([6.4, 69.4, 9.6, 72.6]);
+  // 양쪽 끝 올레길 2개 (서쪽 바다코스 · 동쪽 오름코스)
+  for (const [cx, nm, sub] of [[-22.5, '올레길 바다코스', '바닷가를 따라 걸어요'], [27, '올레길 오름코스', '귤밭 옆으로 걸어요']]) {
+    for (const sx of [-2.2, 2.2]) mk(BK, box(.3, 3.4, .3), 0x6b4a2e, X + cx + sx, 1.7, 17.6);
+    mk(BK, box(4.8, .3, .32), 0x6b4a2e, X + cx, 3.35, 17.6);
+    plaque(root, nm, X + cx, 2.75, 17.42, 3.8, .9, Math.PI, '#1d6fb8', '#FFFFFF');
+    plaque(root, sub, X + cx, 1.9, 17.42, 2.8, .4, Math.PI, '#f08a24', '#FFFFFF');
+    flat(3.8, 104, M(0xb9a27a), cx, .01, 69);
+    for (const sx of [-2.9, 2.9]) { wall(cx + sx, 18.5, 40); wall(cx + sx, 43, 68); wall(cx + sx, 71, 95); wall(cx + sx, 98, 120); }
+    for (let z = 24, k = 0; z < 120; z += 9, k++) { const sx = cx + (k % 2 ? 2.25 : -2.25); mk(BK, cyl(.05, .05, 1.5, 5), 0x6b4a2e, X + sx, .75, z); mk(BK, box(.05, .32, .04), 0x1d6fb8, X + sx - .03, 1.25, z); mk(BK, box(.05, .32, .04), 0xf08a24, X + sx + .03, 1.2, z + .04); }
+    for (let z = 30; z < 120; z += 18) mk(BK, new THREE.ConeGeometry(.24, .45, 3), 0x1d6fb8, X + cx + 1.1, .02, z, -Math.PI / 2);
+    for (const [hz, sd] of [[41.5, -1], [41.5, 1], [96.5, -1], [96.5, 1]]) hareubang(cx + sd * 2.9, hz, sd * -Math.PI / 2, .75);
+    const FC = [0xff7fb0, 0xffd84a, 0xb48cff, 0xffffff, 0xff5a6e];
+    for (let z = 19; z < 120; z += 2.6) for (const sd of [-1, 1]) if (R(0, 1) < .55) { const fx = X + cx + sd * R(2.0, 2.45), fz = z + R(-.6, .6); mk(BK, cyl(.02, .025, .32, 4), 0x3f8a3a, fx, .16, fz); mk(BK, new THREE.SphereGeometry(.13, 6, 5), FC[Math.floor(R(0, 5))], fx, .36, fz); }
+  }
   // 밭 (유채꽃 · 귤나무) 과 밭담
   for (const [x, z, w, d, c] of [[-12, 30, 12, 14, 0xf3d34a], [12, 28, 12, 12, 0xf3d34a], [-12, 56, 12, 16, 0x5f8f3a], [13, 54, 12, 16, 0x5f8f3a], [-12, 84, 12, 14, 0xf3d34a], [14, 90, 12, 14, 0x5f8f3a], [-12, 108, 12, 14, 0x5f8f3a], [12, 110, 10, 12, 0xf3d34a]]) {
     flat(w, d, M(c), x, .012, z); if (c === 0xf3d34a) for (let i = 0; i < 26; i++) mk(BK, new THREE.SphereGeometry(R(.22, .34), 6, 5), 0xf6dc3a, X + x + R(-w / 2 + .5, w / 2 - .5), .2, z + R(-d / 2 + .5, d / 2 - .5));
@@ -1359,10 +1373,12 @@ const YSPOTS = [['스터디카페', YX, 33.5], ['점보기', YX - 2.2, 27.6], ['
   addWalker(jeju.walkers, root, X, 'woman', { top: GAL, bot: GAL, skirt: true, shoe: 0x5a3a22 }, [[-14, 5], [14, 5]], JTALK);
   addWalker(jeju.walkers, root, X, 'staff', { top: GAL, bot: 0x5a4a3a, shoe: 0x2a2a2a }, [[.9, 20], [.9, 118]], JTALK);
   addWalker(jeju.walkers, root, X, 'woman', { top: 0xffffff, bot: 0x8fb4d9, skirt: true, shoe: 0xf4f0ea }, [[-1, 116], [-1, 22]], JTALK);
+  addWalker(jeju.walkers, root, X, 'man', { top: 0x1d6fb8, bot: 0x3a3f47, shoe: 0x2a2a2a }, [[-22.5, 20], [-22.5, 118]], JTALK);
+  addWalker(jeju.walkers, root, X, 'woman', { top: 0xf08a24, bot: 0x5a4a3a, skirt: true, shoe: 0x5a3a22 }, [[27, 118], [27, 20]], JTALK);
   { addWalker(jeju.walkers, root, X, 'staff', { top: 0xf2c94c, bot: 0x3a3f47, shoe: 0x222222 }, [[-6, 3], [-6, 7], [6, 7], [6, 3]], JTALK); addWalker(jeju.walkers, root, X, 'man', { top: 0xe7e2d6, bot: 0x8a8f9a, shoe: 0x2a2a2a }, [[-22, 16.2], [22, 16.2]], JTALK); }
   root.add((() => { const m = new THREE.Mesh(geomOf(BK), bakedMat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; })());
 }
-const JSPOTS = [['제주국제공항', JX - 6, -6], ['불우이웃돕기', JX + 22, 5], ['올레길', JX, 20], ['올레길 쉼터', JX + 13, 71], ['한라산 입구', JX + 13, 126], ['점보기', JX - 15, 116], ['한라산', JX, 168], ['바다', JX - 25, 34]];
+const JSPOTS = [['제주국제공항', JX - 6, -6], ['불우이웃돕기', JX + 22, 5], ['올레길', JX, 20], ['바다코스', JX - 22.5, 44], ['오름코스', JX + 27, 44], ['올레길 쉼터', JX + 13, 71], ['한라산 입구', JX + 13, 126], ['점보기', JX - 15, 116], ['한라산', JX, 168], ['바다', JX - 34, 80]];
 function blockedY(lx, lz) { if (lx < -38 || lx > 38 || lz < -30 || lz > 46) return true; for (const [a, b, c, d] of YBLOCKS) if (lx > a && lx < c && lz > b && lz < d) return true; return false; }
 function blockedJ(lx, lz) { if (onSummit()) { const r = Math.hypot(lx, lz - MT.z); return r < LAKE + 1.0 || r > MT.r0 - .4; } if (lx < -26.8 || lx > 44 || lz < -20 || lz > 130.5) return true; if (Math.hypot(lx, lz - MT.z) < MT.r1 + .6) return true; for (const [a, b, c, d] of JBLOCKS) if (lx > a && lx < c && lz > b && lz < d) return true; return false; }
 const onSummit = () => zone === 'jeju' && mode === 'hike' && PLAY.top;
@@ -1383,7 +1399,7 @@ function drawMapZ(bg, shapes, spots) {
   const wp = me.root.getWorldPosition(new V3()); const [x, y] = toMap(wp.x, wp.z); mg.fillStyle = '#1e63e9'; mg.strokeStyle = '#fff'; mg.lineWidth = 4; mg.beginPath(); mg.arc(x, y, 11, 0, 7); mg.fill(); mg.stroke();
 }
 const drawMapY = () => drawMapZ('#b9b4ab', [[-60, -60, 60, -18, '#2f86b8'], [-60, -18, 60, 6, '#e9d3a4'], [-60, 6, 60, 9, '#9a7a52'], [-60, 9, 60, 15, '#4b4e54'], [-15, 17, 15, 44, '#d9b48f'], [-12, 22, 12, 36, '#b98b5e'], [-12, 36, 12, 44, '#0B3D91'], [-26, 17.5, -16, 46, '#e8dccb'], [16, 17.5, 26, 46, '#e8dccb']], YSPOTS);
-const drawMapJ = () => drawMapZ('#86a95e', [[-90, -60, 90, -20, '#2f86b8'], [-90, -60, -27, 260, '#2f86b8'], [-27, -2, 32, 9, '#d8d2c6'], [-27, 9, 90, 15, '#4b4e54'], [-20, -14, 20, -2, '#eef2f6'], [-2.4, 17, 2.4, 125, '#b9a27a'], ['o', 0, MT.z, MT.r1, '#3f6b33'], ['o', 0, MT.z, 14, '#7a6a4a'], ['o', 0, MT.z, 6, '#f2f4f6']], JSPOTS);
+const drawMapJ = () => drawMapZ('#86a95e', [[-90, -60, 90, -20, '#2f86b8'], [-90, -60, -27, 260, '#2f86b8'], [-27, -2, 32, 9, '#d8d2c6'], [-27, 9, 90, 15, '#4b4e54'], [-20, -14, 20, -2, '#eef2f6'], [-2.4, 17, 2.4, 125, '#b9a27a'], [-24.4, 17, -20.6, 121, '#b9a27a'], [25.1, 17, 28.9, 121, '#b9a27a'], ['o', 0, MT.z, MT.r1, '#3f6b33'], ['o', 0, MT.z, 14, '#7a6a4a'], ['o', 0, MT.z, LAKE, '#4f9ec8']], JSPOTS);
 
 /* 양양·제주 놀이 */
 const TAP_EXIT = ['surf', 'coffee', 'read', 'laptop', 'study', 'eat', 'haenyeo', 'hike', 'gym'];
