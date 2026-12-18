@@ -331,7 +331,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-18-1550';
+window.BUILD = '2026-12-18-1600';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -801,6 +801,7 @@ function pose(p, dt) {
     case 'lie': aA = aB = -3.05; aAz = .1; aBz = -.1; lA = lB = 0; { const j = p.jolt; lA = .55 * j * Math.sin(p.t * 30); lB = -lA; tX = -.12 * j; headX = -.5 * j; } break;
     case 'raise': aA = -2.45; aAz = .05; break; // 포졸 곤장 들고 서기
     case 'patrol': { p.phase += dt * p.speed * 4.4; const s = Math.sin(p.phase); lA = s * .55; lB = -s * .55; aB = s * .5; aA = -.25; hipY = .5 + Math.abs(Math.cos(p.phase)) * .045; break; }
+    case 'tube': { p.phase += dt * (p.mv ? 6 : 2); aA = aB = -.35; aAz = 1.05; aBz = -1.05; lA = .35 * Math.sin(p.phase); lB = -lA; tX = .05; break; }
     case 'swim': { p.phase += dt * 2.4; aA = -2.6 + .9 * Math.sin(p.phase); aB = -2.6 + .9 * Math.sin(p.phase + Math.PI); aAz = .25; aBz = -.25; lA = .3 * Math.sin(p.phase * 2); lB = -lA; break; }
     case 'dig': { p.pat = Math.max(0, (p.pat || 0) - dt * 3.5); const v = Math.sin(p.pat * Math.PI); hipY = .19; hipZ = -.12; lA = lB = 1.45; tX = .45 + .15 * v; headX = .25; aA = aB = -1.05 + .6 * v; aAz = -.15; aBz = .15; break; }
     case 'ride': { const b = Math.sin(p.t * 5.2) * .03; hipY = .5 + b; lA = lB = -1.3; aA = aB = -.95; aAz = -.22; aBz = .22; tX = .12; headX = -.05; break; }
@@ -1637,6 +1638,7 @@ function tapGround(cx, cy) {
   walkTo(hit);
 }
 function walkTo(v) {
+  if (mode === 'swim' && v.z < -19) { const X = zx(); BEACH.swimT = new V3(clamp(v.x, X - 34, X + 34), 0, clamp(v.z, -42, -19.5)); spawnRing(BEACH.swimT); sfx.tap(); hideHintSoon(); return; }
   if (mode === 'jegi' || mode === 'swing' || BEACH_MODES.includes(mode) || (TAP_EXIT.includes(mode) && !onSummit())) setMode(null);
   const t = freeSpot(v.clone()); spawnRing(t); walkTarget = t; walkNext = []; sfx.tap(); hideHintSoon();
   const p = me.root.position, gz = 16;
@@ -2034,6 +2036,9 @@ async function claimPending(tries = 1) {
 
 /* ───────── 16-3b. 해운대 놀이 (태닝 · 수영 · 모래성 · 바나나보트) ───────── */
 const BEACH_MODES = ['tan', 'swim', 'sand', 'boat'];
+const TUBE = (() => { const g = new THREE.Group(); const t = new THREE.Mesh(new THREE.TorusGeometry(.5, .17, 12, 28), new THREE.MeshLambertMaterial({ color: 0xff5a7a })); t.rotation.x = Math.PI / 2; g.add(t);
+  for (let i = 0; i < 4; i++) { const w = new THREE.Mesh(new THREE.TorusGeometry(.5, .175, 10, 6, Math.PI / 5), new THREE.MeshLambertMaterial({ color: 0xffffff })); w.rotation.set(Math.PI / 2, 0, i * Math.PI / 2); g.add(w); }
+  g.position.y = .78; return g; })();
 const BEACH = { mat: { x: -5, z: -7 }, sand: { x: -3, z: -12 }, taps: 0, done: false, swimDir: 1, swimD: 0, swimHP: 0, tanHP: 0, boatT: 0, lap: 0, pieces: [], castle: null, banana: null, jet: null, rope: null, riders: [] };
 let tan = 0; try { tan = clamp(Number(localStorage.getItem('gb3d_tan')) || 0, 0, 1); } catch (e) { }
 // 내 피부만 따로 (태닝하면 내 피부만 그을려요)
@@ -2096,13 +2101,13 @@ function updateBoat(dt) {
 }
 // 놀이 시작 · 끝
 function startTan() {
-  walkTarget = null; walkNext = []; me.root.position.set(zx() + BEACH.mat.x, .3, BEACH.mat.z + .85); me.root.rotation.set(-Math.PI / 2, 0, 0); me.state = 'lie'; me.jolt = 0; BEACH.tanHP = 0;
+  walkTarget = null; walkNext = []; me.root.position.set(zx() + BEACH.mat.x, .3, BEACH.mat.z - .85); me.root.rotation.set(Math.PI / 2, 0, 0); me.state = 'lie'; me.jolt = 0; BEACH.tanHP = 0;
   if (me.nameTag) me.nameTag.visible = false; cam.tPitch = .75; cam.tDist = 6.5; showCount(`태닝 ${Math.round(tan * 100)}% · 땅을 누르면 일어나요`);
 }
 function startSwim() {
   if (hp < 15) { toast('체력이 모자라요 · 조금 쉬었다가 수영해요', 2200); mode = null; document.querySelectorAll('.bt[data-m]').forEach(b => b.classList.remove('on')); return; }
-  walkTarget = null; walkNext = []; const lx = clamp(me.root.position.x - zx(), -28, 28); me.root.position.set(zx() + lx, -.85, -24); me.root.rotation.set(0, Math.PI / 2, 0); me.state = 'swim'; BEACH.swimDir = 1; BEACH.swimD = 0; BEACH.swimHP = 0;
-  cam.tPitch = .42; cam.tDist = 7.5; showCount('수영 0m · 수영하면 체력이 줄어요');
+  walkTarget = null; walkNext = []; const lx = clamp(me.root.position.x - zx(), -28, 28); me.root.position.set(zx() + lx, -.55, -22); me.root.rotation.set(0, Math.PI, 0); me.state = 'tube'; me.root.add(TUBE); BEACH.swimT = null; BEACH.swimD = 0; BEACH.swimHP = 0;
+  cam.tPitch = .42; cam.tDist = 7.5; showCount('튜브 수영 · 바다를 누르면 그쪽으로 헤엄쳐요 · 모래사장을 누르면 나와요');
 }
 function startSand() {
   walkTarget = null; walkNext = []; me.root.position.set(zx() + BEACH.sand.x, 0, BEACH.sand.z); me.root.rotation.set(0, Math.PI, 0); me.state = 'dig'; me.pat = 0;
@@ -2115,7 +2120,7 @@ function startBoat() {
 }
 function stopBeach(m) {
   if (m === 'boat' && me.root.parent === BEACH.banana) { const v = me.root.getWorldPosition(new V3()); BEACH.banana.remove(me.root); scene.add(me.root); me.root.position.set(clamp(v.x, BX - 30, BX + 30), 0, -16); toast('해변으로 돌아왔어요', 1400); }
-  else if (m === 'swim') me.root.position.set(me.root.position.x, 0, -17);
+  else if (m === 'swim') { me.root.remove(TUBE); BEACH.swimT = null; me.mv = false; me.root.position.set(me.root.position.x, 0, -17); }
   else if (m === 'tan') { me.root.position.set(zx() + BEACH.mat.x - 1.4, 0, BEACH.mat.z); try { localStorage.setItem('gb3d_tan', tan.toFixed(3)); } catch (e) { } }
   else me.root.position.y = 0;
   me.root.rotation.set(0, m === 'swim' ? 0 : Math.PI, 0); me.state = 'idle'; if (me.nameTag) me.nameTag.visible = true;
@@ -2139,11 +2144,11 @@ function updateBeach(dt) {
     tan = Math.min(1, tan + dt / 90); applyTan(); BEACH.tanHP += dt; if (BEACH.tanHP >= 2) { BEACH.tanHP = 0; setHP(hp + 1); }
     showCount(tan >= 1 ? '태닝 100% · 구릿빛 완성! · 땅을 누르면 일어나요' : `태닝 ${Math.round(tan * 100)}% · 땅을 누르면 일어나요`);
   } else if (mode === 'swim') {
-    const p = me.root.position, lx = p.x - zx(); p.x += BEACH.swimDir * dt * 1.1; if ((BEACH.swimDir > 0 && lx > 30) || (BEACH.swimDir < 0 && lx < -30)) BEACH.swimDir *= -1;
-    p.y = -.85 + Math.sin(elapsed * 1.6) * .06; me.root.rotation.y = angLerp(me.root.rotation.y, BEACH.swimDir > 0 ? Math.PI / 2 : -Math.PI / 2, 1 - Math.exp(-3 * dt));
-    BEACH.swimD += dt * 1.1; setHP(hp - dt * 1.5);
+    const p = me.root.position, T = BEACH.swimT; me.mv = false;
+    if (T) { const dx = T.x - p.x, dz = T.z - p.z, d = Math.hypot(dx, dz); if (d < .3) BEACH.swimT = null; else { const v = Math.min(d, dt * 1.8); p.x += dx / d * v; p.z += dz / d * v; BEACH.swimD += v; me.mv = true; me.root.rotation.y = angLerp(me.root.rotation.y, Math.atan2(dx, dz), 1 - Math.exp(-6 * dt)); } }
+    p.y = -.55 + Math.sin(elapsed * 1.6) * .06; setHP(hp - dt * 1.5);
     if (hp <= 0) { setMode(null); toast('힘들어서 물 밖으로 나왔어요 · 쉬면 체력이 다시 차요', 2800); return; }
-    showCount(`수영 ${Math.floor(BEACH.swimD)}m · 체력 −1.5/초 · 땅을 누르면 나와요`);
+    showCount(`튜브 수영 ${Math.floor(BEACH.swimD)}m · 바다를 누르면 그쪽으로 · 모래사장을 누르면 나와요`);
   }
 }
 /* ───────── 16-4. 이동 (서울 경복궁 ↔ 부산 해운대) ───────── */
@@ -2234,7 +2239,7 @@ function updatePeers(dt) {
   for (const p of NET.peers.values()) {
     const ps = p.root.position, dx = p.tx - ps.x, dz = p.tz - ps.z, d = Math.hypot(dx, dz);
     p.root.visible = p.bs !== 'boat'; if (p.bs === 'boat') continue;
-    if (p.bs) { ps.x = p.tx; ps.z = p.tz; p.state = { tan: 'lie', swim: 'swim', sand: 'dig' }[p.bs]; ps.y = p.bs === 'swim' ? -.85 + Math.sin(elapsed * 1.6) * .06 : p.bs === 'tan' ? .3 : 0; if (p.bs === 'tan') p.root.rotation.set(-Math.PI / 2, 0, 0); else p.root.rotation.set(0, p.ry, 0); p.sprite.visible = p.bs !== 'tan'; pose(p, dt); continue; }
+    if (p.bs) { ps.x = p.tx; ps.z = p.tz; p.state = { tan: 'lie', swim: 'swim', sand: 'dig' }[p.bs]; ps.y = p.bs === 'swim' ? -.85 + Math.sin(elapsed * 1.6) * .06 : p.bs === 'tan' ? .3 : 0; if (p.bs === 'tan') p.root.rotation.set(Math.PI / 2, 0, 0); else p.root.rotation.set(0, p.ry, 0); p.sprite.visible = p.bs !== 'tan'; pose(p, dt); continue; }
     if (ps.y !== 0 || p.root.rotation.x !== 0) { ps.y = 0; p.root.rotation.x = 0; p.sprite.visible = true; }
     if (d > 10) { ps.x = p.tx; ps.z = p.tz; } else if (d > .05) { const st = Math.min(d, 3.0 * dt); ps.x += dx / d * st; ps.z += dz / d * st; }
     p.state = d > .08 ? 'walk' : 'idle'; p.speed = 1.05; p.root.rotation.y = angLerp(p.root.rotation.y, d > .08 ? Math.atan2(dx, dz) : p.ry, 1 - Math.exp(-8 * dt)); pose(p, dt);
