@@ -82,6 +82,17 @@ select option{color:#222}
 #mapP{top:calc(env(safe-area-inset-top) + 64px)}
 #mapC{width:100%;height:auto;border-radius:14px;touch-action:none}
 #mapP p{font-size:12px;opacity:.85;margin-top:8px;text-align:center}
+#ask{position:absolute;inset:0;z-index:15;display:none;place-items:center;background:rgba(10,20,45,.35)}
+#ask.show{display:grid}
+#ask .card{width:82%;max-width:320px;border-radius:24px!important;padding:24px 20px 18px;text-align:center}
+#ask .t{font-size:13px;font-weight:700;color:#cfe0ff;margin-bottom:8px}
+#ask .q{font-size:18px;font-weight:800;line-height:1.4;margin-bottom:6px}
+#ask .s{font-size:13px;opacity:.85;margin-bottom:18px}
+#ask .btns{display:flex;gap:10px}
+#ask .btns button{flex:1;height:48px;border-radius:999px;font-size:16px;font-weight:800}
+#askNo{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45)!important}
+#askYes{background:#1E63E9}
+#askYes:active,#askNo:active{transform:scale(.97)}
 #loading{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(#4f86cf,#d9e4ec);font-size:15px;font-weight:700;transition:opacity .4s}
 </style>
 </head>
@@ -146,6 +157,8 @@ select option{color:#222}
     <p>이름을 누르면 그곳으로 걸어가요</p>
     <button class="pbtn" data-close>닫기</button>
   </div>
+
+  <div id="ask"><div class="card dark" role="dialog" aria-modal="true" aria-labelledby="askQ"><div class="t">운명전 · 운명노트</div><div class="q" id="askQ">사주 보러 이동하시겠습니까?</div><div class="s">운명노트 사주 사이트로 넘어가요</div><div class="btns"><button id="askNo">아니오</button><button id="askYes">예</button></div></div></div>
 
   <div id="loading">경복궁 문을 여는 중…</div>
 </div>
@@ -334,10 +347,10 @@ function tree(x, z, s = 1) {
 const BLOCKS = []; // 걸어 들어갈 수 없는 곳 [x0,z0,x1,z1]
 const LINKS = []; // 누르면 다른 사이트로 가는 것
 const SAJU_URL = 'https://destinynote.github.io/';
-function goUnmyeong() {
-  toast('운명전으로 들어갑니다 · 운명노트 사주 사이트로 이동해요', 1500);
-  setTimeout(() => { try { location.href = SAJU_URL; } catch (e) { window.open(SAJU_URL, '_blank'); } }, 700);
-}
+function goUnmyeong() { closePanels(); document.getElementById('ask').classList.add('show'); sfx.tap(); }
+document.getElementById('askNo').onclick = () => document.getElementById('ask').classList.remove('show');
+document.getElementById('ask').addEventListener('pointerdown', e => { if (e.target.id === 'ask') e.currentTarget.classList.remove('show'); });
+document.getElementById('askYes').onclick = () => { document.getElementById('ask').classList.remove('show'); toast('운명노트 사주 사이트로 이동해요', 1500); setTimeout(() => { try { location.href = SAJU_URL; } catch (e) { window.open(SAJU_URL, '_blank'); } }, 400); };
 function building(parent, { w, d, colH, nx, nz, walls = true, band = 0x2f7d5b, roofH = 1.8, ridge, eave = 2.2, plq }) {
   const g = new THREE.Group(); parent.add(g);
   const xs = [], zs = []; for (let i = 0; i < nx; i++) xs.push(-w / 2 + i * w / (nx - 1)); for (let i = 0; i < nz; i++) zs.push(-d / 2 + i * d / (nz - 1));
