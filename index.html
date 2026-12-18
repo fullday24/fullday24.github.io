@@ -329,7 +329,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-18-1505';
+window.BUILD = '2026-12-18-1515';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -1289,7 +1289,7 @@ const YSPOTS = [['스터디카페', YX, 33.5], ['점보기', YX - 2.2, 27.6], ['
     for (const s of [-1, 1]) { mk(g, new THREE.SphereGeometry(.09, 8, 6), 0x3e3f42, s * .16, 1.92, .38); mk(g, box(.28, .12, .12), 0x45464a, s * .16, 1.05, .42); }
     mk(g, new THREE.SphereGeometry(.1, 8, 6), 0x45464a, 0, 1.75, .44); JBLOCKS.push([hx - .7 * sc, hz - .7 * sc, hx + .7 * sc, hz + .7 * sc]); };
   for (const sx of [-4, 4]) hareubang(sx, 1.2, 0);
-  for (const [hx, hz, ry] of [[-3.4, 31, Math.PI / 2], [3.4, 31, -Math.PI / 2], [3.4, 51, -Math.PI / 2], [-3.4, 71.5, Math.PI / 2], [-3.4, 97.5, Math.PI / 2], [3.4, 97.5, -Math.PI / 2]]) hareubang(hx, hz, ry, .8);
+  for (const [hx, hz, ry] of [[-3.4, 31, Math.PI / 2], [3.4, 31, -Math.PI / 2], [-3.4, 51, Math.PI / 2], [3.4, 51, -Math.PI / 2], [-3.4, 71.5, Math.PI / 2], [3.4, 71.5, -Math.PI / 2], [-3.4, 97.5, Math.PI / 2], [3.4, 97.5, -Math.PI / 2]]) hareubang(hx, hz, ry, .8);
   { const c = charityStand(BK, root, X, 15, 2.6, 0, 'charityJA', '제주국제공항 · 불우이웃돕기'); jeju.vols.push(c.vol); JBLOCKS.push(c.block); }
   // 하늘을 지나가는 비행기
   { const g = new THREE.Group(); root.add(g); jeju.plane = g; const W = 0xffffff;
@@ -1586,6 +1586,7 @@ function tapGround(cx, cy) {
   const r = canvas.getBoundingClientRect(); ndc.set((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
   raycaster.setFromCamera(ndc, camera); raycaster.far = 150;
   for (const l of LINKS) if (raycaster.intersectObject(l.mesh, false).length) { l.go(); return; }
+  groundPlane.constant = onSummit() ? -(MT.H + .06) : 0; // 한라산 정상에서는 정상 높이에서 누른 자리를 찾아요
   const hit = new V3(); if (!raycaster.ray.intersectPlane(groundPlane, hit)) return;
   if (hit.distanceTo(me.root.getWorldPosition(new V3())) > 45) return;
   walkTo(hit);
