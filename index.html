@@ -242,8 +242,8 @@ function plaqueTex(text, bg, fg, w = 512, h = 220, vertical = false) {
   g.fillText(text, w / 2, h / 2 + 4, w - 70);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
-function plaque(parent, text, x, y, z, w, h, ry = 0) {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: plaqueTex(text, '#1f4a35', '#f3e6c4') }));
+function plaque(parent, text, x, y, z, w, h, ry = 0, bg = '#1f4a35', fg = '#f3e6c4') {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: plaqueTex(text, bg, fg) }));
   m.position.set(x, y, z); m.rotation.y = ry; parent.add(m);
   const back = new THREE.Mesh(box(w, h, .08), M(0x5a2a1c)); back.position.set(x, y, z); back.rotation.y = ry; back.translateZ(-.05); BAKE.add(back);
   return m;
@@ -332,6 +332,12 @@ function tree(x, z, s = 1) {
 
 /* ───────── 7. 근정전 · 경회루 · 행각 · 담장 ───────── */
 const BLOCKS = []; // 걸어 들어갈 수 없는 곳 [x0,z0,x1,z1]
+const LINKS = []; // 누르면 다른 사이트로 가는 것
+const SAJU_URL = 'https://destinynote.github.io/';
+function goUnmyeong() {
+  toast('운명전으로 들어갑니다 · 운명노트 사주 사이트로 이동해요', 1500);
+  setTimeout(() => { try { location.href = SAJU_URL; } catch (e) { window.open(SAJU_URL, '_blank'); } }, 700);
+}
 function building(parent, { w, d, colH, nx, nz, walls = true, band = 0x2f7d5b, roofH = 1.8, ridge, eave = 2.2, plq }) {
   const g = new THREE.Group(); parent.add(g);
   const xs = [], zs = []; for (let i = 0; i < nx; i++) xs.push(-w / 2 + i * w / (nx - 1)); for (let i = 0; i < nz; i++) zs.push(-d / 2 + i * d / (nz - 1));
@@ -393,6 +399,21 @@ let water;
   mk(c, box(9.4, .45, 5.2), 0xa9a59c, 0, .22, 0);
   const bb = building(c, { w: 8, d: 3.6, colH: 2.6, nx: 5, nz: 3, roofH: 1.2, ridge: 6, eave: 1.4 }); bb.position.y = .45;
   BLOCKS.push([11, -17, 17, -7]);
+  // 「운명전」 현판 — 누르면 운명노트 사주 사이트로
+  const pq = plaque(scene, '운명전', 11.93, 2.68, -12, 2.2, .8, -Math.PI / 2, '#0B3D91', '#FFFFFF');
+  pq.material.emissive = new THREE.Color(0x1E63E9); pq.material.emissiveIntensity = .25;
+  const hit = new THREE.Mesh(box(6.4, 5, 10)); hit.position.set(14, 2.5, -12); hit.updateMatrixWorld(); LINKS.push({ mesh: hit, go: goUnmyeong });
+  // 길가 안내 팻말
+  const c2 = document.createElement('canvas'); c2.width = 512; c2.height = 300; const g2 = c2.getContext('2d');
+  g2.fillStyle = '#0B3D91'; g2.fillRect(0, 0, 512, 300); g2.fillStyle = '#EAF1FF'; g2.fillRect(14, 14, 484, 272); g2.fillStyle = '#0B3D91'; g2.textAlign = 'center'; g2.textBaseline = 'middle';
+  g2.font = '900 92px "Nanum Myeongjo","Batang","Noto Serif KR",serif'; g2.fillText('운명전 →', 256, 112, 440);
+  g2.font = '700 46px "Malgun Gothic","Apple SD Gothic Neo",sans-serif'; g2.fillStyle = '#1E63E9'; g2.fillText('운명노트 사주 보러 가기', 256, 214, 450);
+  const st = new THREE.CanvasTexture(c2); st.colorSpace = THREE.SRGBColorSpace; st.anisotropy = 4;
+  const sg = new THREE.Group(); sg.position.set(5.0, 0, -10.9); sg.rotation.y = -.4; scene.add(sg);
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(1.5, .88), new THREE.MeshLambertMaterial({ map: st })); board.position.set(0, 1.55, .045); sg.add(board);
+  const bk = new THREE.Mesh(box(1.6, .98, .08), M(0x6b4a2e)); bk.position.y = 1.55; bk.castShadow = true; sg.add(bk);
+  for (const x of [-.65, .65]) { const post = new THREE.Mesh(box(.09, 1.6, .09), M(0x5e3f2a)); post.position.set(x, .8, -.02); post.castShadow = true; sg.add(post); }
+  sg.updateMatrixWorld(true); LINKS.push({ mesh: board, go: goUnmyeong }, { mesh: bk, go: goUnmyeong });
 }
 { // 궁궐 담장
   const g = new THREE.Group(); BAKE.add(g);
@@ -632,7 +653,9 @@ canvas.addEventListener('pointerup', endPtr); canvas.addEventListener('pointerca
 canvas.addEventListener('wheel', e => { e.preventDefault(); cam.tDist = clamp(cam.tDist * (1 + e.deltaY * .001), 4, 17); }, { passive: false });
 function tapGround(cx, cy) {
   const r = canvas.getBoundingClientRect(); ndc.set((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
-  raycaster.setFromCamera(ndc, camera); const hit = new V3(); if (!raycaster.ray.intersectPlane(groundPlane, hit)) return;
+  raycaster.setFromCamera(ndc, camera);
+  for (const l of LINKS) if (raycaster.intersectObject(l.mesh, false).length) { l.go(); return; }
+  const hit = new V3(); if (!raycaster.ray.intersectPlane(groundPlane, hit)) return;
   if (hit.distanceTo(me.root.getWorldPosition(new V3())) > 45) return;
   walkTo(hit);
 }
@@ -745,7 +768,7 @@ $('gq').onchange = e => setQuality(e.target.value);
 let hp = 100;
 function setHP(v) { hp = clamp(v, 0, 100); $('hpv').textContent = Math.round(hp); }
 // 지도
-const MAPSPOTS = [['광화문 앞', 0, 15], ['연등길', 0, 4], ['그네', SWING.x - 1.4, SWING.z], ['경회루', -7, -12], ['근정전', 0, -21.5], ['동쪽 전각', 10, -12]];
+const MAPSPOTS = [['광화문 앞', 0, 15], ['연등길', 0, 4], ['그네', SWING.x - 1.4, SWING.z], ['경회루', -7, -12], ['근정전', 0, -21.5], ['운명전', 10, -12]];
 const mapC = $('mapC'), mg = mapC.getContext('2d');
 const toMap = (x, z) => [300 + x * 12, 520 - (z + 0) * 11.2];
 function drawMap() {
