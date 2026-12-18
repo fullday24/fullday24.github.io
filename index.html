@@ -330,7 +330,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-18-1700';
+window.BUILD = '2026-12-18-1710';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -1916,6 +1916,7 @@ const CLOTHES = [
   { id: 'suit', name: '정장', slot: 'outfit', price: 100, color: '#2b2f3a', ic: 'suit', c: { top: 0x2b2f3a, bot: 0x2b2f3a, shirt: true, tie: true, shoe: 0x1a1a1a, belt: 0x111111 } },
   { id: 'swim', name: '수영복', slot: 'outfit', price: 100, color: '#1e63e9', ic: 'trunks', c: { top: SKIN, bot: SKIN, trunks: 0x1e63e9, belt: SKIN, shoe: SKIN }, cf: { top: 0xe0405a, arm: SKIN, bot: SKIN, trunks: 0xe0405a, belt: 0xe0405a, shoe: SKIN } },
   { id: 'uniform', name: '교복', slot: 'outfit', price: 100, color: '#1f2a44', ic: 'suit', c: { top: 0x1f2a44, bot: 0x3a3f4a, shirt: true, tie: true, shoe: 0x1a1a1a, belt: 0x1a1a1a }, cf: { top: 0x1f2a44, bot: SKIN, skirt: 0x3a4f7a, shirt: true, tie: true, shoe: 0x1a1a1a, belt: 0x1f2a44 } },
+  { id: 'king', name: '왕 옷 (관리자)', slot: 'outfit', price: 0, color: '#b8202e', ic: 'hanbok', admin: true, c: {} },
   { id: 'jacket', name: '자켓', slot: 'top', price: 100, color: '#8a5a34', ic: 'jacket', c: { top: 0x8a5a34, shirt: true } },
 ];
 const ACCS = [
@@ -1957,12 +1958,12 @@ function earn(n) { SHOP.coins += n; saveShop(); showCoins(); }
 function lookColors(eq = SHOP.eq, g = 'm') {
   const c = { top: PLAYER_CLOTHES.top, arm: null, bot: PLAYER_CLOTHES.bot, shoe: PLAYER_CLOTHES.shoe, belt: PLAYER_CLOTHES.belt, skirt: null, trunks: null, shirt: false, tie: false };
   const it = id => CLOTHES.find(x => x.id === (id === 'swimM' || id === 'swimW' ? 'swim' : id));
-  if (eq.outfit && it(eq.outfit)) { const o = it(eq.outfit); Object.assign(c, g === 'f' && o.cf ? o.cf : o.c); }
+  if (eq.outfit && it(eq.outfit) && !it(eq.outfit).admin) { const o = it(eq.outfit); Object.assign(c, g === 'f' && o.cf ? o.cf : o.c); }
   else { if (eq.top && it(eq.top)) Object.assign(c, it(eq.top).c); if (eq.bottom && it(eq.bottom)) Object.assign(c, it(eq.bottom).c); }
   return c;
 }
 function applyLook(p, eq = SHOP.eq) {
-  const w = p && p.look; if (!w) return; const king = p === me ? isAdmin() : !!p.adm;
+  const w = p && p.look; if (!w) return; const king = eq.outfit === 'king' && (p === me ? isAdmin() : !!p.adm); // 왕 옷은 관리자만
   const c = king ? { top: 0xb8202e, arm: 0xb8202e, bot: 0xb8202e, shoe: 0x161616, belt: 0xe2b13c, skirt: null, trunks: null, shirt: false, tie: false } : lookColors(eq, (() => { if (p.gender) return p.gender; try { return p === me ? myGender() : 'm'; } catch (e) { return 'm'; } })());
   w.tMesh.material = M(c.top); w.armMeshes.forEach(m => m.material = M(c.arm ?? c.top)); w.legMeshes.forEach(m => m.material = M(c.bot)); w.shoeMeshes.forEach(m => m.material = M(c.shoe)); w.beltMesh.material = M(c.belt);
   w.skirt.visible = !!c.skirt; if (c.skirt) w.skirt.material = M(c.skirt);
@@ -1974,7 +1975,7 @@ function applyLook(p, eq = SHOP.eq) {
 function isWorn(item, acc) { return acc ? !!SHOP.eq.acc[item.id] : (SHOP.eq[item.slot] === item.id); }
 let shopTab = 'c';
 function renderShop() {
-  const acc = shopTab === 'a', list = acc ? ACCS : CLOTHES;
+  const acc = shopTab === 'a', list = acc ? ACCS : CLOTHES.filter(it => !it.admin || isAdmin());
   $('tabC').classList.toggle('on', !acc); $('tabA').classList.toggle('on', acc); showCoins();
   $('shopGrid').innerHTML = list.map(it => { const own = SHOP.owned.includes(it.id), worn = own && isWorn(it, acc);
     return `<div class="it${worn ? ' worn' : ''}"><svg viewBox="0 0 24 24" style="fill:${it.color}">${ICONS[it.ic]}</svg><b>${it.name}</b><i>${own ? (worn ? '입는 중' : '가지고 있음') : won(it.price)}</i><button data-id="${it.id}" class="${own ? (worn ? 'off' : 'own') : ''}">${own ? (worn ? (acc ? '빼기' : '벗기') : (acc ? '하기' : '입기')) : '사기'}</button></div>`; }).join('');
