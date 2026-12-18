@@ -330,7 +330,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-18-1630';
+window.BUILD = '2026-12-18-1645';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -738,6 +738,23 @@ function wardrobe(r) {
   part(wt, WGEO.watch, 0x2a2a2a, 0, 0, 0); const f = part(wt, WGEO.face, 0xdfe6ee, -.088, 0, 0); f.rotation.z = Math.PI / 2;
   const nk = new THREE.Group(); nk.position.set(0, .5, .02); nk.rotation.x = Math.PI / 2 - .35; r.torso.add(nk); nk.visible = false; w.acc.necklace = nk;
   part(nk, WGEO.neck, 0xe2b13c, 0, 0, 0); part(nk, new THREE.SphereGeometry(.035, 10, 8), 0xe2b13c, 0, .16, .02);
+  // 책가방 (등)
+  const bp = new THREE.Group(); bp.position.set(0, .26, -.3); r.torso.add(bp); bp.visible = false; w.acc.backpack = bp;
+  part(bp, box(.42, .46, .18), 0x1E63E9, 0, 0, 0, true); part(bp, box(.34, .18, .05), 0x0B3D91, 0, -.1, -.1); for (const sx of [-1, 1]) { const st = part(bp, box(.05, .5, .04), 0x0B3D91, sx * .14, .06, .14); st.rotation.x = -.25; }
+  // 핸드백 (왼손)
+  const hb = new THREE.Group(); hb.position.set(0, -.42, .02); r.arms[0].add(hb); hb.visible = false; w.acc.handbag = hb;
+  part(hb, box(.26, .19, .1), 0xd45c7a, 0, -.12, 0, true); { const h = part(hb, new THREE.TorusGeometry(.08, .012, 6, 14, Math.PI), 0x8a3048, 0, -.03, 0); } part(hb, box(.05, .03, .01), 0xe2b13c, 0, -.08, .055);
+  // 캐리어 (옆에서 끌어요)
+  const cr = new THREE.Group(); cr.position.set(.52, 0, -.12); r.root.add(cr); cr.visible = false; w.acc.carrier = cr;
+  part(cr, box(.36, .56, .24), 0x2f86b8, 0, .38, 0, true); for (const x of [-.1, 0, .1]) part(cr, box(.012, .5, .245), 0x266f98, x, .38, 0);
+  for (const x of [-.06, .06]) part(cr, cyl(.012, .012, .3, 6), 0x9aa3ab, x, .8, -.06); part(cr, box(.16, .03, .03), 0x333333, 0, .95, -.06);
+  for (const [x, z] of [[-.13, -.09], [.13, -.09], [-.13, .09], [.13, .09]]) part(cr, cyl(.035, .035, .03, 8), 0x222222, x, .05, z).rotation.z = Math.PI / 2;
+  // 왕 (관리자): 곤룡포 · 흉배 · 익선관
+  w.king = new THREE.Group(); w.king.visible = false; r.root.add(w.king);
+  w.robe = hide(part(r.hips, cyl(.24, .42, .66, 18), 0xb8202e, 0, -.17, 0, true));
+  w.badge = hide(part(r.torso, cyl(.1, .1, .02, 18), 0xe2b13c, 0, .26, .262)); w.badge.rotation.x = Math.PI / 2 - .17;
+  w.crown = new THREE.Group(); w.crown.visible = false; r.head.add(w.crown);
+  part(w.crown, cyl(.26, .28, .16, 18), 0x161616, 0, .24, 0); part(w.crown, cyl(.21, .22, .2, 16), 0x161616, 0, .36, -.06); for (const sx of [-1, 1]) { const wg = part(w.crown, box(.04, .22, .13), 0x161616, sx * .11, .5, -.2); wg.rotation.z = sx * -.15; }
   return w;
 }
 function person(kind, o = {}) {
@@ -765,7 +782,7 @@ function person(kind, o = {}) {
   const legs = [], legMeshes = [], shoeMeshes = [];
   for (const s of [1, -1]) { const g = new THREE.Group(); g.position.set(s * .105, 0, 0); hips.add(g); legMeshes.push(part(g, GEO.leg, o.bot, 0, -.2, 0, true)); shoeMeshes.push(part(g, GEO.shoe, o.shoe ?? 0xf2efe8, 0, -.43, .04)); legs.push(g); }
   let look = null;
-  if (kind === 'player') look = wardrobe({ torso, head, hips, arms, tMesh, beltMesh, armMeshes, legMeshes, shoeMeshes });
+  if (kind === 'player') look = wardrobe({ root, torso, head, hips, arms, tMesh, beltMesh, armMeshes, legMeshes, shoeMeshes });
   if (o.skirt) part(hips, GEO.skirt, o.bot, 0, -.08, 0, true);
   let jige = null;
   if (kind === 'player' && o.jige !== false) {
@@ -1475,7 +1492,7 @@ function startEat() { walkTarget = null; walkNext = []; me.state = 'eat'; me.bit
 function stopEat() { PLAY.props.fruit.visible = false; me.root.position.y = 0; }
 function startRide(m) { walkTarget = null; walkNext = []; RIDE.bike.visible = m === 'bike'; RIDE.moto.visible = m === 'moto'; me.state = rideSt('idle'); me.mv = false; showCount(m === 'bike' ? '자전거 타는 중 · 땅을 누르면 달려가요 · 버튼을 다시 누르면 내려요' : '오토바이 타는 중 · 땅을 누르면 달려가요 · 버튼을 다시 누르면 내려요'); if (S.master && S.fx) sfx.tap(); }
 function stopRide() { RIDE.bike.visible = RIDE.moto.visible = false; walkTarget = null; walkNext = []; }
-function suit(on) { const w = me.look; PLAY.props.mask.visible = on; PLAY.props.tewak.visible = on; if (!on) { applyLook(me); return; } const K = M(0x161616); w.tMesh.material = K; w.armMeshes.forEach(m => m.material = K); w.legMeshes.forEach(m => m.material = K); w.shoeMeshes.forEach(m => m.material = K); w.beltMesh.material = M(0xf08a24); w.skirt.visible = w.trunks.visible = w.shirt.visible = w.tie.visible = false; }
+function suit(on) { const w = me.look; PLAY.props.mask.visible = on; PLAY.props.tewak.visible = on; if (!on) { applyLook(me); return; } me.look.robe.visible = me.look.badge.visible = false; const K = M(0x161616); w.tMesh.material = K; w.armMeshes.forEach(m => m.material = K); w.legMeshes.forEach(m => m.material = K); w.shoeMeshes.forEach(m => m.material = K); w.beltMesh.material = M(0xf08a24); w.skirt.visible = w.trunks.visible = w.shirt.visible = w.tie.visible = false; }
 function startHaenyeo() { walkTarget = null; walkNext = []; suit(true); PLAY.hn = { t: 0, n: 0, z: clamp(me.root.position.z, 10, 60) }; sitAt(JX - 33, -.85, PLAY.hn.z, -Math.PI / 2); me.state = 'swim'; cam.tPitch = .45; cam.tDist = 8; cam.tYaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)) + Math.PI / 2; showCount('해녀 물질 · 물 위에서 숨 고르는 중'); }
 function stopHaenyeo() { suit(false); sitAt(JX - 25.5, 0, PLAY.hn.z, Math.PI / 2); }
 function startHike() { if (hp < 15) { toast('체력이 모자라요 · 한라봉을 먹거나 산스장에서 체력을 채워 주세요', 2400); mode = null; document.querySelectorAll('.bt[data-m]').forEach(b => b.classList.remove('on')); return; } walkTarget = null; walkNext = []; PLAY.hikeR = MT.r1 + .2; PLAY.top = false; sitAt(JX, 0, MT.z - PLAY.hikeR, 0); me.state = 'walk'; cam.tYaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)) + Math.PI; cam.tPitch = .3; cam.tDist = 9; showCount('한라산 오르는 중 · 해발 0m'); }
@@ -1874,8 +1891,8 @@ const CLOTHES = [
   { id: 'dress', name: '원피스', slot: 'outfit', price: 100, color: '#f2c94c', ic: 'dress', c: { top: 0xf2c94c, arm: SKIN, bot: SKIN, skirt: 0xf2c94c, belt: 0xf2c94c } },
   { id: 'hanbok', name: '한복', slot: 'outfit', price: 100, color: '#8fd3c1', ic: 'hanbok', c: { top: 0x8fd3c1, bot: 0x3a4f8a, belt: 0xd9485f } },
   { id: 'suit', name: '정장', slot: 'outfit', price: 100, color: '#2b2f3a', ic: 'suit', c: { top: 0x2b2f3a, bot: 0x2b2f3a, shirt: true, tie: true, shoe: 0x1a1a1a, belt: 0x111111 } },
-  { id: 'swimM', name: '수영복(남자)', slot: 'outfit', price: 100, color: '#1e63e9', ic: 'trunks', c: { top: SKIN, bot: SKIN, trunks: 0x1e63e9, belt: SKIN, shoe: SKIN } },
-  { id: 'swimW', name: '수영복(여자)', slot: 'outfit', price: 100, color: '#e0405a', ic: 'swimsuit', c: { top: 0xe0405a, arm: SKIN, bot: SKIN, trunks: 0xe0405a, belt: 0xe0405a, shoe: SKIN } },
+  { id: 'swim', name: '수영복', slot: 'outfit', price: 100, color: '#1e63e9', ic: 'trunks', c: { top: SKIN, bot: SKIN, trunks: 0x1e63e9, belt: SKIN, shoe: SKIN }, cf: { top: 0xe0405a, arm: SKIN, bot: SKIN, trunks: 0xe0405a, belt: 0xe0405a, shoe: SKIN } },
+  { id: 'uniform', name: '교복', slot: 'outfit', price: 100, color: '#1f2a44', ic: 'suit', c: { top: 0x1f2a44, bot: 0x3a3f4a, shirt: true, tie: true, shoe: 0x1a1a1a, belt: 0x1a1a1a }, cf: { top: 0x1f2a44, bot: SKIN, skirt: 0x3a4f7a, shirt: true, tie: true, shoe: 0x1a1a1a, belt: 0x1f2a44 } },
   { id: 'jacket', name: '자켓', slot: 'top', price: 100, color: '#8a5a34', ic: 'jacket', c: { top: 0x8a5a34, shirt: true } },
 ];
 const ACCS = [
@@ -1883,6 +1900,9 @@ const ACCS = [
   { id: 'hat', name: '모자', price: 100, color: '#e3c27a', ic: 'hat' },
   { id: 'watch', name: '시계', price: 100, color: '#dfe6ee', ic: 'watch' },
   { id: 'necklace', name: '목걸이', price: 100, color: '#e2b13c', ic: 'necklace' },
+  { id: 'backpack', name: '책가방', price: 100, color: '#1E63E9', ic: 'backpack' },
+  { id: 'handbag', name: '핸드백', price: 100, color: '#d45c7a', ic: 'handbag' },
+  { id: 'carrier', name: '캐리어', price: 100, color: '#2f86b8', ic: 'carrier' },
 ];
 const ICONS = {
   tee: '<path d="M8.5 4L4 7l2 3 2-1v11h8V9l2 1 2-3-4.5-3c-1 1.6-3.5 1.6-4.5 0z"/>',
@@ -1898,29 +1918,35 @@ const ICONS = {
   hat: '<ellipse cx="12" cy="16" rx="10" ry="3"/><path d="M6.5 16c0-7 11-7 11 0"/>',
   watch: '<rect x="9" y="2" width="6" height="20" rx="2" fill="#2a2a2a"/><circle cx="12" cy="12" r="4.2"/><path d="M12 9.5V12l1.6 1" fill="none" stroke="#333"/>',
   necklace: '<path d="M5 4c0 8 4 12 7 12s7-4 7-12" fill="none"/><circle cx="12" cy="18" r="2.3"/>',
+  backpack: '<path d="M9 5a3 3 0 0 1 6 0v1h1a3 3 0 0 1 3 3v11H5V9a3 3 0 0 1 3-3h1z"/><rect x="8" y="13" width="8" height="5" rx="1" fill="#0B3D91"/>',
+  handbag: '<path d="M8.5 9a3.5 3.5 0 0 1 7 0" fill="none" stroke="#8a3048" stroke-width="2"/><path d="M4 9h16l-1.5 11h-13z"/>',
+  carrier: '<rect x="6" y="7" width="12" height="13" rx="2"/><path d="M10 7V3h4v4" fill="none" stroke="#9aa3ab" stroke-width="1.6"/><circle cx="8.5" cy="21.5" r="1.2" fill="#222"/><circle cx="15.5" cy="21.5" r="1.2" fill="#222"/>',
 };
 const SHOP_KEY = 'gb3d_shop_v1';
 let SHOP = { coins: 0, given: { kettle: 0, beggar: 0 }, owned: [], eq: { top: null, bottom: null, outfit: null, acc: {} } };
 try { const d = JSON.parse(localStorage.getItem(SHOP_KEY) || 'null'); if (d && typeof d.coins === 'number') SHOP = { ...SHOP, ...d, eq: { ...SHOP.eq, ...(d.eq || {}), acc: { ...((d.eq || {}).acc || {}) } } }; } catch (e) { }
+{ const mv = id => (id === 'swimM' || id === 'swimW') ? 'swim' : id; SHOP.owned = [...new Set((SHOP.owned || []).map(mv))]; SHOP.eq.outfit = SHOP.eq.outfit && mv(SHOP.eq.outfit); }
 const saveShop = () => { try { localStorage.setItem(SHOP_KEY, JSON.stringify(SHOP)); } catch (e) { } };
 const won = n => n.toLocaleString('ko-KR') + ' 엽전';
 const isAdmin = () => { try { return isReserved(myName()) && !!adminKey(); } catch (e) { return false; } }; // 관리자는 엽전 무제한
 function showCoins() { const w = isAdmin() ? '무제한 엽전' : won(SHOP.coins); $('coins').textContent = w; $('shopCoins').textContent = isAdmin() ? '무제한' : won(SHOP.coins); const ch = $('chargeHave'); if (ch) ch.textContent = w; }
 function earn(n) { SHOP.coins += n; saveShop(); showCoins(); }
-function lookColors(eq = SHOP.eq) {
+function lookColors(eq = SHOP.eq, g = 'm') {
   const c = { top: PLAYER_CLOTHES.top, arm: null, bot: PLAYER_CLOTHES.bot, shoe: PLAYER_CLOTHES.shoe, belt: PLAYER_CLOTHES.belt, skirt: null, trunks: null, shirt: false, tie: false };
-  const it = id => CLOTHES.find(x => x.id === id);
-  if (eq.outfit && it(eq.outfit)) Object.assign(c, it(eq.outfit).c);
+  const it = id => CLOTHES.find(x => x.id === (id === 'swimM' || id === 'swimW' ? 'swim' : id));
+  if (eq.outfit && it(eq.outfit)) { const o = it(eq.outfit); Object.assign(c, g === 'f' && o.cf ? o.cf : o.c); }
   else { if (eq.top && it(eq.top)) Object.assign(c, it(eq.top).c); if (eq.bottom && it(eq.bottom)) Object.assign(c, it(eq.bottom).c); }
   return c;
 }
 function applyLook(p, eq = SHOP.eq) {
-  const w = p && p.look; if (!w) return; const c = lookColors(eq);
+  const w = p && p.look; if (!w) return; const king = p === me ? isAdmin() : !!p.adm;
+  const c = king ? { top: 0xb8202e, arm: 0xb8202e, bot: 0xb8202e, shoe: 0x161616, belt: 0xe2b13c, skirt: null, trunks: null, shirt: false, tie: false } : lookColors(eq, (() => { if (p.gender) return p.gender; try { return p === me ? myGender() : 'm'; } catch (e) { return 'm'; } })());
   w.tMesh.material = M(c.top); w.armMeshes.forEach(m => m.material = M(c.arm ?? c.top)); w.legMeshes.forEach(m => m.material = M(c.bot)); w.shoeMeshes.forEach(m => m.material = M(c.shoe)); w.beltMesh.material = M(c.belt);
   w.skirt.visible = !!c.skirt; if (c.skirt) w.skirt.material = M(c.skirt);
   w.trunks.visible = !!c.trunks; if (c.trunks) w.trunks.material = M(c.trunks);
   w.shirt.visible = !!c.shirt; w.tie.visible = !!c.tie;
   for (const a of ACCS) w.acc[a.id].visible = !!(eq.acc && eq.acc[a.id]);
+  w.robe.visible = w.badge.visible = w.crown.visible = king; if (king) w.acc.hat.visible = false; // 관리자는 왕 옷
 }
 function isWorn(item, acc) { return acc ? !!SHOP.eq.acc[item.id] : (SHOP.eq[item.slot] === item.id); }
 let shopTab = 'c';
@@ -2218,7 +2244,7 @@ function nameSprite(text, adm) {
 function addPeer(o) {
   if (!o || o.id === NET.id || NET.peers.has(o.id)) return;
   const p = person('player', { ...PLAYER_CLOTHES }); const x = Number.isFinite(+o.x) ? +o.x : BX, z = Number.isFinite(+o.z) ? +o.z : 4;
-  p.root.position.set(x, 0, z); p.tx = x; p.tz = z; p.ry = +o.ry || 0; p.root.rotation.y = p.ry; applyLook(p, o.eq || {}); setGender(p, o.g); p.bs = o.s || '';
+  p.root.position.set(x, 0, z); p.tx = x; p.tz = z; p.ry = +o.ry || 0; p.root.rotation.y = p.ry; p.adm = !!o.adm; p.eq = o.eq || {}; setGender(p, o.g); applyLook(p, p.eq); p.bs = o.s || '';
   p.sprite = nameSprite(o.name || '손님', o.adm); p.sprite.position.y = 2.2; p.root.add(p.sprite); p.name = o.name || '손님';
   ({ busan: busan.root, yang: yang.root, jeju: jeju.root }[zone] || scene).add(p.root); NET.peers.set(o.id, p);
 }
@@ -2228,8 +2254,8 @@ function netMsg(m) {
   else if (m.t === 'join') { addPeer(m); chatPeople(); }
   else if (m.t === 'bye') { const p = NET.peers.get(m.id); removePeer(m.id); chatPeople(); }
   else if (m.t === 'pos') { const p = NET.peers.get(m.id); if (p) { p.tx = +m.x; p.tz = +m.z; p.ry = +m.ry; p.bs = m.s || ''; } }
-  else if (m.t === 'eq') { const p = NET.peers.get(m.id); if (p) applyLook(p, m.eq || {}); }
-  else if (m.t === 'name') { const p = NET.peers.get(m.id); if (p) { p.root.remove(p.sprite); p.sprite.material.map.dispose(); p.sprite = nameSprite(m.name, m.adm); p.sprite.position.y = 2.2; p.root.add(p.sprite); p.name = m.name; setGender(p, m.g); } }
+  else if (m.t === 'eq') { const p = NET.peers.get(m.id); if (p) { p.eq = m.eq || {}; applyLook(p, p.eq); } }
+  else if (m.t === 'name') { const p = NET.peers.get(m.id); if (p) { p.root.remove(p.sprite); p.sprite.material.map.dispose(); p.sprite = nameSprite(m.name, m.adm); p.sprite.position.y = 2.2; p.root.add(p.sprite); p.name = m.name; p.adm = !!m.adm; setGender(p, m.g); applyLook(p, p.eq || {}); } }
   else if (m.t === 'chat') {
     const mine = m.id === NET.id; chatLine(m.name, m.text, mine, m.adm);
     const p = mine ? me : NET.peers.get(m.id); if (p && zone === 'busan' && chatOn) { const v = p.root.getWorldPosition(new V3()); v.y = 2.6; worldBubble(v, m.text); }
@@ -2292,6 +2318,7 @@ const RESERVED = ['관리자', '운영자', '운영진', '운영팀', '관리인
 const isReserved = n => { const t = String(n || '').replace(/\s+/g, '').toLowerCase(); return RESERVED.some(w => t.includes(w)); };
 const adminKey = () => { try { return localStorage.getItem('gb3d_admin') || ''; } catch (e) { return ''; } };
 showCoins(); // 관리자면 「무제한」으로 보여요
+setTimeout(() => applyLook(me), 0); // 관리자면 왕 옷
 const CHAT_HTTP = NET.url.replace(/^ws/, 'http').replace(/\/ws(\?.*)?$/, '');
 function setGender(p, g) { if (!p || !p.hairSets) return; p.gender = g === 'f' ? 'f' : 'm'; p.hairSets.m.forEach(m => m.visible = p.gender === 'm'); p.hairSets.f.forEach(m => m.visible = p.gender === 'f'); }
 const myGender = () => { try { return localStorage.getItem('gb3d_gender') === 'f' ? 'f' : 'm'; } catch (e) { return 'm'; } };
