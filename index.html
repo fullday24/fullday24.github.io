@@ -79,7 +79,8 @@ svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap
 #app.open #sandBtn{opacity:0;pointer-events:none}
 #travelFade{position:absolute;inset:0;z-index:30;display:grid;place-items:center;background:linear-gradient(#4f86cf,#d9e4ec);color:#fff;font-size:15px;font-weight:800;opacity:0;transition:opacity .45s;pointer-events:none}
 #travelFade.on{opacity:1}
-#chatLog{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 152px);max-height:150px;display:none;flex-direction:column;padding:8px 12px;border-radius:18px!important}
+#chatLog{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 152px);max-height:140px;display:none;flex-direction:column;padding:4px 6px;background:transparent!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;pointer-events:none;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 6px rgba(0,0,0,.55);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34px);mask-image:linear-gradient(to bottom,transparent 0,#000 34px)}
+#chatLog *{pointer-events:none}
 #chatLog.show{display:flex}
 #chatLog .hd{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;margin-bottom:4px}
 #chatLog .hd i{font-style:normal;font-weight:600;opacity:.8;text-align:right}
@@ -87,7 +88,11 @@ svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap
 #chatLines .cl b{color:#9cc0ff}
 #chatLines .cl.me b{color:#ffd54a}
 #chatLines .cl.sys{opacity:.7;font-size:11.5px}
-#chatBar{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 98px);height:46px;display:none;gap:6px;padding:5px;border-radius:999px!important;align-items:center}
+#chatBar{left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 98px);height:46px;display:none;gap:6px;padding:5px;border-radius:999px!important;align-items:center;background:rgba(22,26,36,.22)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#chatBar input{background:rgba(255,255,255,.82)!important}
+#chatOnBtn{left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 100px);height:40px;padding:0 16px;display:none;align-items:center;gap:6px;font-size:14px;font-weight:800}
+#chatOnBtn.show{display:flex}
+#app.open #chatOnBtn{opacity:0;pointer-events:none}
 #chatBar.show{display:flex}
 #chatBar input{flex:1;min-width:0;height:36px;border:0;border-radius:999px;padding:0 12px;font-size:15px;background:#fff;color:#14203a}
 #chatBar button{height:36px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:800;background:rgba(255,255,255,.16);flex:none}
@@ -192,16 +197,16 @@ select option{color:#222}
 #mapP{top:calc(env(safe-area-inset-top) + 64px)}
 #mapC{width:100%;height:auto;border-radius:14px;touch-action:none}
 #mapP p{font-size:12px;opacity:.85;margin-top:8px;text-align:center}
-#ask{position:absolute;inset:0;z-index:15;display:none;place-items:center;background:rgba(10,20,45,.35)}
-#ask.show{display:grid}
-#ask .card{width:82%;max-width:320px;border-radius:24px!important;padding:24px 20px 18px;text-align:center}
-#ask .t{font-size:13px;font-weight:700;color:#cfe0ff;margin-bottom:8px}
-#ask .q{font-size:18px;font-weight:800;line-height:1.4;margin-bottom:6px}
-#ask .s{font-size:13px;opacity:.85;margin-bottom:18px}
-#ask .btns{display:flex;gap:10px}
-#ask .btns button{flex:1;height:48px;border-radius:999px;font-size:16px;font-weight:800}
-#askNo{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45)!important}
-#askYes{background:#1E63E9}
+#ask,#chatAsk{position:absolute;inset:0;z-index:15;display:none;place-items:center;background:rgba(10,20,45,.35)}
+#ask.show,#chatAsk.show{display:grid}
+#ask .card,#chatAsk .card{width:82%;max-width:320px;border-radius:24px!important;padding:24px 20px 18px;text-align:center}
+#ask .t,#chatAsk .t{font-size:13px;font-weight:700;color:#cfe0ff;margin-bottom:8px}
+#ask .q,#chatAsk .q{font-size:18px;font-weight:800;line-height:1.4;margin-bottom:6px}
+#ask .s,#chatAsk .s{font-size:13px;opacity:.85;margin-bottom:18px}
+#ask .btns,#chatAsk .btns{display:flex;gap:10px}
+#ask .btns button,#chatAsk .btns button{flex:1;height:48px;border-radius:999px;font-size:16px;font-weight:800}
+#askNo,#chatAskNo{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45)!important}
+#askYes,#chatAskYes{background:#1E63E9}
 #askYes:active,#askNo:active{transform:scale(.97)}
 #loading{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(#4f86cf,#d9e4ec);font-size:15px;font-weight:700;transition:opacity .4s}
 </style>
@@ -313,8 +318,10 @@ select option{color:#222}
 
   <button id="sandBtn" class="ui" type="button">모래 토닥토닥<small id="sandN">0 / 60</small></button>
   <div id="enter"><form class="card dark" id="enterBox" role="dialog" aria-modal="true" aria-labelledby="enterQ" autocomplete="off"><div class="t">힐링 · 입장</div><div class="q" id="enterQ">어떤 이름으로 들어갈까요?</div><input id="enterName" maxlength="10" placeholder="닉네임 (10자까지)" enterkeyhint="done"><input id="enterKey" type="password" maxlength="64" placeholder="관리자 비밀번호" autocomplete="current-password"><div class="gsel"><button type="button" data-g="m" class="on">남자</button><button type="button" data-g="f">여자</button></div><div class="s">닉네임은 헌팅존 대화에서 다른 손님에게 보여요</div><div class="btns"><button type="button" id="enterNo">취소</button><button type="submit" id="enterGo">입장하기</button></div></form></div>
+  <div id="chatAsk"><div class="card dark" role="dialog" aria-modal="true" aria-labelledby="chatAskQ"><div class="t">부산 해운대 · 헌팅존</div><div class="q" id="chatAskQ">채팅 기능을<br>활성화 하시겠습니까?</div><div class="s">켜면 헌팅존 손님들과 글로 대화할 수 있어요.<br>욕설·전화번호는 쓸 수 없어요.</div><div class="btns"><button id="chatAskNo">아니오</button><button id="chatAskYes">예</button></div></div></div>
+  <button id="chatOnBtn" class="ui dark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>채팅 켜기</button>
   <div id="chatLog" class="ui dark"><div class="hd"><span id="chatWho">헌팅존</span><i id="chatState"></i></div><div id="chatLines"></div></div>
-  <form id="chatBar" class="ui dark" autocomplete="off"><button type="button" id="chatName">이름</button><input id="chatIn" maxlength="60" placeholder="헌팅존 대화 · 말을 써 보세요" enterkeyhint="send"><button id="chatSend" type="submit">보내기</button></form>
+  <form id="chatBar" class="ui dark" autocomplete="off"><button type="button" id="chatName">이름</button><input id="chatIn" maxlength="60" placeholder="헌팅존 대화 · 말을 써 보세요" enterkeyhint="send"><button id="chatSend" type="submit">보내기</button><button type="button" id="chatOff">끄기</button></form>
   <div id="give"><div class="card dark" role="dialog" aria-modal="true" aria-labelledby="giveQ"><div class="t" id="giveT">헌금</div><div class="q" id="giveQ">얼마를 넣을까요?</div><div class="s" id="giveS"></div><div class="amt"><button data-a="-100">−100</button><input id="giveN" type="number" inputmode="numeric" min="100" step="100" value="100" aria-label="헌금할 엽전"><button data-a="100">+100</button></div><div class="quick"><button data-q="100">100</button><button data-q="500">500</button><button data-q="1000">1,000</button><button data-q="all">전부</button></div><div class="btns"><button id="giveNo">그만두기</button><button id="giveYes">헌금하기</button></div><div class="tot" id="giveTot"></div></div></div>
 
   <div id="loading">힐링 공간을 여는 중…</div>
@@ -2164,7 +2171,7 @@ function netMsg(m) {
   else if (m.t === 'name') { const p = NET.peers.get(m.id); if (p) { p.root.remove(p.sprite); p.sprite.material.map.dispose(); p.sprite = nameSprite(m.name, m.adm); p.sprite.position.y = 2.2; p.root.add(p.sprite); p.name = m.name; setGender(p, m.g); } }
   else if (m.t === 'chat') {
     const mine = m.id === NET.id; chatLine(m.name, m.text, mine, m.adm);
-    const p = mine ? me : NET.peers.get(m.id); if (p && zone === 'busan') { const v = p.root.getWorldPosition(new V3()); v.y = 2.6; worldBubble(v, m.text); }
+    const p = mine ? me : NET.peers.get(m.id); if (p && zone === 'busan' && chatOn) { const v = p.root.getWorldPosition(new V3()); v.y = 2.6; worldBubble(v, m.text); }
   }
   else if (m.t === 'slow') toast('조금 천천히 보내 주세요', 1400);
   else if (m.t === 'bad') toast('욕설·비속어(초성 포함)는 쓸 수 없어요', 2000);
@@ -2184,7 +2191,13 @@ function updatePeers(dt) {
 // 대화 화면 (헌팅존 안에 들어가면 보여요)
 let chatShown = null;
 function inHunting() { if (zone !== 'busan') return false; const p = me.root.position, lx = p.x - BX; return lx > HZ.x0 - .5 && lx < HZ.x1 + .5 && p.z > HZ.z0 - 1 && p.z < HZ.z1 + .5; }
-function updChatUI() { const s = inHunting(); if (s === chatShown) return; chatShown = s; $('chatBar').classList.toggle('show', s); $('chatLog').classList.toggle('show', s); if (s) chatPeople(); }
+let chatOn = false; // 헌팅존에서 「예」를 누른 사람만 채팅을 봐요
+function updChatUI() { const s = inHunting(); if (s === chatShown) return; chatShown = s; $('chatAsk').classList.toggle('show', !!s && !chatOn); applyChat(); }
+function applyChat() { const v = !!chatShown && chatOn; $('chatBar').classList.toggle('show', v); $('chatLog').classList.toggle('show', v); $('chatOnBtn').classList.toggle('show', !!chatShown && !chatOn && !$('chatAsk').classList.contains('show')); if (v) { chatPeople(); const b = $('chatLines'); b.scrollTop = b.scrollHeight; } }
+$('chatAskYes').onclick = () => { chatOn = true; $('chatAsk').classList.remove('show'); applyChat(); sfx.tap(); toast('채팅을 켰어요 · 끄려면 입력창 옆 「끄기」를 누르세요', 2200); };
+$('chatAskNo').onclick = () => { $('chatAsk').classList.remove('show'); applyChat(); toast('채팅을 켜지 않았어요 · 아래 「채팅 켜기」로 언제든 켤 수 있어요', 2400); };
+$('chatOnBtn').onclick = () => { chatOn = true; applyChat(); sfx.tap(); };
+$('chatOff').onclick = () => { chatOn = false; $('chatIn').blur(); applyChat(); toast('채팅을 껐어요', 1400); };
 function chatPeople() { $('chatWho').textContent = NET.ok ? `헌팅존 · 지금 ${NET.peers.size + 1}명` : '헌팅존'; }
 function chatState(t) { $('chatState').textContent = t; chatPeople(); }
 function chatAdd(el) { const box = $('chatLines'); box.appendChild(el); while (box.children.length > 40) box.firstChild.remove(); box.scrollTop = box.scrollHeight; }
@@ -2197,7 +2210,7 @@ $('chatBar').addEventListener('submit', e => {
   netSend({ t: 'chat', text: t }); $('chatIn').value = '';
 });
 $('chatName').onclick = () => openEnter(true);
-['pointerdown', 'pointerup', 'wheel'].forEach(ev => { $('chatBar').addEventListener(ev, e => e.stopPropagation()); $('chatLog').addEventListener(ev, e => e.stopPropagation()); });
+['pointerdown', 'pointerup', 'wheel'].forEach(ev => { $('chatBar').addEventListener(ev, e => e.stopPropagation()); $('chatOnBtn').addEventListener(ev, e => e.stopPropagation()); $('chatAsk').addEventListener(ev, e => e.stopPropagation()); });
 chatSys('헌팅존 대화방이에요. 서로 존중해 주세요. 전화번호·주소 같은 개인정보는 올리지 마세요.');
 
 const BSPOTS = [['해운대점집', BX + JEOM.x, 34.2], ['불우이웃돕기', BX + CHARITY.x, 32.6], ['헌팅존', BX, 21], ['해수욕장', BX - 8, -2], ['바다', BX + 6, -24]];
