@@ -1228,6 +1228,7 @@ function drawMap() {
   for (const [n, x, z] of MAPSPOTS) { const [px, py] = toMap(x, z); mg.fillStyle = 'rgba(20,24,34,.62)'; const w = mg.measureText(n).width + 20; mg.beginPath(); mg.roundRect(px - w / 2, py - 16, w, 30, 15); mg.fill(); mg.fillStyle = '#fff'; mg.fillText(n, px, py + 7); }
   for (const pr of pairs) for (const p of pr.men) { const [x, y] = toMap(p.root.position.x, p.root.position.z); mg.fillStyle = '#d23a2a'; mg.beginPath(); mg.arc(x, y, 6, 0, 7); mg.fill(); }
   for (const p of crowd) { const [x, y] = toMap(p.root.position.x, p.root.position.z); mg.fillStyle = '#fff'; mg.beginPath(); mg.arc(x, y, 5, 0, 7); mg.fill(); }
+  for (const pp of NET.peers.values()) { const [x, y] = toMap(pp.root.position.x, pp.root.position.z); mg.fillStyle = '#ff6b9a'; mg.beginPath(); mg.arc(x, y, 7, 0, 7); mg.fill(); }
   const wp = me.root.getWorldPosition(new V3()); const [x, y] = toMap(wp.x, wp.z); mg.fillStyle = '#1e63e9'; mg.strokeStyle = '#fff'; mg.lineWidth = 4; mg.beginPath(); mg.arc(x, y, 11, 0, 7); mg.fill(); mg.stroke();
 }
 mapC.addEventListener('click', e => { const r = mapC.getBoundingClientRect(), mx = (e.clientX - r.left) / r.width * 600, my = (e.clientY - r.top) / r.height * 640; let best = null, bd = 1e9; for (const s of (zone === 'busan' ? BSPOTS : MAPSPOTS)) { const [px, py] = toMap(s[1], s[2]); const d = Math.hypot(px - mx, py - my); if (d < bd) { bd = d; best = s; } } if (best && bd < 70) { closePanels(); if (mode) setMode(null); walkTo(new V3(best[1], 0, best[2])); toast(`${best[0]}(으)로 걸어가요`, 1500); } else { closePanels(); walkTo(new V3((zone === 'busan' ? BX : 0) + (mx - 300) / 5.7, 0, 62 - (my - 18) / 5.7)); } });
@@ -1601,7 +1602,7 @@ function goZone(z) {
     seoulBaked.visible = z === 'seoul'; busan.root.visible = z === 'busan'; app.classList.toggle('busan', z === 'busan');
     $('place').firstChild.textContent = zz.name + ' ';
     $('mapTitle').textContent = z === 'busan' ? '부산 해운대 지도' : '경복궁 · 광화문 거리 지도';
-    if (z === 'busan') netConnect(); else netClose();
+    netClose(); netConnect(); // 지역마다 다른 방 (서울 · 해운대)
     updMoveP(); chatShown = null;
     f.classList.remove('on'); setTimeout(() => f.remove(), 450);
     toast(z === 'busan' ? '부산 해운대에 왔어요! 뒤쪽(해변 위) 「헌팅존」에서 다른 손님과 대화할 수 있어요' : '경복궁으로 돌아왔어요', 3000);
@@ -1614,18 +1615,18 @@ $('moveBtn').onclick = openMove; $('place').onclick = openMove;
 
 /* ───────── 16-5. 헌팅존 대화 (다른 플레이어와 실시간) ─────────
    대화 서버: 클라우드플레어 워커 fullday24-chat (같은 방 사람끼리 위치·옷·대화만 주고받아요. 대화는 저장하지 않아요) */
-const NET = { url: 'wss://fullday24-chat.oksaju-payment.workers.dev/ws?room=haeundae', ws: null, id: null, peers: new Map(), ok: false, sendT: 0, last: '', retry: null };
-{ const q = new URLSearchParams(location.search).get('chat'); if (q && location.hostname === 'localhost' && /^ws:\/\/localhost:\d+$/.test(q)) NET.url = q + '/ws?room=haeundae'; } // 내 컴퓨터 시험용
+const NET = { url: 'wss://fullday24-chat.oksaju-payment.workers.dev/ws', ws: null, id: null, peers: new Map(), ok: false, sendT: 0, last: '', retry: null };
+{ const q = new URLSearchParams(location.search).get('chat'); if (q && location.hostname === 'localhost' && /^ws:\/\/localhost:\d+$/.test(q)) NET.url = q + '/ws'; } // 내 컴퓨터 시험용
 const myName = () => { let n = null; try { n = localStorage.getItem('gb3d_name'); } catch (e) { } if (n && isReserved(n) && !adminKey()) return '손님'; if (!n) { n = '손님' + Math.floor(1000 + Math.random() * 9000); try { localStorage.setItem('gb3d_name', n); } catch (e) { } } return n; };
 const cleanChat = t => String(t || '').replace(/https?:\/\/\S+|www\.\S+/gi, '(링크 삭제)').replace(/\d[\d\s.-]{6,}\d/g, '(숫자 가림)').replace(/[<>]/g, '').trim().slice(0, 60);
 function netSend(o) { if (NET.ok && NET.ws) try { NET.ws.send(JSON.stringify(o)); } catch (e) { } }
 function netConnect() {
-  if (NET.ws || zone !== 'busan') return; clearTimeout(NET.retry);
-  let ws; try { ws = new WebSocket(NET.url); } catch (e) { return; }
+  if (NET.ws) return; clearTimeout(NET.retry);
+  let ws; try { ws = new WebSocket(NET.url + '?room=' + (zone === 'busan' ? 'haeundae' : 'seoul')); } catch (e) { return; }
   NET.ws = ws; chatState('대화 서버에 연결하는 중…');
   ws.onopen = () => { NET.ok = true; const p = me.root.position; ws.send(JSON.stringify({ t: 'hi', name: myName(), key: adminKey() || undefined, g: myGender(), eq: SHOP.eq, x: p.x, z: p.z, ry: me.root.rotation.y })); chatState(''); };
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (er) { return; } netMsg(m); };
-  ws.onclose = () => { const was = NET.ws === ws; NET.ok = false; if (was) NET.ws = null; for (const id of [...NET.peers.keys()]) removePeer(id); if (was && zone === 'busan') { chatState('대화 서버와 연결이 끊겼어요 · 다시 연결하는 중…'); NET.retry = setTimeout(netConnect, 5000); } };
+  ws.onclose = () => { const was = NET.ws === ws; NET.ok = false; if (was) NET.ws = null; for (const id of [...NET.peers.keys()]) removePeer(id); if (was) { chatState('대화 서버와 연결이 끊겼어요 · 다시 연결하는 중…'); NET.retry = setTimeout(netConnect, 5000); } };
   ws.onerror = () => { };
 }
 function netClose() { clearTimeout(NET.retry); const w = NET.ws; NET.ws = null; NET.ok = false; if (w) { w.onclose = null; try { w.close(); } catch (e) { } } for (const id of [...NET.peers.keys()]) removePeer(id); }
@@ -1640,9 +1641,9 @@ function addPeer(o) {
   const p = person('player', { ...PLAYER_CLOTHES }); const x = Number.isFinite(+o.x) ? +o.x : BX, z = Number.isFinite(+o.z) ? +o.z : 4;
   p.root.position.set(x, 0, z); p.tx = x; p.tz = z; p.ry = +o.ry || 0; p.root.rotation.y = p.ry; applyLook(p, o.eq || {}); setGender(p, o.g); p.bs = o.s || '';
   p.sprite = nameSprite(o.name || '손님', o.adm); p.sprite.position.y = 2.2; p.root.add(p.sprite); p.name = o.name || '손님';
-  busan.root.add(p.root); NET.peers.set(o.id, p);
+  (zone === 'busan' ? busan.root : scene).add(p.root); NET.peers.set(o.id, p);
 }
-function removePeer(id) { const p = NET.peers.get(id); if (!p) return; busan.root.remove(p.root); p.sprite.material.map.dispose(); p.sprite.material.dispose(); NET.peers.delete(id); }
+function removePeer(id) { const p = NET.peers.get(id); if (!p) return; if (p.root.parent) p.root.parent.remove(p.root); p.sprite.material.map.dispose(); p.sprite.material.dispose(); NET.peers.delete(id); }
 function netMsg(m) {
   if (m.t === 'welcome') { NET.id = m.id; (m.peers || []).forEach(addPeer); (m.recent || []).forEach(c => chatLine(c.name, c.text, false, c.adm)); chatPeople(); }
   else if (m.t === 'join') { addPeer(m); chatPeople(); }
@@ -1658,7 +1659,6 @@ function netMsg(m) {
   else if (m.t === 'full') { toast('헌팅존에 사람이 꽉 찼어요. 잠시 뒤 다시 와 주세요', 2600); chatState('사람이 꽉 찼어요'); }
 }
 function updatePeers(dt) {
-  if (zone !== 'busan') return;
   for (const p of NET.peers.values()) {
     const ps = p.root.position, dx = p.tx - ps.x, dz = p.tz - ps.z, d = Math.hypot(dx, dz);
     p.root.visible = p.bs !== 'boat'; if (p.bs === 'boat') continue;
@@ -1704,7 +1704,7 @@ function drawMapB() {
 const RESERVED = ['관리자', '운영자', '운영진', '운영팀', '관리인', '어드민', 'admin', '매니저'];
 const isReserved = n => { const t = String(n || '').replace(/\s+/g, '').toLowerCase(); return RESERVED.some(w => t.includes(w)); };
 const adminKey = () => { try { return localStorage.getItem('gb3d_admin') || ''; } catch (e) { return ''; } };
-const CHAT_HTTP = NET.url.replace(/^ws/, 'http').replace(/\/ws\?.*$/, '');
+const CHAT_HTTP = NET.url.replace(/^ws/, 'http').replace(/\/ws(\?.*)?$/, '');
 function setGender(p, g) { if (!p || !p.hairSets) return; p.gender = g === 'f' ? 'f' : 'm'; p.hairSets.m.forEach(m => m.visible = p.gender === 'm'); p.hairSets.f.forEach(m => m.visible = p.gender === 'f'); }
 const myGender = () => { try { return localStorage.getItem('gb3d_gender') === 'f' ? 'f' : 'm'; } catch (e) { return 'm'; } };
 function setMyTag() { if (me.nameTag) { me.root.remove(me.nameTag); me.nameTag.material.map.dispose(); me.nameTag.material.dispose(); } me.nameTag = nameSprite(myName(), isReserved(myName()) && !!adminKey()); me.nameTag.position.y = 2.2; me.nameTag.visible = !(mode === 'tan' || mode === 'boat'); me.root.add(me.nameTag); }
@@ -1738,7 +1738,7 @@ $('enterBox').addEventListener('submit', async e => {
   netSend({ t: 'name', name: n, g: enterG, key: adminKey() || undefined }); toast(`${n}님, 환영해요!`, 1600);
 });
 ['pointerdown', 'pointerup', 'wheel'].forEach(ev => $('enter').addEventListener(ev, e => e.stopPropagation()));
-setGender(me, myGender()); setMyTag();
+setGender(me, myGender()); setMyTag(); netConnect(); // 서울에서도 다른 손님이 보여요
 { let has = false, n = ''; try { has = !!localStorage.getItem('gb3d_gender'); n = localStorage.getItem('gb3d_name') || ''; } catch (e) { } if (!has || (isReserved(n) && !adminKey())) openEnter(false); }
 
 /* ───────── 17. 함께 있는 느낌 (서버 자리) ─────────
