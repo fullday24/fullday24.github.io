@@ -236,6 +236,7 @@ select option{color:#222}
 #askYes,#chatAskYes{background:#1E63E9}
 #askYes:active,#askNo:active{transform:scale(.97)}
 #loading{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(#4f86cf,#d9e4ec);font-size:15px;font-weight:700;transition:opacity .4s}
+#app[data-bar=cave] #bMusic{display:none}
 </style>
 </head>
 <body>
@@ -296,6 +297,7 @@ select option{color:#222}
     <button class="bt k-cave" data-m="photo"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.8"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/></svg><span>사진</span></button>
     <button class="bt k-cave" data-m="clap"><svg viewBox="0 0 24 24"><path d="M8 13.5l4.5-6.2a1.4 1.4 0 0 1 2.3 1.6l-2.3 3.4M10.6 9.8l3.5-4.8a1.4 1.4 0 0 1 2.3 1.6l-3.6 5.2M14.6 7.6l.9-1.2a1.4 1.4 0 0 1 2.3 1.6L14.5 13M6.5 14.5c-1.5 3 .3 6.2 3.6 7 3.3.8 6-1 7.4-3.6l2-3.8a1.4 1.4 0 0 0-2.4-1.4l-1.6 2.3"/><path d="M3.5 7.5l2 1.2M5 4l1.3 2.2"/></svg><span>박수</span></button>
     <button class="bt k-seoul k-hanok k-park k-nuri" data-m="swing"><svg viewBox="0 0 24 24"><path d="M4 21L7.5 3h9L20 21M9.5 3v11M14.5 3v11M8.5 14h7"/></svg><span>그네타기</span></button>
+    <button class="bt k-cave" data-m="caveout"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg><span>동굴나가기</span></button>
     <button class="bt" id="bMusic"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>배경음악</span></button>
   </div>
 
@@ -368,7 +370,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-20-0040';
+window.BUILD = '2026-12-20-0100';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -2765,6 +2767,7 @@ function setMode(m) {
   if (m === mode) m = null;
   if (m === 'yaho') { if (modeAllowed('yaho')) doYaho(); return; }
   if (m === 'lantern' || m === 'photo' || m === 'clap') { if (modeAllowed(m)) doAct(m); return; }
+  if (m === 'caveout') { if (zone === 'chung' && chung.dark) caveTP(false); return; }
   if (m === 'cavewalk') { if (modeAllowed(m)) caveWalk(); return; }
   if (m && m !== mode && !modeAllowed(m)) return;
   if (mode === 'jegi') stopJegi(); if (mode === 'swing') stopSwing(); if (mode === 'gonjang' || mode === 'seokgo') closeStage(); if (BEACH_MODES.includes(mode)) stopBeach(mode); if (MODE_STOP[mode]) { MODE_STOP[mode](); me.state = 'idle'; me.root.rotation.x = me.root.rotation.z = 0; if (me.nameTag) me.nameTag.visible = true; hideCount(); }
