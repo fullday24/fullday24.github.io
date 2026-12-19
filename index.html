@@ -370,7 +370,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-20-0200';
+window.BUILD = '2026-12-20-0230';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -3250,6 +3250,7 @@ const cleanChat = t => String(t || '').replace(/https?:\/\/\S+|www\.\S+/gi, '(�
 const mySrc = () => { // 손님이 어디서 왔는지: yt(유튜브) · ig(인스타) · etc(기타) · direct(직접)
   try { const o = sessionStorage.getItem('fd24_src'); if (o) return o; } catch (e) { }
   let s = (new URLSearchParams(location.search).get('from') || '').toLowerCase().replace(/[^a-z]/g, '').slice(0, 8);
+  if (!s) { const ua = navigator.userAgent || ''; if (/Instagram/i.test(ua)) s = 'ig'; else if (/KAKAOTALK|FBAN|FBAV|NAVER\(inapp|Line\//i.test(ua)) s = 'etc'; }
   if (!s) { const r = (document.referrer || '').toLowerCase(); s = /youtu/.test(r) ? 'yt' : /instagram/.test(r) ? 'ig' : /threads|facebook|kakao|naver|google|tiktok/.test(r) ? 'etc' : r && !/fullday24\.github\.io/.test(r) ? 'etc' : 'direct'; }
   if (s === 'youtube') s = 'yt'; if (s === 'insta' || s === 'instagram') s = 'ig';
   try { sessionStorage.setItem('fd24_src', s); } catch (e) { } return s; };
