@@ -167,6 +167,8 @@ svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap
 #scopeV i{position:absolute;background:rgba(255,255,255,.35)}
 #scopeV .h{left:calc(50% - 6vmin);top:46%;width:12vmin;height:1px}
 #scopeV .v{left:50%;top:calc(46% - 6vmin);width:1px;height:12vmin}
+#scopeV button{position:absolute;top:calc(46% - 28px);width:56px;height:56px;border-radius:50%;background:rgba(30,99,233,.85);color:#fff;font-size:22px;pointer-events:auto;border:2px solid rgba(255,255,255,.7);touch-action:none}
+#scopeV .sl{left:4%}#scopeV .sr{right:4%}
 #musicT{font-weight:inherit}
 #bottom{bottom:calc(env(safe-area-inset-bottom) + 14px);left:10px;right:10px;height:76px;display:flex;padding:6px}
 .bt{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.3);border-radius:999px;white-space:nowrap}
@@ -359,7 +361,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-19-2300';
+window.BUILD = '2026-12-19-2330';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -2466,15 +2468,18 @@ function startViking() {
 }
 function stopViking() { const V = gg.vk; V.ride = false; if (me.root.parent !== V.seat) return; V.seat.remove(me.root); scene.add(me.root); me.root.position.set(GX - 7.6, 0, -26); me.root.rotation.set(0, -Math.PI / 2, 0); if (me.jige) me.jige.visible = true; cam.tPitch = .4; cam.tDist = 8.4; }
 function scopeTargets() { const L = gg.posts.map(P => new V3(P.sx, 1.35, P.z)); const r = gg.relief; if (r.st === 'go') { const m = r.men; L.push(new V3((m[0].p.root.position.x + m[1].p.root.position.x) / 2, 1.35, (m[0].p.root.position.z + m[1].p.root.position.z) / 2)); } return L; }
-function scopeLabel() { const n = gg.scopeI; showCount((n < 3 ? `망원경 · 강 건너 제${n + 1}초소` : '망원경 · 교대하러 가는 군인') + ' · 화면을 누르면 다음 · 버튼을 다시 누르면 내려와요'); }
+function scopeLabel() { const n = gg.scopeI; showCount((n < 3 ? `망원경 · 강 건너 제${n + 1}초소` : '망원경 · 교대하러 가는 군인') + ' · 밀거나 ◀ ▶로 좌우 · 누르면 다음 초소'); }
 function startScope() {
-  walkTarget = null; walkNext = []; me.root.position.set(GX + 5.4, 0, -105.6); me.root.rotation.set(0, Math.PI / 2, 0); me.state = 'idle'; me.root.visible = false; gg.scopeI = 0; gg.scopeAim.copy(scopeTargets()[0]); gg.scopeOn = true;
-  let v = $('scopeV'); if (!v) { v = document.createElement('div'); v.id = 'scopeV'; v.innerHTML = '<i class="h"></i><i class="v"></i>'; app.appendChild(v); } v.classList.add('on');
+  walkTarget = null; walkNext = []; me.root.position.set(GX + 5.4, 0, -105.6); me.root.rotation.set(0, Math.PI / 2, 0); me.state = 'idle'; me.root.visible = false; gg.scopeI = 0; gg.pan = 0; gg.panDir = 0; gg.scopeAim.copy(scopeTargets()[0]); gg.scopeOn = true;
+  let v = $('scopeV'); if (!v) { v = document.createElement('div'); v.id = 'scopeV'; v.innerHTML = '<i class="h"></i><i class="v"></i><button class="sl">◀</button><button class="sr">▶</button>'; app.appendChild(v);
+    for (const [c, d] of [['.sl', -1], ['.sr', 1]]) { const b = v.querySelector(c); b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); gg.panDir = d; }); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => gg.panDir = 0); b.addEventListener('click', e => e.stopPropagation()); } } v.classList.add('on');
   scopeLabel(); toast('길 끝 망원경으로 강 건너 초소를 보고 있어요 · 화면을 누르면 다음 초소로 돌려요', 2800);
 }
-function scopeNext() { gg.scopeI = (gg.scopeI + 1) % scopeTargets().length; scopeLabel(); sfx.tick(); }
+function scopeNext() { gg.pan = 0; gg.scopeI = (gg.scopeI + 1) % scopeTargets().length; scopeLabel(); sfx.tick(); }
 function stopScope() { gg.scopeOn = false; me.root.visible = true; me.root.position.set(GX + 5.4, 0, -104.6); const v = $('scopeV'); if (v) v.classList.remove('on'); resize(); }
-function scopeCam() { const L = scopeTargets(), T = L[Math.min(gg.scopeI, L.length - 1)]; gg.scopeAim.lerp(T, .07); camera.position.set(GX + 5.7, 1.85, -106.6); if (camera.fov !== 6.5) { camera.fov = 6.5; camera.updateProjectionMatrix(); } camera.lookAt(gg.scopeAim.x, gg.scopeAim.y + Math.sin(elapsed * .9) * .02, gg.scopeAim.z); }
+function scopeCam() { const L = scopeTargets(), T = L[Math.min(gg.scopeI, L.length - 1)]; gg.scopeAim.lerp(T, .07); const E = new V3(GX + 5.7, 1.85, -106.6); camera.position.copy(E); if (camera.fov !== 6.5) { camera.fov = 6.5; camera.updateProjectionMatrix(); }
+  gg.pan = clamp(gg.pan + (gg.panDir || 0) * .008, -.75, .75); // 좌우로 돌려 보기 (왼쪽 = 강 위쪽, 오른쪽 = 강 아래쪽)
+  const d = gg.scopeAim.clone().sub(E), c = Math.cos(gg.pan), s2 = Math.sin(gg.pan), dx = d.x * c - d.z * s2, dz = d.x * s2 + d.z * c; camera.lookAt(E.x + dx, gg.scopeAim.y + Math.sin(elapsed * .9) * .02, E.z + dz); }
 function soldierStep(s, dt) { const p = s.p, dx = s.tx - p.root.position.x, dz = s.tz - p.root.position.z, d = Math.hypot(dx, dz);
   if (d > .06) { const st = Math.min(d, dt * 1.2); p.root.position.x += dx / d * st; p.root.position.z += dz / d * st; p.state = 'patrol'; p.speed = 1; p.root.rotation.y = angLerp(p.root.rotation.y, Math.atan2(dx, dz), 1 - Math.exp(-8 * dt)); return false; }
   p.state = s.idle; p.root.rotation.y = angLerp(p.root.rotation.y, s.face, 1 - Math.exp(-6 * dt)); return true; }
@@ -2601,7 +2606,7 @@ const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2(), groundPlane 
 canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptrs.size === 1) down = { x: e.clientX, y: e.clientY, t: performance.now(), moved: false }; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); dist0 = cam.tDist; if (down) down.moved = true; } closePanels(); });
 canvas.addEventListener('pointermove', e => {
   const pr = ptrs.get(e.pointerId); if (!pr) return; const dx = e.clientX - pr.x, dy = e.clientY - pr.y; pr.x = e.clientX; pr.y = e.clientY;
-  if (ptrs.size === 1 && down) { if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 9) down.moved = true; if (down.moved) { cam.tYaw -= dx * .0065; cam.tPitch = clamp(cam.tPitch + dy * .004, .12, 1.15); } }
+  if (ptrs.size === 1 && down) { if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 9) down.moved = true; if (down.moved) { if (gg.scopeOn) { gg.pan = clamp(gg.pan - dx * .0016, -.75, .75); return; } cam.tYaw -= dx * .0065; cam.tPitch = clamp(cam.tPitch + dy * .004, .12, 1.15); } }
   else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0 > 0) cam.tDist = clamp(dist0 * pinch0 / d, 4, 17); }
 });
 const endPtr = e => { if (ptrs.size === 1 && down && !down.moved && performance.now() - down.t < 450) tapGround(e.clientX, e.clientY); ptrs.delete(e.pointerId); if (ptrs.size === 0) down = null; };
