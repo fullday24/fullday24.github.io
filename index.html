@@ -361,7 +361,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-19-2330';
+window.BUILD = '2026-12-20-0010';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -1514,8 +1514,8 @@ const drawMapJ = () => drawMapZ('#86a95e', [[-90, -60, 90, -20, '#2f86b8'], [-90
 const chung = { root: new THREE.Group(), walkers: [], vols: [], fount: [], lanterns: [], water: null, pool: null, light: null, dark: false, act: null, photoN: 0, lanternN: 0, cam: null, strollA: 0 };
 scene.add(chung.root); chung.root.visible = false;
 const PD = { z: -40, r: 22, ring: 24.6 };                                  // 궁남지 연못 (가운데 x 0, z -40)
-const CAVE = { TR: 5.2, cy: 2.4, walk: 3.3, hall: { x: 0, z: -214, r: 13 }, pts: [], lights: [] };
-const CAVE_PATH = [[0, -64], [0, -98], [0, -132], [0, -166], [0, -201]];
+const CAVE = { TR: 5.2, cy: 2.4, walk: 3.3, hall: { x: 0, z: -404, r: 13 }, pts: [], lights: [] };
+const CAVE_PATH = [[0, -64], [0, -120], [0, -180], [0, -240], [0, -300], [0, -360], [0, -391]];
 const GLOW_TEX = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
 const glowSprite = (col, s, op = 1) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: col, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending })); sp.scale.set(s, s, 1); return sp; };
 const mhC = (x, z) => 30 * Math.sqrt(Math.max(0, 1 - (x / 48) ** 2 - ((z + 158) / 90) ** 2)); // 동굴 산 높이
@@ -1597,15 +1597,15 @@ const mhC = (x, z) => 30 * Math.sqrt(Math.max(0, 1 - (x / 48) ** 2 - ((z + 158) 
   const P = CAVE.pts, tan = i => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], d = Math.hypot(b.x - a.x, b.z - a.z) || 1; return { x: (b.x - a.x) / d, z: (b.z - a.z) / d }; };
   // 색 조명 자리 (보라 · 하늘 · 분홍 · 초록 · 주황 · 파랑)
   const LC = [0x8a5cff, 0x27d3ff, 0xff4fa3, 0x3dff9a, 0xffb03a, 0x4f7bff];
-  for (let k = 0; k < 14; k++) { const i = Math.round((k + .6) / 14.2 * (P.length - 1)), t = tan(i), sd = k % 2 ? 1 : -1, nx = t.z * sd, nz = -t.x * sd;
+  for (let k = 0; k < 28; k++) { const i = Math.round((k + .6) / 28.2 * (P.length - 1)), t = tan(i), sd = k % 2 ? 1 : -1, nx = t.z * sd, nz = -t.x * sd;
     CAVE.lights.push({ x: P[i].x + nx * 3.7, y: .4, z: P[i].z + nz * 3.7, c: new THREE.Color(LC[k % 6]) }); }
-  for (const [hx, hz, k] of [[-9, -209, 0], [9, -211, 1], [-6, -223, 2], [7, -222, 3], [0, -226, 4]]) CAVE.lights.push({ x: hx, y: .4, z: hz, c: new THREE.Color(LC[k]) });
+  for (const [hx, hz, k] of [[-9, -399, 0], [9, -401, 1], [-6, -413, 2], [7, -412, 3], [0, -416, 4]]) CAVE.lights.push({ x: hx, y: .4, z: hz, c: new THREE.Color(LC[k]) });
   const lit = (base, x, y, z) => { const c = base.clone().multiplyScalar(.1);
     for (const L of CAVE.lights) { const d2 = (x - L.x) ** 2 + ((y - L.y) * .8) ** 2 + (z - L.z) ** 2, f = 1.25 / (1 + d2 / 8); c.r += L.c.r * f * (.3 + base.r * .8); c.g += L.c.g * f * (.3 + base.g * .8); c.b += L.c.b * f * (.3 + base.b * .8); }
     c.r = Math.min(1, c.r); c.g = Math.min(1, c.g); c.b = Math.min(1, c.b); return c; };
   const caveMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
   const rockCol = (y, n) => new THREE.Color(y < .1 ? 0x4a4038 : y > 5.4 ? 0x9a8e78 : n > .05 ? 0xa89a80 : 0x8c7f6a);
-  { const TS = 300, RS = 18, geo = new THREE.TubeGeometry(curve, TS, CAVE.TR, RS, false), pa = geo.attributes.position, col = [];
+  { const TS = 640, RS = 18, geo = new THREE.TubeGeometry(curve, TS, CAVE.TR, RS, false), pa = geo.attributes.position, col = [];
     for (let i = 0; i <= TS; i++) { const c = curve.getPointAt(i / TS); for (let j = 0; j <= RS; j++) { const id = i * (RS + 1) + j; const v = new V3(pa.getX(id), pa.getY(id), pa.getZ(id)), n = .14 * Math.sin(i * .7 + j * 1.9) + .09 * Math.sin(i * .23 - j * 2.7) + R(-.05, .05);
       v.sub(c).multiplyScalar(1 + n).add(c); if (v.y < .03) v.y = .03; pa.setXYZ(id, v.x, v.y, v.z); const lc = lit(rockCol(v.y, n), v.x - X, v.y, v.z); col.push(lc.r, lc.g, lc.b); } }
     geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); const m = new THREE.Mesh(geo, caveMat); m.frustumCulled = false; root.add(m); }
@@ -1626,23 +1626,23 @@ const mhC = (x, z) => 30 * Math.sqrt(Math.max(0, 1 - (x / 48) ** 2 - ((z + 158) 
   // 빛나는 수정 · 동굴 끝 지하 연못
   { const CR = new THREE.Group(), CC = [0xb48cff, 0x7fe8ff, 0xff8fd0, 0x9dffcf];
     const cluster = (x, z, n, k) => { for (let i = 0; i < n; i++) { const s = R(.2, .55), c = mk(CR, new THREE.OctahedronGeometry(s, 0), CC[(k + i) % 4], X + x + R(-.6, .6), s * .9, z + R(-.6, .6), R(-.4, .4), R(0, 3), R(-.4, .4)); c.scale.y = R(1.6, 2.6); } };
-    for (let k = 0; k < 16; k++) { const i = Math.round((k + 1.2) / 17 * (P.length - 1)), t = tan(i), sd = k % 2 ? -1 : 1; cluster(P[i].x + t.z * sd * 3.9, P[i].z - t.x * sd * 3.9, 5, k); }
+    for (let k = 0; k < 32; k++) { const i = Math.round((k + 1.2) / 33 * (P.length - 1)), t = tan(i), sd = k % 2 ? -1 : 1; cluster(P[i].x + t.z * sd * 3.9, P[i].z - t.x * sd * 3.9, 5, k); }
     for (let k = 0; k < 14; k++) { const a = k / 14 * 6.28, r = R(9, 11); cluster(CAVE.hall.x + Math.cos(a) * r, CAVE.hall.z + Math.sin(a) * r, 5, k); }
     const m = new THREE.Mesh(geomOf(CR), new THREE.MeshBasicMaterial({ vertexColors: true })); m.frustumCulled = false; root.add(m); }
-  chung.pool = new THREE.Mesh(new THREE.CircleGeometry(3.4, 32), new THREE.MeshBasicMaterial({ color: 0x1fa3b5, transparent: true, opacity: .85 })); chung.pool.rotation.x = -Math.PI / 2; chung.pool.position.set(X + 6.5, .07, -213); root.add(chung.pool);
-  { const s = glowSprite(0x2fd8e8, 9, .3); s.position.set(X + 6.5, 1, -213); root.add(s); }
+  chung.pool = new THREE.Mesh(new THREE.CircleGeometry(3.4, 32), new THREE.MeshBasicMaterial({ color: 0x1fa3b5, transparent: true, opacity: .85 })); chung.pool.rotation.x = -Math.PI / 2; chung.pool.position.set(X + 6.5, .07, -403); root.add(chung.pool);
+  { const s = glowSprite(0x2fd8e8, 9, .3); s.position.set(X + 6.5, 1, -403); root.add(s); }
   // 화려한 동굴 속: 바닥 길 조명(색이 바뀌어요) · 빛기둥 · 반짝이 · 빛나는 종유석 · 광장의 큰 수정
-  { const N = [], n = Math.floor(135 / 1.6); for (let i = 0; i <= n; i++) { const z = -66 - i * 1.6; for (const sd of [-1, 1]) N.push([sd * 3.1, z, i * .03 + (sd > 0 ? .5 : 0)]); }
+  { const N = [], n = Math.floor(325 / 1.6); for (let i = 0; i <= n; i++) { const z = -66 - i * 1.6; for (const sd of [-1, 1]) N.push([sd * 3.1, z, i * .03 + (sd > 0 ? .5 : 0)]); }
     for (let k = 0; k < 40; k++) { const a = k / 40 * 6.28; N.push([CAVE.hall.x + Math.cos(a) * 8.2, CAVE.hall.z + Math.sin(a) * 8.2, k / 40]); }
     const im = new THREE.InstancedMesh(new THREE.SphereGeometry(.11, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff }), N.length), mt = new THREE.Matrix4();
     N.forEach(([x, z], i) => { mt.makeTranslation(X + x, .14, z); im.setMatrixAt(i, mt); im.setColorAt(i, new THREE.Color(0xffffff)); }); im.frustumCulled = false; root.add(im); chung.leds = { im, N, c: new THREE.Color() }; }
   chung.beams = []; for (const L of CAVE.lights) { const m = new THREE.Mesh(new THREE.ConeGeometry(1.3, 5.2, 18, 1, true), new THREE.MeshBasicMaterial({ color: L.c, transparent: true, opacity: .13, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending })); m.position.set(X + L.x * .92, 2.9, L.z); m.rotation.x = Math.PI; root.add(m); chung.beams.push(m); }
-  { const n = 900, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), PC = [0xb48cff, 0x7fe8ff, 0xff8fd0, 0x9dffcf, 0xffe08a].map(c => new THREE.Color(c));
-    for (let i = 0; i < n; i++) { const inH = i > 650, z = inH ? CAVE.hall.z + R(-11, 11) : R(-200, -68), x = inH ? R(-11, 11) : R(-4.3, 4.3); pos.set([X + x, R(.4, inH ? 9 : 6.6), z], i * 3); const c = PC[i % 5]; col.set([c.r, c.g, c.b], i * 3); }
+  { const n = 1600, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), PC = [0xb48cff, 0x7fe8ff, 0xff8fd0, 0x9dffcf, 0xffe08a].map(c => new THREE.Color(c));
+    for (let i = 0; i < n; i++) { const inH = i > 1350, z = inH ? CAVE.hall.z + R(-11, 11) : R(-390, -68), x = inH ? R(-11, 11) : R(-4.3, 4.3); pos.set([X + x, R(.4, inH ? 9 : 6.6), z], i * 3); const c = PC[i % 5]; col.set([c.r, c.g, c.b], i * 3); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
     chung.spark = new THREE.Points(g, new THREE.PointsMaterial({ size: .22, map: GLOW_TEX, vertexColors: true, transparent: true, opacity: .9, depthWrite: false, blending: THREE.AdditiveBlending })); chung.spark.frustumCulled = false; root.add(chung.spark); }
   { const GK = new THREE.Group(), GC = [0xc9a8ff, 0x9ff0ff, 0xffb0e0, 0xb8ffd8, 0xffe7a0];
-    for (let i = 0; i < 70; i++) { const z = R(-198, -70), x = R(-3.4, 3.4), ceil = CAVE.cy + Math.sqrt(CAVE.TR ** 2 - x * x) * .9 - .15, l = R(.5, 1.4); mk(GK, new THREE.ConeGeometry(R(.08, .18), l, 6), GC[i % 5], X + x, ceil - l / 2, z, Math.PI, 0, 0); }
+    for (let i = 0; i < 150; i++) { const z = R(-388, -70), x = R(-3.4, 3.4), ceil = CAVE.cy + Math.sqrt(CAVE.TR ** 2 - x * x) * .9 - .15, l = R(.5, 1.4); mk(GK, new THREE.ConeGeometry(R(.08, .18), l, 6), GC[i % 5], X + x, ceil - l / 2, z, Math.PI, 0, 0); }
     const m = new THREE.Mesh(geomOf(GK), new THREE.MeshBasicMaterial({ vertexColors: true })); m.frustumCulled = false; root.add(m); }
   { const g = new THREE.Group(); g.position.set(X + CAVE.hall.x, 0, CAVE.hall.z - 5); root.add(g); chung.bigC = g;
     const mat = new THREE.MeshBasicMaterial({ color: 0xb48cff, transparent: true, opacity: .9 }); chung.bigCm = mat;
@@ -1659,7 +1659,7 @@ const mhC = (x, z) => 30 * Math.sqrt(Math.max(0, 1 - (x / 48) ** 2 - ((z + 158) 
   glowPq('출구 · 부여 입구로 나가요', X, 4.2, -67.6, 4.4, .8, Math.PI, '#0B3D91', '#FFFFFF');
   const signAt = (f, text, side, bg) => { const i = Math.round(f * (P.length - 1)), t = tan(i); glowPq(text, X + P[i].x + t.z * side * 3.5, 2.3, P[i].z - t.x * side * 3.5, 2.8, .66, Math.atan2(-t.x, -t.z), bg, '#FFFFFF'); };
   signAt(.03, '고수동굴 탐험 시작!', 1, '#3a3550'); signAt(.25, '종유석 터널', -1, '#5a3d8a'); signAt(.485, '중간지점 · 석순 동굴길', 1, '#1f6b8a'); signAt(.7, '빛의 동굴', -1, '#8a2f6b'); signAt(.9, '수정 동굴', 1, '#2f6b8a');
-  glowPq('크리스탈 광장 · 고수동굴 끝', X, 5.2, -225.5, 5.2, .9, 0, '#3a3550', '#FFFFFF');
+  glowPq('크리스탈 광장 · 고수동굴 끝', X, 5.2, -415.5, 5.2, .9, 0, '#3a3550', '#FFFFFF');
   // 동굴 안에서 나를 비추는 불빛 (동굴에 있을 때만 켜져요)
   chung.light = new THREE.PointLight(0xffe2c0, 0, 15, 1.4); root.add(chung.light);
   // "안녕하세유~" 하며 돌아다니는 사람들
@@ -1688,7 +1688,7 @@ function blockedC(lx, lz) {
 }
 function freeSpotC(v) {
   let lx = v.x - CX, lz = v.z; { const inC = me.root.position.z < -66.8; if (!inC && lz < -65.5) lz = -65.4; if (inC && lz > -68.6) lz = -68.4; }
-  if (lz < -66.8) { if (!inHall(lx, lz)) { const [i, d] = caveNear(lx, lz); if (d >= CAVE.walk - .2) { const q = CAVE.pts[i], k = (CAVE.walk - .4) / Math.max(d, .01); lx = q.x + (lx - q.x) * k; lz = q.z + (lz - q.z) * k; } } v.x = CX + lx; v.z = lz; return v; }
+  if (lz < -66.8) { if (!inHall(lx, lz)) lx = 0; else { lx = 0; lz = Math.max(lz, CAVE.hall.z + 4); } v.x = CX + lx; v.z = lz; return v; }
   lx = clamp(lx, -43.5, 43.5); lz = Math.min(lz, 25.4); if (lz > 15.5) lx = clamp(lx, -13.6, 13.6);
   if (lz < -65.5) lz = -65.4;
   const r = Math.hypot(lx, lz - PD.z);
@@ -1725,7 +1725,7 @@ function chungRoute(p, t) {
   if (rb === 'cave') { around(cur, { x: 0, z: 24 }); W({ x: 0, z: 24 }); return out; }
   around(cur, b); W(b); return out;
 }
-const drawMapC = () => drawMapZ('#86a95e', [['o', 0, -100, 34, '#6d8a55'], ['o', 0, -135, 40, '#6d8a55'], ['o', 0, -170, 40, '#6d8a55'], ['o', 0, -205, 34, '#6d8a55'], ['o', 0, PD.z, 26, '#d8c7a2'], ['o', 0, PD.z, 23.2, '#9d978c'], ['o', 0, PD.z, 21.8, '#3f6f5a'], [-1.8, -15, 1.8, 14, '#d8c7a2'], [-1.15, -35.8, 1.15, -17.2, '#9a5a3a'], ['o', 0, PD.z, 4.6, '#cfc5b0'], ...CAVE.pts.filter((_, i) => i % 2 === 0).map(p => ['o', p.x, p.z, 3.3, '#2c2640']), ['o', CAVE.hall.x, CAVE.hall.z, 10, '#2c2640']], CSPOTS);
+const drawMapC = () => drawMapZ('#86a95e', [['o', 0, -100, 34, '#6d8a55'], ['o', 0, -135, 40, '#6d8a55'], ['o', 0, -170, 40, '#6d8a55'], ['o', 0, -205, 34, '#6d8a55'], ['o', 0, -240, 34, '#6d8a55'], ['o', 0, -280, 34, '#6d8a55'], ['o', 0, -320, 34, '#6d8a55'], ['o', 0, -360, 34, '#6d8a55'], ['o', 0, -400, 30, '#6d8a55'], ['o', 0, PD.z, 26, '#d8c7a2'], ['o', 0, PD.z, 23.2, '#9d978c'], ['o', 0, PD.z, 21.8, '#3f6f5a'], [-1.8, -15, 1.8, 14, '#d8c7a2'], [-1.15, -35.8, 1.15, -17.2, '#9a5a3a'], ['o', 0, PD.z, 4.6, '#cfc5b0'], ...CAVE.pts.filter((_, i) => i % 2 === 0).map(p => ['o', p.x, p.z, 3.3, '#2c2640']), ['o', CAVE.hall.x, CAVE.hall.z, 10, '#2c2640']], CSPOTS);
 
 
 /* ───────── 10-5. 전라도 전주 한옥마을 + 순천만 공원 (「이동」으로 가는 곳) ─────────
@@ -1881,7 +1881,7 @@ function makeSwing(BK, root, wx, z, zoneName, h = 5.2) {
   JL.blocks.push([-24.4, 22.7, -23.1, 23.3], [-24.4, 24.7, -23.1, 25.3]);
   for (let i = 0; i < 12; i++) { const a = -1.5 + i / 11 * 3, h = R(8, 15); mk(BK, new THREE.ConeGeometry(R(12, 18), h, 7), [0x5f7d4a, 0x6d8a55, 0x56744a][i % 3], X + Math.sin(a) * 75, h / 2 - .5, 60 + Math.cos(a) * 70, 0, R(0, 3), 0); }
   // "아따, 참말로~" 하며 돌아다니는 사람들
-  const JT = ['아따, 참말로~', '아따 오늘 날씨가 참말로 거시기하네~'], ring = (dir, n = 26, r = JL.ring) => Array.from({ length: n }, (_, k) => { const a = dir * k / n * Math.PI * 2; return [Math.sin(a) * r, JL.lz + Math.cos(a) * r]; });
+  const JT = ['아따, 참말로~', '오늘 날씨 참말로 거시기하네~'], ring = (dir, n = 26, r = JL.ring) => Array.from({ length: n }, (_, k) => { const a = dir * k / n * Math.PI * 2; return [Math.sin(a) * r, JL.lz + Math.cos(a) * r]; });
   addWalker(jeolla.walkers, root, X, 'woman', { top: 0xf2b6c8, bot: 0x5a6aa8, skirt: true, shoe: 0xf4f0ea }, [[-2.8, -10], [-2.8, -104]], JT);
   addWalker(jeolla.walkers, root, X, 'man', { top: 0xe7e2d6, bot: 0x6b6f78, shoe: 0x2a2a2a }, [[3, -104], [3, -10]], JT);
   addWalker(jeolla.walkers, root, X, 'woman', { top: 0xffd84a, bot: 0xc8102e, skirt: true, shoe: 0x222222 }, [[-3.2, -40], [-3.2, -90]], JT);
@@ -1965,7 +1965,7 @@ const drawMapJL = () => drawMapZ('#86a95e', [[-14, -8.2, 14, 12.4, '#cfc5b0'], [
     const s1 = glowSprite(0x8a5cff, 7, .45); s1.position.set(X, 2.6, 29.6); root.add(s1);
     [[0x27d3ff, -2.6], [0xff4fa3, 2.4], [0x3dff9a, 0]].forEach(([c, x]) => { const g2 = glowSprite(c, 2.2, .8); g2.position.set(X + x, 1.2 + Math.abs(x) * .3, 30.6); root.add(g2); }); }
   for (const sx of [-1, 1]) mk(BK, box(.55, 13.5, .55), 0x4a3a2a, X + sx * 6.6, 6.75, 25.6);
-  { const pq = plaque(root, '단양 고수동굴', X, 12.3, 25.3, 10.6, 2.0, Math.PI, '#3a3550', '#FFFFFF'); pq.material.emissive = new THREE.Color(0x8a5cff); pq.material.emissiveIntensity = .4; }
+  { const pq = plaque(root, '고수동굴', X, 12.3, 25.3, 10.6, 2.0, Math.PI, '#3a3550', '#FFFFFF'); pq.material.emissive = new THREE.Color(0x8a5cff); pq.material.emissiveIntensity = .4; }
   plaque(root, '천연기념물 석회암 동굴 · 안으로 걸어 들어가 보세유', X, 10.85, 25.3, 9.2, .66, Math.PI, '#FFFFFF', '#3a3550');
   root.add((() => { const m = new THREE.Mesh(geomOf(BK), bakedMat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; })());
 }
@@ -2120,7 +2120,7 @@ const GG = { blocks: [], circles: [], hill: { x: 0, z: 54, r: 7.6, h: 3.6 }, rin
   flat(4, 30, M(0xd8c7a2), 0, .012, 28);
   { const H = GG.hill; disc(new THREE.RingGeometry(GG.ring - 1.3, GG.ring + 1.3, 90), 0xd8c7a2, H.x, .012, H.z);
     const m = mk(BK, new THREE.SphereGeometry(H.r, 36, 14, 0, Math.PI * 2, 0, Math.PI / 2), 0x6fae4c, X + H.x, 0, H.z); m.scale.y = H.h / H.r; GG.circles.push([H.x, H.z, H.r + .3]);
-    // 평화둥이 동상 (풀데이24 새 캐릭터: 흰 몸 · 파란 머리 · 새싹 · 빨간 하트)
+    // 평화누리 동상 (풀데이24 새 캐릭터: 흰 몸 · 파란 머리 · 새싹 · 빨간 하트)
     const St = new THREE.Group(); St.position.set(X + H.x, H.h - .25, H.z); St.rotation.y = Math.PI; St.scale.setScalar(1.55); BK.add(St);
     mk(St, cyl(1.4, 1.6, .6, 24), 0xf4f4f4, 0, .3, 0); mk(St, cyl(1.42, 1.42, .1, 24), 0x1E63E9, 0, .55, 0);
     { const b = mk(St, new THREE.SphereGeometry(1, 24, 18), 0xffffff, 0, 1.65, 0); b.scale.set(1, 1.12, .95); }
@@ -2134,7 +2134,7 @@ const GG = { blocks: [], circles: [], hill: { x: 0, z: 54, r: 7.6, h: 3.6 }, rin
     mk(St, cyl(.03, .03, .35, 6), 0x3f8a3a, 0, 3.85, 0);
     for (const s of [-1, 1]) mk(St, new THREE.SphereGeometry(.2, 12, 10), 0xe0405a, s * .14, 2.02, .98); mk(St, new THREE.ConeGeometry(.27, .4, 14), 0xe0405a, 0, 1.8, .98, Math.PI, 0, 0);
     mk(BK, box(.14, 1.8, .14), 0x3a3f47, X + H.x - 1.2, .9, H.z - GG.ring - 2.0); mk(BK, box(.14, 1.8, .14), 0x3a3f47, X + H.x + 1.2, .9, H.z - GG.ring - 2.0);
-    plaque(root, '평화둥이 동산', X + H.x, 1.75, H.z - GG.ring - 1.92, 2.8, .66, Math.PI, '#1E63E9', '#FFFFFF'); GG.blocks.push([-1.4, H.z - GG.ring - 2.2, 1.4, H.z - GG.ring - 1.8]);
+    plaque(root, '평화누리 동산', X + H.x, 1.75, H.z - GG.ring - 1.92, 2.8, .66, Math.PI, '#1E63E9', '#FFFFFF'); GG.blocks.push([-1.4, H.z - GG.ring - 2.2, 1.4, H.z - GG.ring - 1.8]);
     const s1 = glowSprite(0x9fd0ff, 7, .25); s1.position.set(X + H.x, H.h + 4, H.z); root.add(s1); }
   // 알록달록 공 기둥 연못
   { const cx = 22, cz = 30, r = 6; disc(new THREE.CircleGeometry(r, 48), 0x6aa77a, cx, .05, cz); disc(new THREE.RingGeometry(r, r + .6, 48), 0x9d978c, cx, .06, cz);
@@ -2169,7 +2169,7 @@ const GG = { blocks: [], circles: [], hill: { x: 0, z: 54, r: 7.6, h: 3.6 }, rin
   for (let i = 0; i < 8; i++) { const a = (i + .5) / 8 * Math.PI * 2; if (Math.abs(a - Math.PI) < .4) continue; const r = GG.ring + 1.9, x = Math.sin(a) * r, z = GG.hill.z + Math.cos(a) * r; const g = new THREE.Group(); g.position.set(X + x, 0, z); g.rotation.y = a + Math.PI; BK.add(g); mk(g, box(1.8, .1, .5), 0x9a6a42, 0, .48, 0); mk(g, box(1.8, .5, .08), 0x9a6a42, 0, .75, -.26); for (const s of [-1, 1]) mk(g, box(.08, .46, .45), 0x3a3a3a, s * .75, .23, 0); }
   for (let i = 0; i < 10; i++) { const a = -1.4 + i / 9 * 2.8, h = R(9, 16); mk(BK, new THREE.ConeGeometry(R(12, 18), h, 7), [0x5f7d4a, 0x6d8a55, 0x56744a][i % 3], X + Math.sin(a) * 80, h / 2 - .5, 60 + Math.cos(a) * 70, 0, R(0, 3), 0); }
   // 지나가는 사람들
-  const IT = ['바이킹 타러 갈래요?', '강 건너 초소 보여요?', '망원경으로 보면 군인 아저씨들이 보여요'], PT = ['바람개비가 예쁘게 돌아가요~', '평화둥이 너무 귀엽다!', '오늘 바람이 딱 좋네요'];
+  const IT = ['바이킹 타러 갈래요?', '강 건너 초소 보여요?', '망원경으로 보면 군인 아저씨들이 보여요'], PT = ['바람개비가 예쁘게 돌아가요~', '평화누리 너무 귀엽다!', '오늘 바람이 딱 좋네요'];
   const ring = (dir, n = 26, r = GG.ring) => Array.from({ length: n }, (_, k) => { const a = dir * k / n * Math.PI * 2; return [Math.sin(a) * r, GG.hill.z + Math.cos(a) * r]; });
   addWalker(gg.walkers, root, X, 'woman', { top: 0xf2b6c8, bot: 0x5a6aa8, skirt: true, shoe: 0xf4f0ea }, [[-2.6, -10], [-2.6, -100]], IT);
   addWalker(gg.walkers, root, X, 'man', { top: 0x1d6fb8, bot: 0x3a3f47, shoe: 0x2a2a2a }, [[2.8, -100], [2.8, -10]], IT);
@@ -2182,7 +2182,7 @@ const GG = { blocks: [], circles: [], hill: { x: 0, z: 54, r: 7.6, h: 3.6 }, rin
   addWalker(gg.walkers, root, X, 'woman', { top: 0x27c3d8, bot: 0x3a3f47, skirt: true, shoe: 0x222222 }, [[-10, 64], [-34, 64], [-34, 30], [-10, 30]], PT);
   root.add((() => { const m = new THREE.Mesh(geomOf(BK), bakedMat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; })());
 }
-const GSPOTS = [['임진각 입구', GX, -5], ['운명전', GX + 8.5, -2.5], ['헌금함', GX - 8, -2.5], ['바이킹', GX - 19, -26], ['회전목마', GX - 37, -26], ['청룡열차', GX - 26, -57], ['범퍼카', GX - 16, -86], ['대관람차', GX - 36, -88], ['임진강', GX + 26, -45], ['초소', GX + 47, -65], ['망원경', GX + 5, -106], ['평화누리', GX, 16], ['평화둥이', GX, 54], ['바람의 언덕', GX - 28, 40], ['공 기둥', GX + 22, 30], ['조각상', GX + 30, 68]];
+const GSPOTS = [['임진각 입구', GX, -5], ['운명전', GX + 8.5, -2.5], ['헌금함', GX - 8, -2.5], ['바이킹', GX - 19, -26], ['회전목마', GX - 37, -26], ['청룡열차', GX - 26, -57], ['범퍼카', GX - 16, -86], ['대관람차', GX - 36, -88], ['임진강', GX + 26, -45], ['초소', GX + 47, -65], ['망원경', GX + 5, -106], ['평화누리', GX, 16], ['평화누리', GX, 54], ['바람의 언덕', GX - 28, 40], ['공 기둥', GX + 22, 30], ['조각상', GX + 30, 68]];
 // 걷기: 임진각(놀이공원·길) · 광장 · 평화누리 (놀이기구·언덕·연못은 돌아서 가요)
 function blockedGG(lx, lz) {
   for (const b of GG.blocks) if (jlIn(lx, lz, b)) return true;
@@ -2358,7 +2358,7 @@ const ringPt = a => { const q = SRING(); return new V3(q.x + Math.sin(a) * q.r, 
 function startStroll() {
   const p = me.root.position, q = SRING(); chung.strollA = Math.atan2(p.x - q.x, p.z - q.z);
   const pts = (zone === 'jeolla' ? jlRoute : zone === 'gyeonggi' ? ggRoute : chungRoute)(p, ringPt(chung.strollA)); walkTarget = pts.shift() || null; walkNext = pts;
-  me.speed = .62; showCount(zone === 'gyeonggi' ? '산책 중 · 평화둥이 동산을 천천히 돌아요 · 땅을 누르면 멈춰요' : zone === 'jeolla' ? '산책 중 · 순천만 호수정원을 천천히 돌아요 · 땅을 누르면 멈춰요' : '산책 중 · 궁남지 둘레길을 천천히 돌아요 · 땅을 누르면 멈춰요');
+  me.speed = .62; showCount(zone === 'gyeonggi' ? '산책 중 · 평화누리 동산을 천천히 돌아요 · 땅을 누르면 멈춰요' : zone === 'jeolla' ? '산책 중 · 순천만 호수정원을 천천히 돌아요 · 땅을 누르면 멈춰요' : '산책 중 · 궁남지 둘레길을 천천히 돌아요 · 땅을 누르면 멈춰요');
 }
 function stopStroll() { walkTarget = null; walkNext = []; }
 function flash() { const f = document.createElement('div'); f.style.cssText = 'position:absolute;inset:0;background:#fff;opacity:.9;pointer-events:none;z-index:50;transition:opacity .45s'; app.appendChild(f); requestAnimationFrame(() => requestAnimationFrame(() => f.style.opacity = 0)); setTimeout(() => f.remove(), 600); }
@@ -2377,7 +2377,7 @@ function doAct(k) {
   if (k === 'photo') chung.cam.visible = true;
 }
 function caveWalk() { // 한라산 오르듯: 누르면 중간지점 → 크리스탈 광장 → 입구 순서로 걸어가요
-  const z = me.root.position.z, go = z > -128 ? [-132, '중간지점(석순 동굴길)까지 걸어가요', 0] : z > -204 ? [-206.5, '동굴 끝 「크리스탈 광장」까지 걸어가요', 0] : [-66, '동굴 입구로 걸어 나가요', Math.PI];
+  const z = me.root.position.z, go = z > -224 ? [-228, '중간지점(석순 동굴길)까지 걸어가요', 0] : z > -392 ? [-396.5, '동굴 끝 「크리스탈 광장」까지 걸어가요', 0] : [-66, '동굴 입구로 걸어 나가요', Math.PI];
   walkTo(new V3(CX, 0, go[0])); cam.tYaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)) + go[2]; toast(go[1] + ' · 다시 누르면 다음 곳으로', 2200); }
 function caveTP(inside) { // 화면이 잠깐 어두워지고 동굴 안(또는 밖)으로 이어져요
   if (chung.tp) return; chung.tp = true; walkTarget = null; walkNext = []; if (mode) setMode(null);
@@ -2391,9 +2391,9 @@ function updateChung(dt) {
   if (zone !== 'chung') { if (chung.dark) { chung.dark = false; chung.light.intensity = 0; applyNight(); } return; }
   const t = elapsed, p = me.root.position, inCave = p.z < -66.8;
   if (!chung.tp && me.root.parent === scene) { if (!inCave && p.z > 23.3 && Math.abs(p.x - CX) < 3.4) caveTP(true); else if (inCave && p.z > -68.7) caveTP(false); }
-  if (inCave !== chung.dark) { chung.dark = inCave; if (inCave) { caveDark(); if (p.z > -75) cam.tYaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)); } else { applyNight(); scene.fog.near = 60; scene.fog.far = 200; chung.light.intensity = 0; cam.tDist = 8.4; cam.tPitch = .4; } }
+  if (inCave !== chung.dark) { chung.dark = inCave; if (inCave) { caveDark(); chung.caveBack = false; cam.tYaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)); } else { applyNight(); scene.fog.near = 60; scene.fog.far = 200; chung.light.intensity = 0; cam.tDist = 8.4; cam.tPitch = .4; } }
   if (chung.dark) { cam.tDist = Math.min(cam.tDist, 4.8); cam.tPitch = Math.min(cam.tPitch, .3);
-    if (walkTarget) cam.tYaw = angLerp(cam.tYaw, me.root.rotation.y + Math.PI, 1 - Math.exp(-2.2 * dt)); // 동굴에서는 카메라가 뒤에서 따라가요
+    if (walkTarget && Math.abs(walkTarget.z - p.z) > .3) chung.caveBack = walkTarget.z > p.z; { const off = chung.caveBack ? Math.PI : 0, k = Math.round((cam.tYaw - off) / (Math.PI * 2)); cam.tYaw = k * Math.PI * 2 + off; cam.tPitch = .22; } // 동굴은 일직선: 앞뒤로만 봐요 // 동굴에서는 카메라가 뒤에서 따라가요
     let best = null, bd = 1e9; for (const L of CAVE.lights) { const d = (L.x - (p.x - CX)) ** 2 + (L.z - p.z) ** 2; if (d < bd) { bd = d; best = L; } }
     chung.light.color.setHex(0xffe2c0).lerp(best.c, Math.max(0, .55 - Math.sqrt(bd) * .05)); chung.light.intensity = 34; { const d = camera.position.clone().sub(p); d.y = 0; d.setLength(1.8); chung.light.position.set(p.x + d.x, 2.6, p.z + d.z); }
     chung.pool.material.color.setHSL(.52, .7, .38 + Math.sin(t * 1.3) * .04);
@@ -2478,8 +2478,8 @@ function startScope() {
 function scopeNext() { gg.pan = 0; gg.scopeI = (gg.scopeI + 1) % scopeTargets().length; scopeLabel(); sfx.tick(); }
 function stopScope() { gg.scopeOn = false; me.root.visible = true; me.root.position.set(GX + 5.4, 0, -104.6); const v = $('scopeV'); if (v) v.classList.remove('on'); resize(); }
 function scopeCam() { const L = scopeTargets(), T = L[Math.min(gg.scopeI, L.length - 1)]; gg.scopeAim.lerp(T, .07); const E = new V3(GX + 5.7, 1.85, -106.6); camera.position.copy(E); if (camera.fov !== 6.5) { camera.fov = 6.5; camera.updateProjectionMatrix(); }
-  gg.pan = clamp(gg.pan + (gg.panDir || 0) * .008, -.75, .75); // 좌우로 돌려 보기 (왼쪽 = 강 위쪽, 오른쪽 = 강 아래쪽)
-  const d = gg.scopeAim.clone().sub(E), c = Math.cos(gg.pan), s2 = Math.sin(gg.pan), dx = d.x * c - d.z * s2, dz = d.x * s2 + d.z * c; camera.lookAt(E.x + dx, gg.scopeAim.y + Math.sin(elapsed * .9) * .02, E.z + dz); }
+  gg.pan = clamp(gg.pan + (gg.panDir || 0) * .35, -60, 60); // 좌우: 강 건너 초소 줄만 (제1초소 ~ 제3초소)
+  const az = clamp(gg.scopeAim.z + gg.pan, -95, -35); gg.pan = az - gg.scopeAim.z; camera.lookAt(gg.posts[0].sx, gg.scopeAim.y + Math.sin(elapsed * .9) * .02, az); }
 function soldierStep(s, dt) { const p = s.p, dx = s.tx - p.root.position.x, dz = s.tz - p.root.position.z, d = Math.hypot(dx, dz);
   if (d > .06) { const st = Math.min(d, dt * 1.2); p.root.position.x += dx / d * st; p.root.position.z += dz / d * st; p.state = 'patrol'; p.speed = 1; p.root.rotation.y = angLerp(p.root.rotation.y, Math.atan2(dx, dz), 1 - Math.exp(-8 * dt)); return false; }
   p.state = s.idle; p.root.rotation.y = angLerp(p.root.rotation.y, s.face, 1 - Math.exp(-6 * dt)); return true; }
@@ -2606,7 +2606,7 @@ const raycaster = new THREE.Raycaster(), ndc = new THREE.Vector2(), groundPlane 
 canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptrs.size === 1) down = { x: e.clientX, y: e.clientY, t: performance.now(), moved: false }; if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); dist0 = cam.tDist; if (down) down.moved = true; } closePanels(); });
 canvas.addEventListener('pointermove', e => {
   const pr = ptrs.get(e.pointerId); if (!pr) return; const dx = e.clientX - pr.x, dy = e.clientY - pr.y; pr.x = e.clientX; pr.y = e.clientY;
-  if (ptrs.size === 1 && down) { if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 9) down.moved = true; if (down.moved) { if (gg.scopeOn) { gg.pan = clamp(gg.pan - dx * .0016, -.75, .75); return; } cam.tYaw -= dx * .0065; cam.tPitch = clamp(cam.tPitch + dy * .004, .12, 1.15); } }
+  if (ptrs.size === 1 && down) { if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 9) down.moved = true; if (down.moved) { if (zone === 'chung' && chung.dark) return; if (gg.scopeOn) { gg.pan = clamp(gg.pan - dx * .06, -60, 60); return; } cam.tYaw -= dx * .0065; cam.tPitch = clamp(cam.tPitch + dy * .004, .12, 1.15); } }
   else if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y); if (pinch0 > 0) cam.tDist = clamp(dist0 * pinch0 / d, 4, 17); }
 });
 const endPtr = e => { if (ptrs.size === 1 && down && !down.moved && performance.now() - down.t < 450) tapGround(e.clientX, e.clientY); ptrs.delete(e.pointerId); if (ptrs.size === 0) down = null; };
@@ -2781,7 +2781,7 @@ function setHP(v) { hp = clamp(v, 0, 100); $('hpv').textContent = Math.round(hp)
 // 지도
 const MAPSPOTS = [['광개토대왕', 0, 52], ['헌금함', 5.4, 47], ['광화문 거리', 0, 30], ['경복궁 입구', 0, 14.5], ['연등길', -2, -2], ['그네', SWING.x - 1.4, SWING.z], ['경회루', -7, -12], ['근정전', 0, -21.5], ['운명전', 10, -12]];
 const mapC = $('mapC'), mg = mapC.getContext('2d');
-const MAPV = { seoul: { s: 5.7, t: 62 }, busan: { s: 4.9, t: 72 }, yang: { s: 5.7, t: 62 }, jeju: { s: 2.75, t: 212 }, chung: { s: 2.6, t: 16 }, jeolla: { s: 2.75, t: 108 }, gyeonggi: { s: 2.45, t: 98 } };
+const MAPV = { seoul: { s: 5.7, t: 62 }, busan: { s: 4.9, t: 72 }, yang: { s: 5.7, t: 62 }, jeju: { s: 2.75, t: 212 }, chung: { s: 1.45, t: 30 }, jeolla: { s: 2.75, t: 108 }, gyeonggi: { s: 2.45, t: 98 } };
 const spotsOf = () => ({ busan: BSPOTS, yang: YSPOTS, jeju: JSPOTS, chung: CSPOTS, jeolla: JSPOTS2, gyeonggi: GSPOTS }[zone] || MAPSPOTS);
 const toMap = (x, z) => [300 + (x - zx()) * MAPV[zone].s, 18 + (MAPV[zone].t - z) * MAPV[zone].s];
 function drawMap() {
