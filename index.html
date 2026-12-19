@@ -351,7 +351,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-19-1830';
+window.BUILD = '2026-12-19-2000';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -549,7 +549,7 @@ function tree(x, z, s = 1) {
 const BLOCKS = []; // 걸어 들어갈 수 없는 곳 [x0,z0,x1,z1]
 const LINKS = []; // 누르면 다른 사이트로 가는 것
 const SAJU_URL = 'https://destinynote.github.io/';
-function goUnmyeong(src) { closePanels(); document.querySelector('#ask .t').textContent = ({ jeom: '해운대점집', cafe: '양양 스터디카페 점보기', halla: '한라산 점보기', dong: '부여 운명동굴', hanok: '전주 한옥마을 운명전' }[src] || '운명전') + ' · 운명노트'; document.getElementById('ask').classList.add('show'); sfx.tap(); }
+function goUnmyeong(src) { closePanels(); document.querySelector('#ask .t').textContent = ({ jeom: '해운대점집', cafe: '양양 스터디카페 점보기', halla: '한라산 점보기', dong: '부여 운명동굴', hanok: '전주 한옥마을 운명전', buyeo: '부여 운명전' }[src] || '운명전') + ' · 운명노트'; document.getElementById('ask').classList.add('show'); sfx.tap(); }
 document.getElementById('askNo').onclick = () => document.getElementById('ask').classList.remove('show');
 document.getElementById('ask').addEventListener('pointerdown', e => { if (e.target.id === 'ask') e.currentTarget.classList.remove('show'); });
 document.getElementById('askYes').onclick = () => { document.getElementById('ask').classList.remove('show'); toast('운명노트 사주 사이트로 이동해요', 1500); setTimeout(() => { try { location.href = SAJU_URL; } catch (e) { window.open(SAJU_URL, '_blank'); } }, 400); };
@@ -1528,7 +1528,7 @@ const mhC = (x, z) => 30 * Math.sqrt(Math.max(0, 1 - (x / 48) ** 2 - ((z + 158) 
   // 갈림길 안내판
   { mk(BK, box(.16, 2.6, .16), 0x6b4a2e, X + 2.9, 1.3, -11.5);
     plaque(root, '↑ 포룡정 (다리 건너)', X + 2.9, 2.35, -11.4, 2.6, .5, 0, '#2f7d6b', '#FFFFFF');
-    plaque(root, '↑ 단양 고수동굴 (연못 건너편)', X + 2.9, 1.75, -11.4, 2.6, .5, 0, '#3a3550', '#FFFFFF'); }
+    plaque(root, '↓ 단양 고수동굴 (부여 문 뒤쪽)', X + 2.9, 1.75, -11.4, 2.6, .5, 0, '#3a3550', '#FFFFFF'); }
   { const g = new THREE.Group(); g.position.set(X - 4.6, 0, -12.6); BK.add(g); const r = mk(g, BLOB, 0x8a857c, 0, .55, 0); r.scale.set(1.5, .75, .9); }
   plaque(root, '궁남지', X - 4.6, 1.05, -11.75, 1.7, .55, 0, '#5a554e', '#FFFFFF');
   // 다리 (붉은 난간 나무다리) · 섬 · 육각 정자 「포룡정」
@@ -1644,10 +1644,8 @@ const mhC = (x, z) => 30 * Math.sqrt(Math.max(0, 1 - (x / 48) ** 2 - ((z + 158) 
   for (let i = -16; i <= 16; i++) { const x = i * 2.4, h = 8 + (16 - Math.abs(i)) * .5 + R(0, 3), z = -69.5 - R(0, 2.5);
     if (Math.abs(x) < CAVE.TR + 1.6) { const b = mk(BK, BLOB, [0x6b665e, 0x7c776f, 0x5a554e][(i + 16) % 3], X + x, 10 + R(0, 2), z); b.scale.set(2.4, 2.4, 2.6); continue; }
     const b = mk(BK, BLOB, [0x6b665e, 0x7c776f, 0x5a554e][(i + 16) % 3], X + x, h * .45, z); b.scale.set(R(2.2, 2.8), h * .55, R(2.4, 3)); const m2 = mk(BK, BLOB, 0x4f7d3a, X + x, h * .95, z + .3); m2.scale.set(2.2, .7, 2.4); }
-  for (const sx of [-1, 1]) mk(BK, box(.55, 13.5, .55), 0x4a3a2a, X + sx * (CAVE.TR + 1.3), 6.75, -65.2);
-  { const pq = plaque(root, '단양 고수동굴', X, 12.3, -64.9, 10.6, 2.0, 0, '#3a3550', '#FFFFFF'); pq.material.emissive = new THREE.Color(0x8a5cff); pq.material.emissiveIntensity = .4; }
-  plaque(root, '천연기념물 석회암 동굴 · 「걷기」로 쭉 들어가 보세유', X, 10.85, -64.9, 9.2, .66, 0, '#FFFFFF', '#3a3550');
-  { const s = glowSprite(0x8a5cff, 12, .3); s.position.set(X, 3, -68); root.add(s); }
+  for (let i = 0; i < 16; i++) { const b2 = mk(BK, BLOB, [0x6b665e, 0x7c776f, 0x5a554e][i % 3], X + R(-4.6, 4.6), R(.8, 7), -65.4 + R(-.5, .5)); b2.scale.set(R(1.6, 2.4), R(1.4, 2), R(1.2, 1.8)); }
+  glowPq('출구 · 부여 입구로 나가요', X, 4.2, -67.6, 4.4, .8, Math.PI, '#0B3D91', '#FFFFFF');
   const signAt = (f, text, side, bg) => { const i = Math.round(f * (P.length - 1)), t = tan(i); glowPq(text, X + P[i].x + t.z * side * 3.5, 2.3, P[i].z - t.x * side * 3.5, 2.8, .66, Math.atan2(-t.x, -t.z), bg, '#FFFFFF'); };
   signAt(.03, '고수동굴 탐험 시작!', 1, '#3a3550'); signAt(.25, '종유석 터널', -1, '#5a3d8a'); signAt(.485, '중간지점 · 석순 동굴길', 1, '#1f6b8a'); signAt(.7, '빛의 동굴', -1, '#8a2f6b'); signAt(.9, '수정 동굴', 1, '#2f6b8a');
   glowPq('크리스탈 광장 · 고수동굴 끝', X, 5.2, -225.5, 5.2, .9, 0, '#3a3550', '#FFFFFF');
@@ -1670,18 +1668,18 @@ const inHall = (lx, lz, m = 0) => Math.hypot(lx - CAVE.hall.x, lz - CAVE.hall.z)
 const onIsl = (lx, lz) => Math.hypot(lx, lz - PD.z) < 4.3 || (Math.abs(lx) < 1.05 && lz < -17.2 && lz > -36.6);
 function blockedC(lx, lz) {
   if (lz < -66.8) return !(inHall(lx, lz) || caveNear(lx, lz)[1] < CAVE.walk);
-  if (lx < -44 || lx > 44 || lz > 15.5) return true;
+  if (lx < -44 || lx > 44 || lz > 25.6 || (lz > 15.5 && Math.abs(lx) > 14)) return true;
   for (const b of CHB) if (lx > b[0] && lx < b[2] && lz > b[1] && lz < b[3]) return true;
-  if (lz < -65.5 && Math.abs(lx) > CAVE.walk) return true;
+  if (lz < -65.5) return true;
   { const rP = Math.hypot(lx, lz - PD.z); if (rP > 2.05 && rP < 2.85 && !(Math.abs(lx) < 1.1 && lz > PD.z)) return true; }
   if (Math.hypot(lx, lz - PD.z) < PD.r + .4) return !onIsl(lx, lz);
   return false;
 }
 function freeSpotC(v) {
-  let lx = v.x - CX, lz = v.z;
+  let lx = v.x - CX, lz = v.z; { const inC = me.root.position.z < -66.8; if (!inC && lz < -65.5) lz = -65.4; if (inC && lz > -68.6) lz = -68.4; }
   if (lz < -66.8) { if (!inHall(lx, lz)) { const [i, d] = caveNear(lx, lz); if (d >= CAVE.walk - .2) { const q = CAVE.pts[i], k = (CAVE.walk - .4) / Math.max(d, .01); lx = q.x + (lx - q.x) * k; lz = q.z + (lz - q.z) * k; } } v.x = CX + lx; v.z = lz; return v; }
-  lx = clamp(lx, -43.5, 43.5); lz = Math.min(lz, 15);
-  if (lz < -65.5 && Math.abs(lx) > CAVE.walk) lz = -65.4;
+  lx = clamp(lx, -43.5, 43.5); lz = Math.min(lz, 25.4); if (lz > 15.5) lx = clamp(lx, -13.6, 13.6);
+  if (lz < -65.5) lz = -65.4;
   const r = Math.hypot(lx, lz - PD.z);
   if (r < PD.r + .4 && !onIsl(lx, lz)) { // 연못을 누르면: 다리 · 섬 · 둘레길 중 가까운 곳 (다리·섬에 있으면 다리·섬을 먼저)
     const me0 = me.root.position, onB = onIsl(me0.x - CX, me0.z), k = (PD.r + .7) / Math.max(r, .01), ri = Math.max(r, .01);
@@ -1710,10 +1708,10 @@ function chungRoute(p, t) {
     if (!circ(b)) { islArc(a, BE); W(BE); W(b); return out; }
     islArc(a, b); W(b); return out; }
   const ra = rg(a), rb = rg(b); let cur = a;
-  if (ra === 'cave') { if (rb === 'cave') { caveWalk(caveIdx(a), caveIdx(b)); W(b); return out; } caveWalk(caveIdx(a), 0); W(MOUTH); cur = MOUTH; }
+  if (ra === 'cave') { if (rb === 'cave') { caveWalk(caveIdx(a), caveIdx(b)); W(b); return out; } caveWalk(caveIdx(a), 0); W({ x: 0, z: -68.4 }); return out; }
   else if (ra === 'isl') { if (rb === 'isl') { W(ISL); W(b); return out; } if (Math.hypot(a.x, a.z - PD.z) < 4.4) { islArc(a, BE); W(BE); } W(FOOT); cur = FOOT; }
   if (rb === 'isl') { around(cur, FOOT); W(FOOT); if (circ(b)) { W(BE); islArc(BE, b); } W(b); return out; }
-  if (rb === 'cave') { around(cur, MOUTH); W(MOUTH); caveWalk(0, caveIdx(b)); W(b); return out; }
+  if (rb === 'cave') { around(cur, { x: 0, z: 24 }); W({ x: 0, z: 24 }); return out; }
   around(cur, b); W(b); return out;
 }
 const drawMapC = () => drawMapZ('#86a95e', [['o', 0, -100, 34, '#6d8a55'], ['o', 0, -135, 40, '#6d8a55'], ['o', 0, -170, 40, '#6d8a55'], ['o', 0, -205, 34, '#6d8a55'], ['o', 0, PD.z, 26, '#d8c7a2'], ['o', 0, PD.z, 23.2, '#9d978c'], ['o', 0, PD.z, 21.8, '#3f6f5a'], [-1.8, -15, 1.8, 14, '#d8c7a2'], [-1.15, -35.8, 1.15, -17.2, '#9a5a3a'], ['o', 0, PD.z, 4.6, '#cfc5b0'], ...CAVE.pts.filter((_, i) => i % 2 === 0).map(p => ['o', p.x, p.z, 3.3, '#2c2640']), ['o', CAVE.hall.x, CAVE.hall.z, 10, '#2c2640']], CSPOTS);
@@ -1927,21 +1925,40 @@ const drawMapJL = () => drawMapZ('#86a95e', [[-14, -8.2, 14, 12.4, '#cfc5b0'], [
 {
   const X = CX, root = chung.root, BK = new THREE.Group();
   { const c = charityStand(BK, root, X, 5.9, 4.6, -Math.PI / 2, 'charityBY', '부여 궁남지 · 불우이웃돕기'); chung.vols.push(c.vol); CHB.push(c.block); }
-  { const g = new THREE.Group(); g.position.set(X - 6.4, 0, 4.6); g.rotation.y = Math.PI / 2; BK.add(g);
-    for (let i = 0; i < 9; i++) { const a = -Math.PI * .55 + i / 8 * Math.PI * 1.1, b = mk(g, BLOB, [0x6b665e, 0x7c776f, 0x5a554e][i % 3], Math.sin(a) * 1.9, 1.3 + Math.cos(a) * 1.6, -.2); b.scale.set(1.3, 1.2, 1.4); }
-    const m = mk(g, BLOB, 0x6b665e, 0, 1.6, -1.6); m.scale.set(3.2, 2.4, 2.2);
-    mk(g, box(2.4, 2.4, .1), 0x0e0a18, 0, 1.2, .55); }
-  { const sg = new THREE.Group(); sg.position.set(X - 6.4, 0, 4.6); sg.rotation.y = Math.PI / 2; root.add(sg);
-    const pq = plaque(sg, '운명동굴', 0, 3.75, .9, 2.4, .7, 0, '#3a3550', '#FFFFFF'); pq.material.emissive = new THREE.Color(0x8a5cff); pq.material.emissiveIntensity = .4;
-    plaque(sg, '운명노트 사주 보러 가기 →', 0, .5, 1.2, 2.2, .38, 0, '#FFFFFF', '#0B3D91');
-    const s = glowSprite(0x8a5cff, 3.4, .55); s.position.set(0, 1.2, .8); sg.add(s);
-    const ball = new THREE.Mesh(new THREE.SphereGeometry(.2, 18, 14), new THREE.MeshBasicMaterial({ color: 0xc9b0ff })); ball.position.set(0, 1.2, .7); sg.add(ball);
+  // 들어오면 왼쪽: 운명전 (운명노트)
+  { const g = new THREE.Group(); g.position.set(X - 8.3, 0, 4.6); g.rotation.y = Math.PI / 2; BK.add(g);
+    mk(g, box(6.4, .5, 4.4), 0x9d978c, 0, .25, 0); mk(g, box(6.2, .06, 1.2), 0xb98b5e, 0, .53, 1.6);
+    mk(g, box(5.6, 2.2, 2.6), 0xf1ebdd, 0, 1.6, -.6);
+    for (let i = -2; i <= 2; i++) { mk(g, cyl(.13, .14, 2.6, 8), 0x7a3b26, i * 1.4, 1.8, 2.05); mk(g, box(.14, 2.2, .14), 0x6b4a2e, i * 1.4, 1.6, .72); }
+    for (const sx of [-2.1, -.7, .7, 2.1]) { mk(g, box(1.1, 1.5, .06), 0xe4d4b0, sx, 1.45, .72); for (let k = 0; k < 3; k++) mk(g, box(1.1, .04, .07), 0x8a5a32, sx, .9 + k * .55, .73); mk(g, box(.04, 1.5, .07), 0x8a5a32, sx, 1.45, .73); }
+    mk(g, box(6, .24, .24), 0x2f7d6b, 0, 2.95, 2.05); mk(g, box(6, .12, .2), 0xc8553d, 0, 3.12, 2.05);
+    roof(g, 0, 3.2, 0, 7.8, 5.6, 1.6, 4.4);
+    mk(g, box(1.2, .55, .7), 0x5a3a22, 0, .82, 1.3); }
+  { const sg = new THREE.Group(); sg.position.set(X - 8.3, 0, 4.6); sg.rotation.y = Math.PI / 2; root.add(sg);
+    const pq = plaque(sg, '운명전', 0, 2.62, 2.2, 2.0, .62, 0, '#0B3D91', '#FFFFFF'); pq.material.emissive = new THREE.Color(0x1E63E9); pq.material.emissiveIntensity = .3;
+    plaque(sg, '운명노트 사주 보러 가기 →', 0, 1.0, 2.6, 2.4, .42, 0, '#FFFFFF', '#0B3D91');
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(.16, 18, 14), new THREE.MeshLambertMaterial({ color: 0xbfe3ff, emissive: 0x5aa0ff, emissiveIntensity: .45 })); ball.position.set(0, 1.26, 1.3); sg.add(ball);
+    const t = person('woman', { top: 0x6b3fa0, bot: 0x3a2a4a, skirt: true, shoe: 0x222222 }); t.root.position.set(0, .62, .5); t.state = 'sit'; sg.add(t.root); for (let i = 0; i < 20; i++) pose(t, .2); chung.vols.push(t);
     sg.updateMatrixWorld(true);
-    const hit = new THREE.Mesh(box(4.4, 4.4, 4.6)); hit.position.set(X - 6.6, 2.0, 4.6); hit.updateMatrixWorld(); LINKS.push({ mesh: hit, go: () => goUnmyeong('dong') }); }
-  CHB.push([-9.6, 2.2, -5.3, 7.0]);
+    const hit = new THREE.Mesh(box(4.6, 4.4, 7)); hit.position.set(X - 8.1, 2.2, 4.6); hit.updateMatrixWorld(); LINKS.push({ mesh: hit, go: () => goUnmyeong('buyeo') }); }
+  CHB.push([-10.8, 1.2, -5.8, 8.0]);
+  // 부여 문 뒤쪽: 단양 고수동굴 입구 (들어가면 동굴 속으로 이어져요)
+  zoneFlat(root, X)(3.6, 16, M(0xd8c7a2), 0, .011, 17.5); zoneFlat(root, X)(28, 10, M(0xcfc5b0), 0, .009, 21);
+  for (let i = -14; i <= 14; i++) { const x = i * 2.3, h = 9 + (14 - Math.abs(i)) * .45 + R(0, 3), z = 28.2 + R(0, 2.5);
+    if (Math.abs(x) < 5.6) { const b2 = mk(BK, BLOB, [0x6b665e, 0x7c776f, 0x5a554e][(i + 14) % 3], X + x, 9.6 + R(0, 2), z); b2.scale.set(2.5, 2.4, 2.6); continue; }
+    const b2 = mk(BK, BLOB, [0x6b665e, 0x7c776f, 0x5a554e][(i + 14) % 3], X + x, h * .45, z); b2.scale.set(R(2.2, 2.8), h * .55, R(2.4, 3)); const m2 = mk(BK, BLOB, 0x4f7d3a, X + x, h * .95, z + .3); m2.scale.set(2.2, .7, 2.4); }
+  for (let i = 0; i < 18; i++) { const a = -Math.PI * .62 + i / 17 * Math.PI * 1.24, r = 5.6; const b2 = mk(BK, BLOB, [0x6b665e, 0x7c776f, 0x5a554e][i % 3], X + Math.sin(a) * r, 2.4 + Math.cos(a) * r, 26.6 + R(-.4, .4)); b2.scale.set(R(1.1, 1.6), R(1, 1.4), R(1.2, 1.8)); }
+  { const dk = new THREE.MeshBasicMaterial({ color: 0x0c0914 }); const back = new THREE.Mesh(box(10, 8, .3), dk); back.position.set(X, 4, 31); root.add(back);
+    for (const sx of [-1, 1]) { const w = new THREE.Mesh(box(.3, 8, 5), dk); w.position.set(X + sx * 5, 4, 28.6); root.add(w); }
+    const top = new THREE.Mesh(box(10, .3, 5), dk); top.position.set(X, 7.6, 28.6); root.add(top);
+    const s1 = glowSprite(0x8a5cff, 7, .45); s1.position.set(X, 2.6, 29.6); root.add(s1);
+    [[0x27d3ff, -2.6], [0xff4fa3, 2.4], [0x3dff9a, 0]].forEach(([c, x]) => { const g2 = glowSprite(c, 2.2, .8); g2.position.set(X + x, 1.2 + Math.abs(x) * .3, 30.6); root.add(g2); }); }
+  for (const sx of [-1, 1]) mk(BK, box(.55, 13.5, .55), 0x4a3a2a, X + sx * 6.6, 6.75, 25.6);
+  { const pq = plaque(root, '단양 고수동굴', X, 12.3, 25.3, 10.6, 2.0, Math.PI, '#3a3550', '#FFFFFF'); pq.material.emissive = new THREE.Color(0x8a5cff); pq.material.emissiveIntensity = .4; }
+  plaque(root, '천연기념물 석회암 동굴 · 안으로 걸어 들어가 보세유', X, 10.85, 25.3, 9.2, .66, Math.PI, '#FFFFFF', '#3a3550');
   root.add((() => { const m = new THREE.Mesh(geomOf(BK), bakedMat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; })());
 }
-CSPOTS.push(['운명동굴', CX - 7, 4.6], ['헌금함', CX + 6, 4.6]);
+CSPOTS.push(['운명전', CX - 6.5, 4.6], ['헌금함', CX + 6, 4.6]); { const q = CSPOTS.find(q => q[0] === '고수동굴 입구'); q[2] = 22; }
 
 /* 양양·제주 놀이 */
 const TAP_EXIT = ['carriage', 'top', 'stroll', 'surf', 'coffee', 'read', 'laptop', 'study', 'eat', 'haenyeo', 'hike', 'gym'];
@@ -2096,9 +2113,18 @@ function doAct(k) {
 function caveWalk() { // 한라산 오르듯: 누르면 중간지점 → 크리스탈 광장 → 입구 순서로 걸어가요
   const z = me.root.position.z, go = z > -128 ? [-132, '중간지점(석순 동굴길)까지 걸어가요', 0] : z > -204 ? [-206.5, '동굴 끝 「크리스탈 광장」까지 걸어가요', 0] : [-66, '동굴 입구로 걸어 나가요', Math.PI];
   walkTo(new V3(CX, 0, go[0])); cam.tYaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)) + go[2]; toast(go[1] + ' · 다시 누르면 다음 곳으로', 2200); }
+function caveTP(inside) { // 화면이 잠깐 어두워지고 동굴 안(또는 밖)으로 이어져요
+  if (chung.tp) return; chung.tp = true; walkTarget = null; walkNext = []; if (mode) setMode(null);
+  const f = document.createElement('div'); f.style.cssText = 'position:absolute;inset:0;background:#07050d;opacity:0;pointer-events:none;z-index:50;transition:opacity .35s'; app.appendChild(f);
+  requestAnimationFrame(() => requestAnimationFrame(() => f.style.opacity = 1));
+  setTimeout(() => { const p = me.root.position; if (inside) { p.set(CX, 0, -71); me.root.rotation.y = Math.PI; cam.tYaw = cam.yaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)); } else { p.set(CX, 0, 21); me.root.rotation.y = Math.PI; cam.tYaw = cam.yaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)) + Math.PI; cam.tDist = 8.5; cam.tPitch = .35; }
+    cam.focus.x = p.x; cam.focus.z = p.z; me.state = 'idle'; toast(inside ? '단양 고수동굴에 들어왔어유 · 「걷기」를 누르면 안쪽으로 쭉 걸어가요' : '고수동굴에서 나왔어유 · 부여 문 뒤쪽이에요', 2400);
+    f.style.opacity = 0; setTimeout(() => { f.remove(); chung.tp = false; }, 400); }, 380);
+}
 function updateChung(dt) {
   if (zone !== 'chung') { if (chung.dark) { chung.dark = false; chung.light.intensity = 0; applyNight(); } return; }
   const t = elapsed, p = me.root.position, inCave = p.z < -66.8;
+  if (!chung.tp && me.root.parent === scene) { if (!inCave && p.z > 23.3 && Math.abs(p.x - CX) < 3.4) caveTP(true); else if (inCave && p.z > -68.7) caveTP(false); }
   if (inCave !== chung.dark) { chung.dark = inCave; if (inCave) { caveDark(); if (p.z > -75) cam.tYaw = Math.PI * 2 * Math.round(cam.tYaw / (Math.PI * 2)); } else { applyNight(); scene.fog.near = 60; scene.fog.far = 200; chung.light.intensity = 0; cam.tDist = 8.4; cam.tPitch = .4; } }
   if (chung.dark) { cam.tDist = Math.min(cam.tDist, 4.8); cam.tPitch = Math.min(cam.tPitch, .3);
     if (walkTarget) cam.tYaw = angLerp(cam.tYaw, me.root.rotation.y + Math.PI, 1 - Math.exp(-2.2 * dt)); // 동굴에서는 카메라가 뒤에서 따라가요
@@ -2803,7 +2829,7 @@ const ZONES = {
   busan: { name: '부산 해운대', spawn: [BX + 3.5, -11], ry: Math.PI, yaw: 0, go: '부산 해운대로 가는 중…', hi: '부산 해운대에 왔어요! 뒤쪽(해변 위) 「헌팅존」에서 다른 손님과 대화할 수 있어요', map: '부산 해운대 지도' },
   yang: { name: '강원도 양양', spawn: [YX + 3, -11], ry: Math.PI, yaw: 0, go: '강원도 양양으로 가는 중…', hi: '양양 바다에 왔어요! 바다에서는 「서핑」, 뒤쪽 카페거리 「스터디카페」에서는 커피·독서·공부를 해 보세요', map: '강원도 양양 지도' },
   jeju: { name: '제주도 한라산', spawn: [JX, 5], ry: Math.PI, yaw: 0, go: '제주도로 날아가는 중…', hi: '혼저옵서예! 제주에 왔어요. 길 건너 「올레길」을 따라 쭉 가면 한라산이에요', map: '제주도 · 한라산 지도' },
-  chung: { name: '충청도 부여·단양', spawn: [CX, 12.5], ry: Math.PI, yaw: 0, go: '충청도로 가는 중…', hi: '안녕하세유~ 충청도 부여 궁남지예유! 다리 건너 연못 가운데 「포룡정」, 연못 건너편 산 속 「단양 고수동굴」도 가 보세유', map: '충청도 부여·단양 지도' },
+  chung: { name: '충청도 부여·단양', spawn: [CX, 12.5], ry: Math.PI, yaw: 0, go: '충청도로 가는 중…', hi: '안녕하세유~ 충청도 부여 궁남지예유! 다리 건너 연못 가운데 「포룡정」, 뒤로 돌면 부여 문 뒤쪽 「단양 고수동굴」도 있어유', map: '충청도 부여·단양 지도' },
   jeolla: { name: '전라도 한옥마을', spawn: [2000, 4], ry: Math.PI, yaw: 0, go: '전라도로 가는 중…', hi: '아따, 어서 오시랑께~ 앞은 「전주 한옥마을」, 뒤로 돌면 「순천만 공원」이여라', map: '전라도 한옥마을 · 순천만 공원 지도' }
 };
 const zoneRoots = () => ({ seoul: seoulBaked, busan: busan.root, yang: yang.root, jeju: jeju.root, chung: chung.root, jeolla: jeolla.root });
