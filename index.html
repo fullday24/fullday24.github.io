@@ -161,7 +161,7 @@ svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap
 #shopP .note{font-size:11.5px;opacity:.8;margin-top:10px;text-align:center;line-height:1.5}
 #hint{top:calc(env(safe-area-inset-top) + 236px);left:0;right:0;text-align:center;font-size:12px;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.55);pointer-events:none;padding:0 8%}
 .bt[data-m]{display:none}
-#app[data-bar=seoul] .bt.k-seoul,#app[data-bar=busan] .bt.k-busan,#app[data-bar=yang] .bt.k-yang,#app[data-bar=cafe] .bt.k-cafe,#app[data-bar=jeju] .bt.k-jeju,#app[data-bar=mount] .bt.k-mount{display:flex}
+#app[data-bar=seoul] .bt.k-seoul,#app[data-bar=busan] .bt.k-busan,#app[data-bar=yang] .bt.k-yang,#app[data-bar=cafe] .bt.k-cafe,#app[data-bar=jeju] .bt.k-jeju,#app[data-bar=mount] .bt.k-mount,#app[data-bar=buyeo] .bt.k-buyeo,#app[data-bar=cave] .bt.k-cave{display:flex}
 #musicT{font-weight:inherit}
 #bottom{bottom:calc(env(safe-area-inset-bottom) + 14px);left:10px;right:10px;height:76px;display:flex;padding:6px}
 .bt{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.3);border-radius:999px;white-space:nowrap}
@@ -265,12 +265,16 @@ select option{color:#222}
     <button class="bt k-cafe" data-m="laptop"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="9.5" rx="1"/><path d="M2.5 18.5h19l-1.5-3h-16z"/></svg><span>노트북</span></button>
     <button class="bt k-cafe" data-m="study"><svg viewBox="0 0 24 24"><path d="M5 3.5h9l4 4v13H5z"/><path d="M8 11h7M8 14.5h7M8 18h4"/></svg><span>공부</span></button>
     <button class="bt k-jeju" data-m="eat"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="6.5"/><path d="M12 7.5c0-1.2.6-2 1.5-2.5M12 5c-1.6-1.6-3.6-1.4-4.6-.6 1.4 1.2 3 1.3 4.6.6z"/></svg><span>한라봉</span></button>
-    <button class="bt k-jeju" data-m="bike"><svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l3 7H6M14 6h2.5"/></svg><span>자전거</span></button>
+    <button class="bt k-jeju k-buyeo" data-m="bike"><svg viewBox="0 0 24 24"><circle cx="6" cy="16" r="3.5"/><circle cx="18" cy="16" r="3.5"/><path d="M6 16l4-7h5l3 7M10 9l3 7H6M14 6h2.5"/></svg><span>자전거</span></button>
     <button class="bt k-jeju" data-m="moto"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l2-6h-5l-2 3H6M15 6h3l1.5 5"/></svg><span>오토바이</span></button>
     <button class="bt k-jeju" data-m="haenyeo"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M8 7.5h8M3 15c2 0 2-1.4 4-1.4s2 1.4 4 1.4 2-1.4 4-1.4 2 1.4 4 1.4 2-1.4 3-1.4M3 19.5c2 0 2-1.4 4-1.4s2 1.4 4 1.4 2-1.4 4-1.4 2 1.4 4 1.4 2-1.4 3-1.4"/></svg><span>해녀</span></button>
     <button class="bt k-mount" data-m="hike"><svg viewBox="0 0 24 24"><path d="M2.5 20.5L9.5 7l4 7 2.5-4 5.5 10.5z"/><path d="M8 10l1.5 1.5L11 10"/></svg><span>등산</span></button>
     <button class="bt k-mount" data-m="gym"><svg viewBox="0 0 24 24"><path d="M3 9.5v5M6 7.5v9M18 7.5v9M21 9.5v5M6 12h12"/></svg><span>산스장</span></button>
     <button class="bt k-mount" data-m="yaho"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l6 4V6l-6 4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>야호</span></button>
+    <button class="bt k-buyeo" data-m="stroll"><svg viewBox="0 0 24 24"><circle cx="13.5" cy="4.5" r="2"/><path d="M10.5 21l2-6-2.5-3 1.2-4 3.8 3.2 3 .8M10.2 12l-2.2 3.5-3 .8"/></svg><span>산책</span></button>
+    <button class="bt k-buyeo" data-m="lantern"><svg viewBox="0 0 24 24"><path d="M8 6h8l1.6 3v7.5L16 19H8l-1.6-2.5V9z"/><path d="M10 3.5h4M12 19v2.5M6.6 12.5h10.8"/></svg><span>연등</span></button>
+    <button class="bt k-cave" data-m="photo"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.8"/><path d="M8.5 7l1.5-2.5h4L15.5 7"/></svg><span>사진</span></button>
+    <button class="bt k-cave" data-m="clap"><svg viewBox="0 0 24 24"><path d="M8 13.5l4.5-6.2a1.4 1.4 0 0 1 2.3 1.6l-2.3 3.4M10.6 9.8l3.5-4.8a1.4 1.4 0 0 1 2.3 1.6l-3.6 5.2M14.6 7.6l.9-1.2a1.4 1.4 0 0 1 2.3 1.6L14.5 13M6.5 14.5c-1.5 3 .3 6.2 3.6 7 3.3.8 6-1 7.4-3.6l2-3.8a1.4 1.4 0 0 0-2.4-1.4l-1.6 2.3"/><path d="M3.5 7.5l2 1.2M5 4l1.3 2.2"/></svg><span>박수</span></button>
     <button class="bt k-seoul" data-m="swing"><svg viewBox="0 0 24 24"><path d="M4 21L7.5 3h9L20 21M9.5 3v11M14.5 3v11M8.5 14h7"/></svg><span>그네타기</span></button>
     <button class="bt" id="bMusic"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>배경음악</span></button>
   </div>
@@ -320,7 +324,7 @@ select option{color:#222}
     <button class="pbtn" data-close>닫기</button>
   </div>
 
-  <div id="moveP" class="panel dark"><h3>어디로 갈까요?</h3><button data-z="seoul"><b>서울 · 경복궁</b><span>궁궐 마당 · 광화문 거리 · 광개토대왕 동상</span><em>이동하기</em></button><button data-z="busan"><b>부산 · 해운대</b><span>해수욕장 · 헌팅존 대화 · 해운대점집 · 불우이웃돕기</span><em>이동하기</em></button><button data-z="yang"><b>강원도 · 양양</b><span>서핑 해변 · 스터디카페 · 점보기 · 불우이웃돕기</span><em>이동하기</em></button><button data-z="jeju"><b>제주도 · 한라산</b><span>제주공항 · 올레길 · 한라산 등산 · 해녀 · 점보기</span><em>이동하기</em></button><button class="pbtn" data-close>닫기</button></div>
+  <div id="moveP" class="panel dark"><h3>어디로 갈까요?</h3><button data-z="seoul"><b>서울 · 경복궁</b><span>궁궐 마당 · 광화문 거리 · 광개토대왕 동상</span><em>이동하기</em></button><button data-z="busan"><b>부산 · 해운대</b><span>해수욕장 · 헌팅존 대화 · 해운대점집 · 불우이웃돕기</span><em>이동하기</em></button><button data-z="yang"><b>강원도 · 양양</b><span>서핑 해변 · 스터디카페 · 점보기 · 불우이웃돕기</span><em>이동하기</em></button><button data-z="jeju"><b>제주도 · 한라산</b><span>제주공항 · 올레길 · 한라산 등산 · 해녀 · 점보기</span><em>이동하기</em></button><button data-z="chung"><b>충청도 · 부여-단양</b><span>궁남지 연못 · 포룡정 · 연등 날리기 · 고수동굴</span><em>이동하기</em></button><button class="pbtn" data-close>닫기</button></div>
 
   <div id="mapP" class="panel dark">
     <h3 id="mapTitle">경복궁 · 광화문 거리 지도</h3>
@@ -344,7 +348,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-19-0900';
+window.BUILD = '2026-12-19-1130';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -845,6 +849,9 @@ function pose(p, dt) {
       else if (p.gk === 1) { hipY = .5 - .14 * s2; lA = lB = -.55 * s2; tX = .35 * s2; aA = aB = -1.45; aAz = -.1; aBz = .1; }
       else { aAz = .15 + 2.2 * s2; aBz = -.15 - 2.2 * s2; lAz = .25 * s2; }
       break; }
+    case 'offer': aA = aB = -2.75; aAz = -.3; aBz = .3; headX = -.4; tX = -.06; break;
+    case 'photo': aA = aB = -1.55; aAz = -.62; aBz = .62; headX = .04; break;
+    case 'clap': { const c = (Math.sin(p.t * 23) + 1) / 2; aA = aB = -1.3; aAz = -.56 + .5 * c; aBz = .56 - .5 * c; headX = -.08; break; }
     case 'yaho': aA = aB = -2.25; aAz = -.6; aBz = .6; headX = -.38; tX = -.08; break;
     case 'c_coffee': { const sp = p.sip || 0; hipY = .15; lA = lB = -1.5; aA = -.95 - 1.3 * sp; aAz = .1 - .3 * sp; aB = -.85; aBz = .3; headX = .2 - .4 * sp; break; }
     case 'c_read': hipY = .15; lA = lB = -1.5; aA = aB = -1.0; aAz = -.22; aBz = .22; headX = .5; tX = .12; break;
@@ -876,9 +883,10 @@ me.root.position.set(0, 0, 13.4); me.root.rotation.y = Math.PI; scene.add(me.roo
 const cam = { yaw: 0, pitch: .4, dist: 8.4, tYaw: 0, tPitch: .4, tDist: 8.4, focus: new V3(0, 0, 13.4) };
 let walkTarget = null, mode = null, walkNext = [];
 const SPEED = 2.7;
-function blocked(x, z) { if (zone === 'busan') return blockedB(x - BX, z); if (zone === 'yang') return blockedY(x - YX, z); if (zone === 'jeju') return blockedJ(x - JX, z); if (z < -42.5 || z > STREET.z1 - .5) return true; if (z <= 16.45 ? (x < -22.8 || x > 22.8) : (x < -STREET.walk || x > STREET.walk)) return true; for (const [a, b, c, d] of BLOCKS) if (x > a && x < c && z > b && z < d) return true; return false; }
+function blocked(x, z) { if (zone === 'chung') return blockedC(x - CX, z); if (zone === 'busan') return blockedB(x - BX, z); if (zone === 'yang') return blockedY(x - YX, z); if (zone === 'jeju') return blockedJ(x - JX, z); if (z < -42.5 || z > STREET.z1 - .5) return true; if (z <= 16.45 ? (x < -22.8 || x > 22.8) : (x < -STREET.walk || x > STREET.walk)) return true; for (const [a, b, c, d] of BLOCKS) if (x > a && x < c && z > b && z < d) return true; return false; }
 function freeSpot(v) {
   if (zone === 'yang' || zone === 'jeju') return freeSpotZ(v);
+  if (zone === 'chung') return freeSpotC(v);
   if (zone === 'busan') { let lx = clamp(v.x - BX, -45.5, 45.5); v.z = clamp(v.z, -29.5, 53.5); for (const [a, b, c, dd] of BBLOCKS) if (lx > a && lx < c && v.z > b && v.z < dd) { const o = [[lx - a, a - .2, v.z], [c - lx, c + .2, v.z], [v.z - b, lx, b - .2], [dd - v.z, lx, dd + .2]].sort((q, r) => q[0] - r[0]); lx = o[0][1]; v.z = o[0][2]; } v.x = BX + lx; return v; }
   v.z = clamp(v.z, -42, STREET.z1 - .8); v.x = v.z > 16.45 ? clamp(v.x, -STREET.walk + .3, STREET.walk - .3) : clamp(v.x, -22.5, 22.5);
   for (const [a, b, c, d] of BLOCKS) if (v.x > a && v.x < c && v.z > b && v.z < d) { const opts = [[v.x - a, a - .2, v.z], [c - v.x, c + .2, v.z], [v.z - b, v.x, b - .2], [d - v.z, v.x, d + .2]].sort((p, q) => p[0] - q[0]); v.x = opts[0][1]; v.z = opts[0][2]; }
@@ -1128,8 +1136,8 @@ function updateBusan(dt) {
 
 /* ───────── 10-3. 강원도 양양 · 제주도 한라산 (「이동」으로 가는 곳) ─────────
    부산처럼 멀리 떨어진 자리(양양 x = 800, 제주 x = 1200)에 따로 만들어 두고, 이동할 때만 보이게 해요. */
-const YX = 800, JX = 1200;
-const ZX = { seoul: 0, busan: BX, yang: YX, jeju: JX };
+const YX = 800, JX = 1200, CX = 1600;
+const ZX = { seoul: 0, busan: BX, yang: YX, jeju: JX, chung: CX };
 const zx = () => ZX[zone];
 const yang = { root: new THREE.Group(), water: null, foam: [], surfers: [], walkers: [], sitters: [], vols: [], teller: null };
 const jeju = { root: new THREE.Group(), waters: [], walkers: [], vols: [], teller: null, plane: null, blades: [], peel: [] };
@@ -1483,11 +1491,189 @@ function drawMapZ(bg, shapes, spots) {
 const drawMapY = () => drawMapZ('#b9b4ab', [[-60, -60, 60, -18, '#2f86b8'], [-60, -18, 60, 6, '#e9d3a4'], [-60, 6, 60, 9, '#9a7a52'], [-60, 9, 60, 15, '#4b4e54'], [-15, 17, 15, 44, '#d9b48f'], [-12, 22, 12, 36, '#b98b5e'], [-12, 36, 12, 44, '#0B3D91'], [-26, 17.5, -16, 46, '#e8dccb'], [16, 17.5, 26, 46, '#e8dccb']], YSPOTS);
 const drawMapJ = () => drawMapZ('#86a95e', [[-90, -60, 90, -20, '#2f86b8'], [-90, -60, -27, 260, '#2f86b8'], [-27, -2, 32, 9, '#d8d2c6'], [-27, 9, 90, 15, '#4b4e54'], [-20, -14, 20, -2, '#eef2f6'], [-2.4, 17, 2.4, 125, '#b9a27a'], [-24.4, 17, -20.6, 121, '#b9a27a'], [25.1, 17, 28.9, 121, '#b9a27a'], ['o', 0, MT.z, MT.r1, '#3f6b33'], ['o', 0, MT.z, 14, '#7a6a4a'], ['o', 0, MT.z, LAKE, '#4f9ec8']], JSPOTS);
 
+
+/* ───────── 10-4. 충청도 부여 궁남지(포룡정) + 단양 고수동굴 (「이동」으로 가는 곳) ─────────
+   x = 1600 자리에 따로 만들어요. 입구(남쪽, 「부여」 표지판) → 연못 가운데 육각 정자 포룡정 → 연못 건너편(북쪽) 산 속 고수동굴 */
+const chung = { root: new THREE.Group(), walkers: [], fount: [], lanterns: [], water: null, pool: null, light: null, dark: false, act: null, photoN: 0, lanternN: 0, cam: null, strollA: 0 };
+scene.add(chung.root); chung.root.visible = false;
+const PD = { z: -40, r: 22, ring: 24.6 };                                  // 궁남지 연못 (가운데 x 0, z -40)
+const CAVE = { TR: 4.6, cy: 2.4, walk: 2.7, hall: { x: 0, z: -212, r: 11 }, pts: [], lights: [] };
+const CAVE_PATH = [[0, -64], [0, -84], [-9, -98], [-12, -116], [-1, -131], [11, -145], [10, -163], [-2, -176], [-4, -190], [0, -203]];
+const GLOW_TEX = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const glowSprite = (col, s, op = 1) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: col, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending })); sp.scale.set(s, s, 1); return sp; };
+const mhC = (x, z) => 30 * Math.sqrt(Math.max(0, 1 - (x / 48) ** 2 - ((z + 158) / 90) ** 2)); // 동굴 산 높이
+{
+  const X = CX, root = chung.root, BK = new THREE.Group(), flat = zoneFlat(root, X);
+  const disc = (geo, col, x, y, z) => { const m = new THREE.Mesh(geo, M(col)); m.rotation.x = -Math.PI / 2; m.position.set(X + x, y, z); m.receiveShadow = true; root.add(m); return m; };
+  const glowPq = (...a) => { const pq = plaque(root, ...a); pq.material = new THREE.MeshBasicMaterial({ map: pq.material.map }); return pq; };
+  // 땅 · 둘레길 · 연못
+  flat(140, 110, M(0x86a95e), 0, 0, -22);
+  disc(new THREE.RingGeometry(23.2, 26, 80), 0xd8c7a2, 0, .012, PD.z);
+  disc(new THREE.RingGeometry(21.5, 23.2, 80), 0x9d978c, 0, .014, PD.z);
+  for (let i = 0; i < 70; i++) { const a = i / 70 * Math.PI * 2, r = 22.35; if (Math.abs(Math.sin(a) * r) < 1.8 && Math.cos(a) > 0) continue; mk(BK, box(1.1, .32, .7), [0x8a857c, 0x9d978c, 0x7c776f][i % 3], X + Math.sin(a) * r, .08, PD.z + Math.cos(a) * r, 0, a, 0); }
+  chung.water = new THREE.Mesh(new THREE.CircleGeometry(21.8, 80), new THREE.MeshPhongMaterial({ color: 0x3f6f5a, specular: 0x9fd8c0, shininess: 60 })); chung.water.rotation.x = -Math.PI / 2; chung.water.position.set(X, .06, PD.z); root.add(chung.water);
+  flat(3.6, 30, M(0xd8c7a2), 0, .011, -.6);
+  // 입구 「부여」 문 (스폰하면 바로 앞에 보여요)
+  for (const sx of [-3.3, 3.3]) { mk(BK, box(.5, 4.4, .5), 0x7a3b26, X + sx, 2.2, 9); mk(BK, box(.8, .4, .8), 0x5a554e, X + sx, .2, 9); }
+  mk(BK, box(7.6, .45, .6), 0x7a3b26, X, 4.25, 9); mk(BK, box(7.2, .22, .5), 0x2f7d6b, X, 3.95, 9);
+  roof(BK, X, 4.5, 9, 8.8, 1.9, .9, 6.2);
+  { const pq = plaque(root, '부여', X, 3.15, 9.32, 2.8, 1.15, 0, '#0B3D91', '#FFFFFF'); pq.material.emissive = new THREE.Color(0x1E63E9); pq.material.emissiveIntensity = .3; }
+  plaque(root, '충청도 · 궁남지 · 포룡정', X, 2.35, 9.32, 3.6, .5, 0, '#FFFFFF', '#0B3D91');
+  // 갈림길 안내판
+  { mk(BK, box(.16, 2.6, .16), 0x6b4a2e, X + 2.9, 1.3, -11.5);
+    plaque(root, '↑ 포룡정 (다리 건너)', X + 2.9, 2.35, -11.4, 2.6, .5, 0, '#2f7d6b', '#FFFFFF');
+    plaque(root, '↑ 단양 고수동굴 (연못 건너편)', X + 2.9, 1.75, -11.4, 2.6, .5, 0, '#3a3550', '#FFFFFF'); }
+  { const g = new THREE.Group(); g.position.set(X - 4.6, 0, -12.6); BK.add(g); const r = mk(g, BLOB, 0x8a857c, 0, .55, 0); r.scale.set(1.5, .75, .9); }
+  plaque(root, '궁남지', X - 4.6, 1.05, -11.75, 1.7, .55, 0, '#5a554e', '#FFFFFF');
+  // 다리 (붉은 난간 나무다리) · 섬 · 육각 정자 「포룡정」
+  mk(BK, box(2.3, .14, 18.8), 0x9a5a3a, X, .12, -26.4); for (let z = -17.4; z > -35.6; z -= .55) mk(BK, box(2.3, .02, .05), 0x6b3f28, X, .2, z);
+  for (const sx of [-1.15, 1.15]) { mk(BK, box(.08, .08, 18.8), 0xa8382a, X + sx, .95, -26.4); mk(BK, box(.06, .06, 18.8), 0xa8382a, X + sx, .6, -26.4); for (let z = -17.2; z >= -35.6; z -= 2.3) mk(BK, box(.14, .95, .14), 0xa8382a, X + sx, .5, z); }
+  mk(BK, cyl(4.6, 4.8, .32, 40), 0x8f897e, X, -.08, PD.z); disc(new THREE.CircleGeometry(4.45, 40), 0xcfc5b0, 0, .09, PD.z);
+  for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2; disc(new THREE.PlaneGeometry(.06, 4.2), 0xb5ab95, Math.sin(a) * 2.2, .095, PD.z + Math.cos(a) * 2.2).rotation.z = a; }
+  { const g = new THREE.Group(); g.position.set(X, 0, PD.z); g.rotation.y = Math.PI / 6; BK.add(g);
+    mk(g, cyl(3.25, 3.35, .3, 6), 0x9d978c, 0, .15, 0); mk(g, cyl(3.1, 3.1, .04, 6), 0xb98b5e, 0, .31, 0);
+    mk(g, cyl(3.05, 3.05, .34, 6), 0x2f7d6b, 0, 3.15, 0); mk(g, cyl(3.1, 3.1, .12, 6), 0x3a6db0, 0, 2.92, 0); mk(g, cyl(3.0, 3.0, .06, 6), 0xc8553d, 0, 3.36, 0);
+    mk(g, cyl(4.4, 4.5, .14, 6), 0x2e3540, 0, 3.48, 0); mk(g, new THREE.ConeGeometry(4.3, 1.9, 6), 0x3b4553, 0, 4.48, 0); mk(g, new THREE.ConeGeometry(3.4, 1.5, 6), 0x46505e, 0, 4.7, 0);
+    mk(g, new THREE.SphereGeometry(.22, 10, 8), 0x8a7a5a, 0, 5.5, 0); mk(g, new THREE.ConeGeometry(.12, .55, 8), 0x8a7a5a, 0, 5.85, 0); }
+  for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3, px = Math.sin(a), pz = Math.cos(a);
+    mk(BK, cyl(.15, .17, 2.75, 10), 0x9a2f24, X + px * 2.65, 1.7, PD.z + pz * 2.65);
+    const c = mk(BK, box(.16, .16, .9), 0x2e3540, X + px * 4.45, 3.62, PD.z + pz * 4.45); c.rotation.set(-.55, a, 0);
+    const b = Math.PI / 6 + (i + 1) * Math.PI / 3, mid = (a + b) / 2; if (Math.abs(Math.sin(mid)) < .2 && Math.cos(mid) > 0) continue; // 다리 쪽은 들어가는 길
+    const qx = Math.sin(b), qz = Math.cos(b), mx = (px + qx) / 2 * 2.65, mz = (pz + qz) / 2 * 2.65;
+    for (const y of [.7, 1.0]) mk(BK, box(2.6, .07, .07), 0xa8382a, X + mx, y, PD.z + mz, 0, mid + Math.PI / 2, 0); }
+  { const pq = plaque(root, '포룡정', X, 2.75, PD.z + 2.42, 1.7, .6, 0, '#3b2a1f', '#f3e6c4'); pq.material.emissive = new THREE.Color(0x553311); pq.material.emissiveIntensity = .2; }
+  // 분수 3개
+  for (const [fx, fz] of [[-10, -47], [11, -33], [8, -51]]) { mk(BK, cyl(.5, .6, .14, 12), 0xdddddd, X + fx, .08, fz); const m = new THREE.Mesh(cyl(.75, .1, 2.2, 14), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .45, depthWrite: false })); m.position.set(X + fx, 1.15, fz); root.add(m); chung.fount.push({ m, o: fx }); }
+  // 연잎 · 연꽃 (연못 가장자리 + 둘레길 바깥 연밭)
+  const FL = [0xf3a3c4, 0xf7c2d6, 0xffffff];
+  for (let i = 0; i < 90; i++) { const a = R(.35, Math.PI * 2 - .35), r = R(17.5, 21.2), s = R(.35, .6); mk(BK, cyl(s, s, .03, 9), [0x5f9a43, 0x6fae4c, 0x4f8a3a][i % 3], X + Math.sin(a) * r, .09, PD.z + Math.cos(a) * r); if (i % 6 === 0) mk(BK, new THREE.SphereGeometry(.16, 7, 5), FL[i % 3], X + Math.sin(a) * r, .25, PD.z + Math.cos(a) * r); }
+  const lotusPatch = (cx, cz, rad, n) => { disc(new THREE.CircleGeometry(rad, 24), 0x4f7a3a, cx, .008, cz);
+    for (let i = 0; i < n; i++) { const a = R(0, 6.28), r = Math.sqrt(R(0, 1)) * (rad - .4), x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r, h = R(.2, .7), s = R(.3, .55); mk(BK, cyl(.02, .02, h, 4), 0x3f7a32, X + x, h / 2, z); mk(BK, cyl(s, s * .8, .03, 9), [0x5f9a43, 0x6fae4c, 0x4f8a3a][i % 3], X + x, h, z, R(-.2, .2), 0, R(-.2, .2)); if (i % 7 === 0) { mk(BK, cyl(.02, .02, h + .4, 4), 0x3f7a32, X + x + .2, (h + .4) / 2, z); mk(BK, new THREE.ConeGeometry(.16, .3, 7), FL[i % 3], X + x + .2, h + .5, z); } } };
+  for (const [cx, cz, rad] of [[-12, 2, 5.5], [11, 3, 5], [-34, -18, 6.5], [35, -20, 6.5], [-36, -48, 6], [36, -50, 6], [-24, 8, 3.5], [24, 9, 3.5]]) lotusPatch(cx, cz, rad, Math.round(rad * rad * 1.3));
+  // 수양버들 (둘레길 바깥)
+  const willow = (x, z, h) => { const g = new THREE.Group(); g.position.set(X + x, 0, z); g.rotation.y = R(0, 6); BK.add(g);
+    mk(g, cyl(.2, .32, h, 7), 0x6b5236, 0, h / 2, 0, R(-.08, .08), 0, R(-.08, .08));
+    for (let k = 0; k < 3; k++) { const b = mk(g, BLOB, [0xa7c75f, 0x98bd52, 0xb3d06a][k], R(-.6, .6), h + R(-.2, .5), R(-.6, .6)); b.scale.set(R(1.6, 2.1), R(1.0, 1.4), R(1.6, 2.1)); }
+    for (let k = 0; k < 14; k++) { const a = k / 14 * Math.PI * 2, r = R(1.3, 1.9), l = R(1.4, 2.4); mk(g, box(.08, l, .08), 0x9cc25a, Math.cos(a) * r, h - l / 2 + .2, Math.sin(a) * r); } };
+  for (let a = .3; a < Math.PI * 2 - .2; a += .29) { if (Math.abs(a - Math.PI) < .3) continue; willow(Math.sin(a) * R(28.3, 29.5), PD.z + Math.cos(a) * R(28.3, 29.5), R(3.2, 4.2)); }
+  for (const [x, z] of [[-8, 5], [8, 6], [-16, -4], [17, -3], [-40, -30], [40, -32], [-26, -62], [26, -63]]) willow(x, z, R(3.3, 4.3));
+  // 석등 (밤에 켜져요) · 벤치
+  for (let i = 0; i < 8; i++) { const a = (i + .5) / 8 * Math.PI * 2, x = Math.sin(a) * 27, z = PD.z + Math.cos(a) * 27; if (Math.abs(a - Math.PI) < .25) continue;
+    mk(BK, box(.5, .2, .5), 0x8a857c, X + x, .1, z); mk(BK, box(.2, 1.0, .2), 0x9d978c, X + x, .7, z); mk(BK, new THREE.ConeGeometry(.42, .35, 4), 0x7c776f, X + x, 1.65, z, 0, Math.PI / 4);
+    const mat = new THREE.MeshLambertMaterial({ color: 0xfff1c4, emissive: 0xffc46a, emissiveIntensity: .15 }); const l = new THREE.Mesh(box(.3, .3, .3), mat); l.position.set(X + x, 1.35, z); root.add(l); NIGHT_GLOW.push({ mat }); }
+  for (let i = 0; i < 7; i++) { const a = (i + .1) / 7 * Math.PI * 2 + .2, x = Math.sin(a) * 27.3, z = PD.z + Math.cos(a) * 27.3; if (Math.abs(a - Math.PI) < .4) continue; const g = new THREE.Group(); g.position.set(X + x, 0, z); g.rotation.y = a; BK.add(g); mk(g, box(1.8, .1, .5), 0x9a6a42, 0, .48, 0); mk(g, box(1.8, .5, .08), 0x9a6a42, 0, .75, .26); for (const s of [-.75, .75]) mk(g, box(.08, .46, .45), 0x3a3a3a, s, .23, 0); }
+  // 먼 산 (배경)
+  for (let i = 0; i < 18; i++) { const a = -1.9 + i / 17 * 3.8, r = R(78, 96), h = R(10, 20); mk(BK, new THREE.ConeGeometry(R(14, 22), h, 7), [0x5f7d4a, 0x6d8a55, 0x56744a][i % 3], X + Math.sin(a) * r, h / 2 - .5, -20 + Math.cos(a) * r * -.6, 0, R(0, 3), 0); }
+  // 고수동굴 산 (연못 건너편) — 겉은 풀·바위 산, 속은 동굴
+  { const geo = new THREE.SphereGeometry(1, 56, 22, 0, Math.PI * 2, 0, Math.PI / 2), pa = geo.attributes.position, col = [];
+    for (let i = 0; i < pa.count; i++) { let x = pa.getX(i) * 48, y = pa.getY(i) * 30, z = pa.getZ(i) * 90; const n = Math.sin(x * .21 + z * .07) * 1.3 + Math.sin(x * .07 - z * .19) * 1.6; if (y > .5) y = Math.max(.5, y + n); pa.setXYZ(i, x, y, z);
+      const c = new THREE.Color(y > 22 ? 0x7d8a6a : (Math.sin(x * .3) + Math.sin(z * .25)) > 1.2 ? 0x8a857c : y > 12 ? 0x4f7d3a : 0x5f8f45); col.push(c.r, c.g, c.b); }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true })); m.position.set(X, 0, -158); m.receiveShadow = true; root.add(m); }
+  for (let i = 0; i < 60; i++) { const x = R(-40, 40), z = R(-235, -80), h = mhC(x, z); if (h < 10) continue; const g = new THREE.Group(); g.position.set(X + x, h - .4, z); BK.add(g); mk(g, cyl(.14, .2, 2.4, 6), 0x6b4a2e, 0, 1.2, 0); for (let k = 0; k < 3; k++) mk(g, new THREE.ConeGeometry(1.4 - k * .33, 1.1, 7), k % 2 ? 0x2f6b3a : 0x285c32, 0, 2.2 + k * .6, 0); }
+  // 동굴 길 (곡선) — 걷는 길 점들
+  const curve = new THREE.CatmullRomCurve3(CAVE_PATH.map(([x, z]) => new V3(X + x, CAVE.cy, z)), false, 'catmullrom', .4);
+  const LEN = curve.getLength(), NS = Math.ceil(LEN / 1.5); CAVE.pts = curve.getSpacedPoints(NS).map(v => ({ x: v.x - X, z: v.z }));
+  const P = CAVE.pts, tan = i => { const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], d = Math.hypot(b.x - a.x, b.z - a.z) || 1; return { x: (b.x - a.x) / d, z: (b.z - a.z) / d }; };
+  // 색 조명 자리 (보라 · 하늘 · 분홍 · 초록 · 주황 · 파랑)
+  const LC = [0x8a5cff, 0x27d3ff, 0xff4fa3, 0x3dff9a, 0xffb03a, 0x4f7bff];
+  for (let k = 0; k < 9; k++) { const i = Math.round((k + .7) / 9.4 * (P.length - 1)), t = tan(i), sd = k % 2 ? 1 : -1, nx = t.z * sd, nz = -t.x * sd;
+    CAVE.lights.push({ x: P[i].x + nx * 3.25, y: .4, z: P[i].z + nz * 3.25, c: new THREE.Color(LC[k % 6]) }); }
+  for (const [hx, hz, k] of [[-7, -207, 0], [7, -209, 1], [-4, -219, 2], [6, -218, 3]]) CAVE.lights.push({ x: hx, y: .4, z: hz, c: new THREE.Color(LC[k]) });
+  const lit = (base, x, y, z) => { const c = base.clone().multiplyScalar(.1);
+    for (const L of CAVE.lights) { const d2 = (x - L.x) ** 2 + ((y - L.y) * .8) ** 2 + (z - L.z) ** 2, f = 1.25 / (1 + d2 / 8); c.r += L.c.r * f * (.3 + base.r * .8); c.g += L.c.g * f * (.3 + base.g * .8); c.b += L.c.b * f * (.3 + base.b * .8); }
+    c.r = Math.min(1, c.r); c.g = Math.min(1, c.g); c.b = Math.min(1, c.b); return c; };
+  const caveMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
+  const rockCol = (y, n) => new THREE.Color(y < .1 ? 0x4a4038 : y > 5.4 ? 0x9a8e78 : n > .05 ? 0xa89a80 : 0x8c7f6a);
+  { const TS = 300, RS = 18, geo = new THREE.TubeGeometry(curve, TS, CAVE.TR, RS, false), pa = geo.attributes.position, col = [];
+    for (let i = 0; i <= TS; i++) { const c = curve.getPointAt(i / TS); for (let j = 0; j <= RS; j++) { const id = i * (RS + 1) + j; const v = new V3(pa.getX(id), pa.getY(id), pa.getZ(id)), n = .14 * Math.sin(i * .7 + j * 1.9) + .09 * Math.sin(i * .23 - j * 2.7) + R(-.05, .05);
+      v.sub(c).multiplyScalar(1 + n).add(c); if (v.y < .03) v.y = .03; pa.setXYZ(id, v.x, v.y, v.z); const lc = lit(rockCol(v.y, n), v.x - X, v.y, v.z); col.push(lc.r, lc.g, lc.b); } }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); const m = new THREE.Mesh(geo, caveMat); m.frustumCulled = false; root.add(m); }
+  { const H = CAVE.hall, geo = new THREE.SphereGeometry(H.r, 36, 22), pa = geo.attributes.position, col = [];
+    for (let i = 0; i < pa.count; i++) { let x = pa.getX(i), y = pa.getY(i) * .62 + 2.6, z = pa.getZ(i); const n = .1 * Math.sin(x * .9 + z * .5) + .08 * Math.sin(z * 1.3 - y); x *= 1 + n; z *= 1 + n; y = Math.max(.03, y); pa.setXYZ(i, x, y, z); const lc = lit(rockCol(y, n), x + H.x, y, z + H.z); col.push(lc.r, lc.g, lc.b); }
+    geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); const m = new THREE.Mesh(geo, caveMat); m.position.set(X + H.x, 0, H.z); root.add(m); }
+  // 종유석(천장) · 석순(바닥) · 돌기둥
+  const CK = new THREE.Group(), FC = [0xe8dcc2, 0xd9ccb0, 0xc7b592];
+  for (let i = 2; i < P.length - 1; i += 2) { const t = tan(i);
+    for (let k = 0; k < 3; k++) { if (R(0, 1) > .75) continue; const s = R(-2.8, 2.8), x = P[i].x + t.z * s + R(-.4, .4), z = P[i].z - t.x * s + R(-.4, .4), ceil = CAVE.cy + Math.sqrt(CAVE.TR ** 2 - s * s) * .92 - .1, l = R(.6, 2.0); mk(CK, new THREE.ConeGeometry(R(.12, .32), l, 6), FC[k], X + x, ceil - l / 2, z, Math.PI, 0, 0); }
+    for (const sd of [-1, 1]) if (R(0, 1) < .6) { const s = sd * R(3.0, 3.6), x = P[i].x + t.z * s, z = P[i].z - t.x * s, l = R(.5, 1.7); mk(CK, new THREE.ConeGeometry(R(.18, .4), l, 6), FC[Math.floor(R(0, 3))], X + x, l / 2, z); } }
+  for (let i = 0; i < 70; i++) { const a = R(0, 6.28), r = R(2, 9.8), x = CAVE.hall.x + Math.cos(a) * r, z = CAVE.hall.z + Math.sin(a) * r, ceil = 2.6 + 6.82 * Math.sqrt(Math.max(0, 1 - (r / 11) ** 2)) - .3, l = R(.8, 2.6); mk(CK, new THREE.ConeGeometry(R(.15, .4), l, 6), FC[i % 3], X + x, ceil - l / 2, z, Math.PI, 0, 0); }
+  for (let i = 0; i < 26; i++) { const a = R(0, 6.28), r = R(8.9, 10), x = CAVE.hall.x + Math.cos(a) * r, z = CAVE.hall.z + Math.sin(a) * r, l = R(.8, 2.4); mk(CK, new THREE.ConeGeometry(R(.25, .5), l, 6), FC[i % 3], X + x, l / 2, z); }
+  for (const [x, z] of [[-6.5, -214], [5.5, -204.8], [-2, -221.5]]) { mk(CK, cyl(.45, .7, 6.5, 8), 0xd9ccb0, X + x, 3.25, z); }
+  // 조명 기구 (바닥에서 위로 비춰요)
+  for (const L of CAVE.lights) { mk(CK, box(.42, .28, .42), 0x2a2a30, X + L.x, .14, L.z); const s1 = glowSprite(L.c, 1.6), s2 = glowSprite(L.c, 7.5, .35); s1.position.set(X + L.x, .45, L.z); s2.position.set(X + L.x, 2.2, L.z); root.add(s1, s2); const lens = new THREE.Mesh(new THREE.SphereGeometry(.17, 10, 8), new THREE.MeshBasicMaterial({ color: L.c })); lens.position.set(X + L.x, .32, L.z); root.add(lens); }
+  { const geo = geomOf(CK), pa = geo.attributes.position, cl = geo.attributes.color; for (let i = 0; i < pa.count; i++) { const c = lit(new THREE.Color(cl.getX(i), cl.getY(i), cl.getZ(i)), pa.getX(i) - X, pa.getY(i), pa.getZ(i)); cl.setXYZ(i, c.r, c.g, c.b); } const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true })); m.frustumCulled = false; root.add(m); }
+  // 빛나는 수정 · 동굴 끝 지하 연못
+  { const CR = new THREE.Group(), CC = [0xb48cff, 0x7fe8ff, 0xff8fd0, 0x9dffcf];
+    const cluster = (x, z, n, k) => { for (let i = 0; i < n; i++) { const s = R(.2, .55), c = mk(CR, new THREE.OctahedronGeometry(s, 0), CC[(k + i) % 4], X + x + R(-.6, .6), s * .9, z + R(-.6, .6), R(-.4, .4), R(0, 3), R(-.4, .4)); c.scale.y = R(1.6, 2.6); } };
+    for (let k = 0; k < 7; k++) { const i = Math.round((k + 1.2) / 8 * (P.length - 1)), t = tan(i), sd = k % 2 ? -1 : 1; cluster(P[i].x + t.z * sd * 3.1, P[i].z - t.x * sd * 3.1, 4, k); }
+    for (let k = 0; k < 9; k++) { const a = k / 9 * 6.28, r = R(7.5, 9.3); cluster(CAVE.hall.x + Math.cos(a) * r, CAVE.hall.z + Math.sin(a) * r, 5, k); }
+    const m = new THREE.Mesh(geomOf(CR), new THREE.MeshBasicMaterial({ vertexColors: true })); m.frustumCulled = false; root.add(m); }
+  chung.pool = new THREE.Mesh(new THREE.CircleGeometry(3.4, 32), new THREE.MeshBasicMaterial({ color: 0x1fa3b5, transparent: true, opacity: .85 })); chung.pool.rotation.x = -Math.PI / 2; chung.pool.position.set(X + 3.5, .07, -216); root.add(chung.pool);
+  { const s = glowSprite(0x2fd8e8, 9, .3); s.position.set(X + 3.5, 1, -216); root.add(s); }
+  // 동굴 입구 (바위 테두리 · 큰 표지판) · 동굴 안 안내판
+  for (let i = 0; i < 16; i++) { const a = -Math.PI * .62 + i / 15 * Math.PI * 1.24, r = CAVE.TR + .6; const b = mk(BK, BLOB, [0x6b665e, 0x7c776f, 0x5a554e][i % 3], X + Math.sin(a) * r, CAVE.cy + Math.cos(a) * r, -66.6 + R(-.4, .4)); b.scale.set(R(1, 1.5), R(.9, 1.3), R(1.2, 1.8)); }
+  for (const sx of [-4.6, 4.6]) mk(BK, box(.45, 9.6, .45), 0x4a3a2a, X + sx, 4.8, -65.6);
+  { const pq = plaque(root, '단양 고수동굴', X, 8.6, -65.3, 8.4, 1.6, 0, '#3a3550', '#FFFFFF'); pq.material.emissive = new THREE.Color(0x8a5cff); pq.material.emissiveIntensity = .35; }
+  plaque(root, '천연기념물 석회암 동굴 · 안으로 쭉 들어가 보세유', X, 7.45, -65.3, 7.4, .55, 0, '#FFFFFF', '#3a3550');
+  { const s = glowSprite(0x8a5cff, 8, .25); s.position.set(X, 2.2, -67.5); root.add(s); }
+  const signAt = (f, text, side, bg) => { const i = Math.round(f * (P.length - 1)), t = tan(i); glowPq(text, X + P[i].x + t.z * side * 2.9, 2.3, P[i].z - t.x * side * 2.9, 2.6, .62, Math.atan2(-t.x, -t.z), bg, '#FFFFFF'); };
+  signAt(.03, '고수동굴 탐험 시작!', 1, '#3a3550'); signAt(.3, '종유석 터널', -1, '#5a3d8a'); signAt(.58, '석순 동굴길', 1, '#1f6b8a'); signAt(.84, '빛의 동굴', -1, '#8a2f6b');
+  glowPq('크리스탈 광장 · 고수동굴 끝', X, 4.6, -220.5, 4.6, .8, 0, '#3a3550', '#FFFFFF');
+  // 동굴 안에서 나를 비추는 불빛 (동굴에 있을 때만 켜져요)
+  chung.light = new THREE.PointLight(0xffe2c0, 0, 15, 1.4); root.add(chung.light);
+  // "안녕하세유~" 하며 돌아다니는 사람들
+  const CT = ['안녕하세유~', '기여? 안기여?'], ring = (dir, n = 24, r = PD.ring) => Array.from({ length: n }, (_, k) => { const a = dir * k / n * Math.PI * 2; return [Math.sin(a) * r, PD.z + Math.cos(a) * r]; });
+  addWalker(chung.walkers, root, X, 'woman', { top: 0xf2b6c8, bot: 0x5a6aa8, skirt: true, shoe: 0xf4f0ea }, ring(1), CT);
+  addWalker(chung.walkers, root, X, 'man', { top: 0xe7e2d6, bot: 0x6b6f78, shoe: 0x2a2a2a }, ring(-1).slice(8).concat(ring(-1).slice(0, 8)), CT);
+  addWalker(chung.walkers, root, X, 'staff', { top: 0x2f7d6b, bot: 0x3a3a3a, shoe: 0x222222 }, [[1, 10], [1, -14]], CT);
+  addWalker(chung.walkers, root, X, 'woman', { top: 0xffffff, bot: 0x8fb4d9, skirt: true, shoe: 0xf4f0ea }, [[.5, -17], [.5, -37.5], [2, -40], [.5, -37.5]], CT);
+  addWalker(chung.walkers, root, X, 'man', { top: 0x1d6fb8, bot: 0x3a3f47, shoe: 0x2a2a2a }, ring(1, 30, 27.8).slice(10).concat(ring(1, 30, 27.8).slice(0, 10)), CT);
+  { const fw = P.filter((_, i) => i % 6 === 3).map(p => [p.x + .8, p.z]); addWalker(chung.walkers, root, X, 'woman', { top: 0xffd84a, bot: 0x3a3f47, skirt: true, shoe: 0x222222 }, fw.concat(fw.slice(1, -1).reverse()), CT);
+    const bw = fw.slice().reverse().map(([x, z]) => [x - 1.6, z]); addWalker(chung.walkers, root, X, 'staff', { top: 0xe0405a, bot: 0x2a2a35, shoe: 0x1a1a1a }, bw.concat(bw.slice(1, -1).reverse()), CT); }
+  root.add((() => { const m = new THREE.Mesh(geomOf(BK), bakedMat); m.castShadow = m.receiveShadow = true; m.frustumCulled = false; return m; })());
+}
+const CSPOTS = [['입구 · 부여', CX, 8], ['포룡정', CX, -40], ['궁남지 둘레길', CX + 25, -26], ['연밭', CX - 34, -18], ['고수동굴 입구', CX, -63], ['종유석 터널', CX + CAVE.pts[Math.round(CAVE.pts.length * .3)].x, CAVE.pts[Math.round(CAVE.pts.length * .3)].z], ['크리스탈 광장', CX, -212]];
+const caveNear = (lx, lz) => { let bd = 1e9, bi = 0; const P = CAVE.pts; for (let i = 0; i < P.length; i++) { const d = (P[i].x - lx) ** 2 + (P[i].z - lz) ** 2; if (d < bd) { bd = d; bi = i; } } return [bi, Math.sqrt(bd)]; };
+const inHall = (lx, lz, m = 0) => Math.hypot(lx - CAVE.hall.x, lz - CAVE.hall.z) < CAVE.hall.r - 2.2 - m;
+const onIsl = (lx, lz) => Math.hypot(lx, lz - PD.z) < 4.3 || (Math.abs(lx) < 1.05 && lz < -17.2 && lz > -36.6);
+function blockedC(lx, lz) {
+  if (lz < -66.8) return !(inHall(lx, lz) || caveNear(lx, lz)[1] < CAVE.walk);
+  if (lx < -44 || lx > 44 || lz > 15.5) return true;
+  if (lz < -65.5 && Math.abs(lx) > 3.2) return true;
+  if (Math.hypot(lx, lz - PD.z) < PD.r + .4) return !onIsl(lx, lz);
+  return false;
+}
+function freeSpotC(v) {
+  let lx = v.x - CX, lz = v.z;
+  if (lz < -66.8) { if (!inHall(lx, lz)) { const [i, d] = caveNear(lx, lz); if (d >= CAVE.walk - .2) { const q = CAVE.pts[i], k = (CAVE.walk - .4) / Math.max(d, .01); lx = q.x + (lx - q.x) * k; lz = q.z + (lz - q.z) * k; } } v.x = CX + lx; v.z = lz; return v; }
+  lx = clamp(lx, -43.5, 43.5); lz = Math.min(lz, 15);
+  if (lz < -65.5 && Math.abs(lx) > 3.2) lz = -65.4;
+  const r = Math.hypot(lx, lz - PD.z); if (r < PD.r + .4 && !onIsl(lx, lz)) { const k = (PD.r + .7) / Math.max(r, .01); lx *= k; lz = PD.z + (lz - PD.z) * k; }
+  v.x = CX + lx; v.z = lz; return v;
+}
+// 길 찾기: 연못은 둘레길로 돌아가고, 섬은 다리로, 동굴은 동굴 길을 따라가요
+function chungRoute(p, t) {
+  const Lc = v => ({ x: v.x - CX, z: v.z }), rg = q => q.z < -66.8 ? 'cave' : onIsl(q.x, q.z) ? 'isl' : 'out', a = Lc(p), b = Lc(t), out = [];
+  const W = q => out.push(new V3(CX + q.x, 0, q.z)), MOUTH = { x: 0, z: -65.8 }, FOOT = { x: 0, z: -16.4 }, ISL = { x: 0, z: -35.8 }, last = CAVE.pts.length - 1;
+  const segHit = (f, to) => { const dx = to.x - f.x, dz = to.z - f.z, L2 = dx * dx + dz * dz || 1e-6, u = clamp((-f.x * dx + (PD.z - f.z) * dz) / L2, 0, 1); return Math.hypot(f.x + dx * u, f.z + dz * u - PD.z) < PD.r + .8; };
+  const around = (f, to) => { if (!segHit(f, to)) return; const a0 = Math.atan2(f.x, f.z - PD.z), a1 = Math.atan2(to.x, to.z - PD.z), da = ((a1 - a0 + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI, n = Math.max(1, Math.ceil(Math.abs(da) / .28)); for (let i = 0; i <= n; i++) { const an = a0 + da * i / n; W({ x: Math.sin(an) * PD.ring, z: PD.z + Math.cos(an) * PD.ring }); } };
+  const caveWalk = (i0, i1) => { const st = i1 > i0 ? 3 : -3; for (let i = i0; st > 0 ? i < i1 : i > i1; i += st) W(CAVE.pts[i]); W(CAVE.pts[i1]); };
+  const caveIdx = q => inHall(q.x, q.z) ? last : caveNear(q.x, q.z)[0];
+  const ra = rg(a), rb = rg(b); let cur = a;
+  if (ra === 'cave') { if (rb === 'cave') { caveWalk(caveIdx(a), caveIdx(b)); W(b); return out; } caveWalk(caveIdx(a), 0); W(MOUTH); cur = MOUTH; }
+  else if (ra === 'isl') { if (rb === 'isl') { W(ISL); W(b); return out; } if (Math.hypot(a.x, a.z - PD.z) < 4.4) W(ISL); W(FOOT); cur = FOOT; }
+  if (rb === 'isl') { around(cur, FOOT); W(FOOT); W(ISL); W(b); return out; }
+  if (rb === 'cave') { around(cur, MOUTH); W(MOUTH); caveWalk(0, caveIdx(b)); W(b); return out; }
+  around(cur, b); W(b); return out;
+}
+const drawMapC = () => drawMapZ('#86a95e', [['o', 0, -100, 34, '#6d8a55'], ['o', 0, -135, 40, '#6d8a55'], ['o', 0, -170, 40, '#6d8a55'], ['o', 0, -205, 34, '#6d8a55'], ['o', 0, PD.z, 26, '#d8c7a2'], ['o', 0, PD.z, 23.2, '#9d978c'], ['o', 0, PD.z, 21.8, '#3f6f5a'], [-1.8, -15, 1.8, 14, '#d8c7a2'], [-1.15, -35.8, 1.15, -17.2, '#9a5a3a'], ['o', 0, PD.z, 4.6, '#cfc5b0'], ...CAVE.pts.filter((_, i) => i % 2 === 0).map(p => ['o', p.x, p.z, 3.3, '#2c2640']), ['o', CAVE.hall.x, CAVE.hall.z, 10, '#2c2640']], CSPOTS);
+
 /* 양양·제주 놀이 */
-const TAP_EXIT = ['surf', 'coffee', 'read', 'laptop', 'study', 'eat', 'haenyeo', 'hike', 'gym'];
+const TAP_EXIT = ['stroll', 'surf', 'coffee', 'read', 'laptop', 'study', 'eat', 'haenyeo', 'hike', 'gym'];
 const RIDE = { bike: null, moto: null };
 const rideSt = s => mode === 'bike' ? 'pedal' : mode === 'moto' ? 'moto' : s;
-function spdMul() { return mode === 'bike' ? 2.1 : mode === 'moto' ? 3.4 : 1; }
+function spdMul() { return mode === 'bike' ? 2.1 : mode === 'moto' ? 3.4 : mode === 'stroll' ? .55 : 1; }
 const PLAY = { surf: null, sx: 0, rides: 0, cafe: null, cafeT: 0, cafeN: 0, props: {}, eatT: 0, eatN: 0, fruit: null, peelT: 0, hn: { t: 0, n: 0 }, hikeR: 0, top: false, gymT: 0, gymN: 0, yahoT: 0, prevState: 'idle' };
 { // 내 소품 (커피잔 · 책 · 노트북 · 공책과 펜 · 한라봉 · 자전거 · 오토바이 · 해녀 물안경 · 테왁)
   const P = PLAY.props;
@@ -1542,15 +1728,15 @@ function doYaho() {
   const e = new V3(JX, MT.H + 2, MT.z); setTimeout(() => worldBubble(e.clone().add(new V3(-6, 0, 0)), '야호~'), 900); setTimeout(() => worldBubble(e.clone().add(new V3(6, -4, 0)), '…야호~'), 1800);
   toast('야호~! 메아리가 돌아와요', 1800);
 }
-const MODE_START = { surf: startSurf, coffee: () => startCafe('coffee'), read: () => startCafe('read'), laptop: () => startCafe('laptop'), study: () => startCafe('study'), eat: startEat, bike: () => startRide('bike'), moto: () => startRide('moto'), haenyeo: startHaenyeo, hike: startHike, gym: startGym };
-const MODE_STOP = { surf: stopSurf, coffee: stopCafe, read: stopCafe, laptop: stopCafe, study: stopCafe, eat: stopEat, bike: stopRide, moto: stopRide, haenyeo: stopHaenyeo, hike: stopHike, gym: stopGym };
+const MODE_START = { surf: startSurf, coffee: () => startCafe('coffee'), read: () => startCafe('read'), laptop: () => startCafe('laptop'), study: () => startCafe('study'), eat: startEat, bike: () => startRide('bike'), moto: () => startRide('moto'), haenyeo: startHaenyeo, hike: startHike, gym: startGym, stroll: startStroll };
+const MODE_STOP = { surf: stopSurf, coffee: stopCafe, read: stopCafe, laptop: stopCafe, study: stopCafe, eat: stopEat, bike: stopRide, moto: stopRide, haenyeo: stopHaenyeo, hike: stopHike, gym: stopGym, stroll: stopStroll };
 function modeAllowed(m) { const b = document.querySelector(`.bt[data-m="${m}"]`); return !b || b.classList.contains('k-' + curBar); }
 let curBar = 'seoul';
 function updBar() {
   const p = me.root.getWorldPosition(new V3()); let b = zone;
-  if (zone === 'yang') b = p.z > 16.8 ? 'cafe' : 'yang'; else if (zone === 'jeju') b = p.z > 116 ? 'mount' : 'jeju';
-  if (b === curBar) return; curBar = b; app.dataset.bar = b;
-  if (mode && !modeAllowed(mode)) { const was = mode; setMode(null); if (was === 'bike' || was === 'moto') toast('산 입구에서는 내려서 걸어가요', 1800); }
+  if (zone === 'yang') b = p.z > 16.8 ? 'cafe' : 'yang'; else if (zone === 'jeju') b = p.z > 116 ? 'mount' : 'jeju'; else if (zone === 'chung') b = p.z < -66.8 ? 'cave' : 'buyeo';
+  if (b === curBar) return; curBar = b; app.dataset.bar = b; if (zone === 'chung') zoneSound();
+  if (mode && !modeAllowed(mode)) { const was = mode; setMode(null); if (was === 'bike' || was === 'moto') toast(zone === 'chung' ? '동굴 안에서는 자전거에서 내려 걸어가요' : '산 입구에서는 내려서 걸어가요', 1800); }
 }
 const GYMS = ['어깨 운동', '스쿼트', '팔 벌려 운동'];
 function updateYang(dt) {
@@ -1601,6 +1787,62 @@ function updateJeju(dt) {
   if (mode === 'gym') { me.gph += dt * 2.6; const n = Math.floor(me.gph / (Math.PI * 2)); if (n > PLAY.gymN) { PLAY.gymN = n; sfx.tick(); setHP(hp + 2); if (n % 8 === 0) { me.gk = (me.gk + 1) % 3; toast(`다음은 ${GYMS[me.gk]}!`, 1400); } } showCount(`산스장 · ${GYMS[me.gk]} ${PLAY.gymN}회 · 1회에 체력 +2 · 땅을 누르면 내려가요`); }
   if (PLAY.yahoT > 0) { PLAY.yahoT -= dt; if (PLAY.yahoT <= 0 && me.state === 'yaho') me.state = PLAY.prevState === 'yaho' ? 'idle' : PLAY.prevState; }
 }
+// 충청도: 산책 · 연등 날리기 · 사진 · 박수 · 동굴 어둠
+const CAVE_BG = new THREE.Color(0x05040a);
+function caveDark() { scene.background = CAVE_BG; scene.fog.color.set(0x07050d); scene.fog.near = 5; scene.fog.far = 42; hemi.color.set(0x7a6a9a); hemi.groundColor.set(0x1a1420); hemi.intensity = .35; sun.intensity = 0; STARS.visible = MOON.visible = false; cam.tDist = 4.8; }
+function caveCam() { // 카메라가 동굴 벽 밖으로 나가지 않게
+  const c = camera.position, lx = c.x - CX, lz = c.z, H = CAVE.hall;
+  if (Math.hypot(lx - H.x, lz - H.z) < H.r - 1.6) { c.y = Math.min(c.y, 6.2); return; }
+  if (lz > -66) return; const [i, d] = caveNear(lx, lz), q = CAVE.pts[i], lim = CAVE.TR - 1.2;
+  if (d > lim) { c.x = CX + q.x + (lx - q.x) / d * lim; c.z = q.z + (lz - q.z) / d * lim; } c.y = clamp(c.y, .7, CAVE.cy + 2.7);
+}
+const ringPt = a => new V3(CX + Math.sin(a) * PD.ring, 0, PD.z + Math.cos(a) * PD.ring);
+function startStroll() {
+  const p = me.root.position; chung.strollA = Math.atan2(p.x - CX, p.z - PD.z);
+  const pts = chungRoute(p, ringPt(chung.strollA)); walkTarget = pts.shift() || null; walkNext = pts;
+  me.speed = .62; showCount('산책 중 · 궁남지 둘레길을 천천히 돌아요 · 땅을 누르면 멈춰요');
+}
+function stopStroll() { walkTarget = null; walkNext = []; }
+function flash() { const f = document.createElement('div'); f.style.cssText = 'position:absolute;inset:0;background:#fff;opacity:.9;pointer-events:none;z-index:50;transition:opacity .45s'; app.appendChild(f); requestAnimationFrame(() => requestAnimationFrame(() => f.style.opacity = 0)); setTimeout(() => f.remove(), 600); }
+function lanternObj() {
+  let L = chung.lanterns.find(q => !q.fly && !q.held); if (L) return L;
+  if (chung.lanterns.length >= 24) { L = chung.lanterns.reduce((a, b) => (a.g.position.y > b.g.position.y ? a : b)); L.fly = false; return L; }
+  const g = new THREE.Group(), body = new THREE.Mesh(cyl(.27, .2, .52, 10), new THREE.MeshLambertMaterial({ color: 0xffe0a8, emissive: 0xff9440, emissiveIntensity: 1.1 }));
+  g.add(body); mk(g, cyl(.28, .28, .04, 10), 0x6b4a2e, 0, .27, 0); mk(g, cyl(.21, .21, .04, 10), 0x6b4a2e, 0, -.27, 0); const s = glowSprite(0xffa040, 1.6, .7); g.add(s);
+  L = { g, fly: false, held: false, vy: 0, o: R(0, 6) }; chung.lanterns.push(L); return L;
+}
+function doAct(k) {
+  if (chung.act) return; if (mode) setMode(null); walkTarget = null; walkNext = [];
+  const a = chung.act = { k, t: 0, dur: { lantern: 2.6, photo: 1.7, clap: 2.2 }[k], done: false, claps: -1 };
+  me.state = k === 'lantern' ? 'offer' : k;
+  if (k === 'lantern') { const L = lanternObj(); L.held = true; L.fly = false; L.g.visible = true; if (L.g.parent) L.g.parent.remove(L.g); L.g.position.set(0, 2.62, .28); L.g.rotation.set(0, 0, 0); me.root.add(L.g); a.L = L; }
+  if (k === 'photo') chung.cam.visible = true;
+}
+function updateChung(dt) {
+  if (zone !== 'chung') { if (chung.dark) { chung.dark = false; chung.light.intensity = 0; applyNight(); } return; }
+  const t = elapsed, p = me.root.position, inCave = p.z < -66.8;
+  if (inCave !== chung.dark) { chung.dark = inCave; if (inCave) caveDark(); else { applyNight(); scene.fog.near = 40; scene.fog.far = 150; chung.light.intensity = 0; cam.tDist = 8.4; cam.tPitch = .4; } }
+  if (chung.dark) { cam.tDist = Math.min(cam.tDist, 4.8); cam.tPitch = Math.min(cam.tPitch, .3);
+    if (walkTarget) cam.tYaw = angLerp(cam.tYaw, me.root.rotation.y + Math.PI, 1 - Math.exp(-2.2 * dt)); // 동굴에서는 카메라가 뒤에서 따라가요
+    let best = null, bd = 1e9; for (const L of CAVE.lights) { const d = (L.x - (p.x - CX)) ** 2 + (L.z - p.z) ** 2; if (d < bd) { bd = d; best = L; } }
+    chung.light.color.setHex(0xffe2c0).lerp(best.c, Math.max(0, .55 - Math.sqrt(bd) * .05)); chung.light.intensity = 34; { const d = camera.position.clone().sub(p); d.y = 0; d.setLength(1.8); chung.light.position.set(p.x + d.x, 2.6, p.z + d.z); }
+    chung.pool.material.color.setHSL(.52, .7, .38 + Math.sin(t * 1.3) * .04); }
+  walkersStep(chung.walkers, dt);
+  chung.water.material.color.setHSL(.42, .27, .33 + Math.sin(t * .7) * .015);
+  for (const f of chung.fount) { f.m.scale.y = .85 + .18 * Math.sin(t * 5 + f.o); f.m.material.opacity = .38 + .1 * Math.sin(t * 7 + f.o); }
+  for (const L of chung.lanterns) if (L.fly) { L.vy = Math.min(1.4, L.vy + dt * .5); L.g.position.y += L.vy * dt; L.g.position.x += (Math.sin(t * .5 + L.o) * .5 + .3) * dt; L.g.position.z -= .35 * dt; L.g.rotation.y += dt * .4; if (L.g.position.y > 75) { L.fly = false; L.g.visible = false; } }
+  if (mode === 'bike') { const sp = walkTarget ? 2.1 * SPEED : 0; for (const w of RIDE.bw) w.rotation.x += dt * sp / .31; me.mv = !!walkTarget; }
+  if (mode === 'stroll') { me.speed = .62; if (walkNext.length < 3) for (let i = 0; i < 12; i++) { chung.strollA += .26; walkNext.push(ringPt(chung.strollA)); } if (!walkTarget) walkTarget = walkNext.shift(); }
+  const a = chung.act; if (a) { a.t += dt;
+    if (a.k === 'lantern' && !a.done && a.t > 1.3) { a.done = true; const L = a.L, w = L.g.getWorldPosition(new V3()); me.root.remove(L.g); L.g.position.copy(w); chung.root.add(L.g); L.held = false; L.fly = true; L.vy = .25; chung.lanternN++;
+      const v = w.clone(); v.y += .6; worldBubble(v, '소원 들어주세유~'); toast(`연등 ${chung.lanternN}개를 날렸어요 · 소원이 이뤄지길 바라요!`, 2200); chime(); }
+    if (a.k === 'photo' && !a.done && a.t > .75) { a.done = true; flash(); shutter(); chung.photoN++; toast(`찰칵! 사진 ${chung.photoN}장 · ${chung.dark ? '동굴 조명이 예쁘게 찍혔어요' : '예쁘게 찍혔어요'}`, 2000); }
+    if (a.k === 'clap') { const n = Math.floor(a.t / .27); if (n > a.claps && a.t < 1.9) { a.claps = n; clapSnd(); }
+      if (!a.done) { a.done = true; const v = p.clone(); v.y += 2.5; worldBubble(v, '짝짝짝!'); if (chung.dark) { setTimeout(() => worldBubble(v.clone().add(new V3(-1.8, .6, -3)), '짝짝…'), 700); setTimeout(() => worldBubble(v.clone().add(new V3(1.6, 1.0, -6)), '…짝'), 1400); } } }
+    if (a.t >= a.dur) { chung.act = null; me.state = 'idle'; chung.cam.visible = false; } }
+}
+chung.cam = new THREE.Group(); chung.cam.position.set(0, -.02, .34); me.head.add(chung.cam);
+mk(chung.cam, box(.3, .18, .1), 0x222222); mk(chung.cam, cyl(.06, .065, .1, 12), 0x111111, 0, 0, .09, Math.PI / 2); mk(chung.cam, box(.07, .04, .04), 0xdddddd, .1, .11, 0); chung.cam.visible = false;
 // 배경 소리: 바다(부산·양양) = 파도 + 갈매기 / 제주 = 산바람 + 새소리 / 서울 = 가야금
 let ZA = null;
 function zoneAudioInit() {
@@ -1612,13 +1854,17 @@ function zoneAudioInit() {
   const l3 = AC.createOscillator(); l3.frequency.value = .08; const l3g = AC.createGain(); l3g.gain.value = 380; l3.connect(l3g); l3g.connect(bp.frequency);
   const gust = AC.createGain(); gust.gain.value = .55; const l4 = AC.createOscillator(); l4.frequency.value = .045; const l4g = AC.createGain(); l4g.gain.value = .4; l4.connect(l4g); l4g.connect(gust.gain);
   const wind = AC.createGain(); wind.gain.value = 0; n2.connect(bp); bp.connect(gust); gust.connect(wind); wind.connect(busMusic);
-  for (const x of [n, n2, lfo, lfo2, l3, l4]) x.start(); ZA = { wave, wind }; zoneSound(); gullLoop(); jbirdLoop();
+  const n3 = AC.createBufferSource(); n3.buffer = noiseBuf; n3.loop = true; const lp3 = AC.createBiquadFilter(); lp3.type = 'lowpass'; lp3.frequency.value = 170; const l5 = AC.createOscillator(); l5.frequency.value = .06; const l5g = AC.createGain(); l5g.gain.value = .35; const cg = AC.createGain(); cg.gain.value = .6; l5.connect(l5g); l5g.connect(cg.gain);
+  const cave = AC.createGain(); cave.gain.value = 0; n3.connect(lp3); lp3.connect(cg); cg.connect(cave); cave.connect(busMusic);
+  const mkEcho = (dest, d, fb) => { const inp = AC.createGain(), dl = AC.createDelay(1), f = AC.createGain(), lp = AC.createBiquadFilter(); dl.delayTime.value = d; f.gain.value = fb; lp.type = 'lowpass'; lp.frequency.value = 2400; inp.connect(dl); dl.connect(lp); lp.connect(f); f.connect(dl); lp.connect(dest); return inp; };
+  for (const x of [n, n2, lfo, lfo2, l3, l4, n3, l5]) x.start(); ZA = { wave, wind, cave, echoM: mkEcho(busMusic, .31, .45), echoF: mkEcho(busFx, .36, .42) }; zoneSound(); gullLoop(); jbirdLoop(); chimeLoop(); dripLoop();
 }
 function zoneSound() {
-  $('musicT').textContent = { seoul: '가야금 합주 소리', busan: '파도·갈매기 소리', yang: '파도·갈매기 소리', jeju: '산바람·새소리' }[zone];
-  if (AC && busAmb) busAmb.gain.setTargetAtTime(S.amb && zone !== 'seoul' ? .8 : 0, AC.currentTime, .3); // 경복궁은 가야금 합주만
+  const cv = zone === 'chung' && curBar === 'cave';
+  $('musicT').textContent = { seoul: '가야금 합주 소리', busan: '파도·갈매기 소리', yang: '파도·갈매기 소리', jeju: '산바람·새소리', chung: cv ? '동굴 물방울 소리' : '산들바람·풍경 소리' }[zone];
+  if (AC && busAmb) busAmb.gain.setTargetAtTime(S.amb && zone !== 'seoul' && !cv ? .8 : 0, AC.currentTime, .3); // 경복궁은 가야금 합주만
   if (!ZA) return; const t = AC.currentTime, sea = zone === 'busan' || zone === 'yang';
-  ZA.wave.gain.setTargetAtTime(sea ? .75 : 0, t, .6); ZA.wind.gain.setTargetAtTime(zone === 'jeju' ? .6 : 0, t, .6);
+  ZA.wave.gain.setTargetAtTime(sea ? .75 : 0, t, .6); ZA.wind.gain.setTargetAtTime(zone === 'jeju' ? .6 : zone === 'chung' && !cv ? .4 : 0, t, .6); ZA.cave.gain.setTargetAtTime(cv ? .75 : 0, t, .8);
 }
 function gullLoop() {
   setTimeout(gullLoop, 2000 + Math.random() * 4500); if (!AC || !S.master || !S.music || !(zone === 'busan' || zone === 'yang')) return;
@@ -1626,7 +1872,7 @@ function gullLoop() {
   for (let i = 0; i < n; i++) { const t = t0 + i * (.3 + Math.random() * .12), o = AC.createOscillator(), bp = AC.createBiquadFilter(), g = AC.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(base * 1.35, t); o.frequency.exponentialRampToValueAtTime(base, t + .07); o.frequency.exponentialRampToValueAtTime(base * .75, t + .26); bp.type = 'bandpass'; bp.frequency.value = base * 1.6; bp.Q.value = 2.5; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.1, t + .03); g.gain.exponentialRampToValueAtTime(.001, t + .3); o.connect(bp); bp.connect(g); g.connect(busMusic); o.start(t); o.stop(t + .32); }
 }
 function jbirdLoop() {
-  setTimeout(jbirdLoop, 1000 + Math.random() * 2800); if (!AC || !S.master || !S.music || zone !== 'jeju') return;
+  setTimeout(jbirdLoop, 1000 + Math.random() * 2800); if (!AC || !S.master || !S.music || !(zone === 'jeju' || (zone === 'chung' && curBar !== 'cave'))) return;
   const t0 = AC.currentTime + .05, chirp = (t, f0, f1, d, v) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .015); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(busMusic); o.start(t); o.stop(t + d + .02); };
   if (Math.random() < .4) { chirp(t0, 1500, 1550, .7, .07); for (let i = 0; i < 4; i++) chirp(t0 + .75 + i * .09, 2600, 3300, .08, .06); }
   else { const n = 3 + Math.floor(Math.random() * 4), b = 3000 + Math.random() * 1200; for (let i = 0; i < n; i++) chirp(t0 + i * (.1 + Math.random() * .05), b, b * 1.35, .08, .06); }
@@ -1661,7 +1907,7 @@ function updateMine(dt) {
   if (walkTarget) {
     const p = me.root.position, dx = walkTarget.x - p.x, dz = walkTarget.z - p.z, d = Math.hypot(dx, dz);
     if (d < .06) { walkTarget = walkNext.length ? walkNext.shift() : null; if (!walkTarget) me.state = rideSt('idle'); }
-    else { const st = Math.min(d, SPEED * spdMul() * dt), nx = p.x + dx / d * st, nz = p.z + dz / d * st; if (blocked(nx, nz)) { walkTarget = null; walkNext = []; me.state = rideSt('idle'); } else { p.x = nx; p.z = nz; me.state = rideSt('walk'); me.speed = 1.05; me.root.rotation.y = angLerp(me.root.rotation.y, Math.atan2(dx, dz), 1 - Math.exp(-10 * dt)); } }
+    else { const st = Math.min(d, SPEED * spdMul() * dt), nx = p.x + dx / d * st, nz = p.z + dz / d * st; if (blocked(nx, nz)) { walkTarget = null; walkNext = []; me.state = rideSt('idle'); } else { p.x = nx; p.z = nz; me.state = rideSt('walk'); me.speed = mode === 'stroll' ? .62 : 1.05; me.root.rotation.y = angLerp(me.root.rotation.y, Math.atan2(dx, dz), 1 - Math.exp(-10 * dt)); } }
   }
   if (me.state === 'jegi') {
     const kp = me.kick; if (kp < jegiPrev) { jegiCount++; showCount(`제기 ${jegiCount}개 · 체력 +2`); sfx.tick(); setHP(hp + 2); }
@@ -1702,6 +1948,7 @@ function walkTo(v) {
     const u = (gz - p.z) / (t.z - p.z), cx = p.x + (t.x - p.x) * u;
     if (Math.abs(cx) > 2.1) { const gx = clamp(cx, -1.7, 1.7), inS = p.z < gz ? -1 : 1; walkTarget = new V3(gx, 0, gz + inS * 1.0); walkNext = [new V3(gx, 0, gz - inS * 1.0), t]; }
   }
+  if (zone === 'chung') { const pts = chungRoute(p, t); walkTarget = pts.shift() || t; walkNext = pts; }
   if (onSummit()) { // 백록담 둘레를 따라 돌아서 가요
     const a0 = Math.atan2(p.x - JX, p.z - MT.z), a1 = Math.atan2(t.x - JX, t.z - MT.z), r0 = Math.hypot(p.x - JX, p.z - MT.z), r1 = Math.hypot(t.x - JX, t.z - MT.z);
     let da = a1 - a0; da = ((da + Math.PI) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2) - Math.PI;
@@ -1731,14 +1978,14 @@ function ensureAudio() {
 }
 function applySound() {
   if (S.master) ensureAudio();
-  if (AC) { const t = AC.currentTime; out.gain.setTargetAtTime(S.master ? .9 : 0, t, .08); busAmb.gain.setTargetAtTime(S.amb && zone !== 'seoul' ? .8 : 0, t, .3); busMusic.gain.setTargetAtTime(S.music ? .55 : 0, t, .3); }
+  if (AC) { const t = AC.currentTime; out.gain.setTargetAtTime(S.master ? .9 : 0, t, .08); busAmb.gain.setTargetAtTime(S.amb && zone !== 'seoul' && !(zone === 'chung' && curBar === 'cave') ? .8 : 0, t, .3); busMusic.gain.setTargetAtTime(S.music ? .55 : 0, t, .3); }
   if (!S.master && window.speechSynthesis) speechSynthesis.cancel();
   const ico = S.master ? '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>';
   $('muteIco').innerHTML = ico; $('stSndIco').innerHTML = ico;
   const playing = S.master && S.music; $('music').classList.toggle('on', playing); $('bMusic').classList.toggle('on', playing);
   document.querySelectorAll('#sheet .sw').forEach(el => el.checked = S[el.dataset.k]);
 }
-function birdLoop() { setTimeout(birdLoop, 2500 + Math.random() * 5000); if (!S.master || !S.amb || !AC || zone === 'seoul') return; const t0 = AC.currentTime + .05, n = 2 + Math.floor(Math.random() * 4), base = 2300 + Math.random() * 1400; for (let i = 0; i < n; i++) { const t = t0 + i * (.11 + Math.random() * .06), o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * 1.45, t + .06); o.frequency.exponentialRampToValueAtTime(base * .9, t + .1); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .11); o.connect(g); g.connect(busAmb); o.start(t); o.stop(t + .13); } }
+function birdLoop() { setTimeout(birdLoop, 2500 + Math.random() * 5000); if (!S.master || !S.amb || !AC || zone === 'seoul' || (zone === 'chung' && curBar === 'cave')) return; const t0 = AC.currentTime + .05, n = 2 + Math.floor(Math.random() * 4), base = 2300 + Math.random() * 1400; for (let i = 0; i < n; i++) { const t = t0 + i * (.11 + Math.random() * .06), o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * 1.45, t + .06); o.frequency.exponentialRampToValueAtTime(base * .9, t + .1); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .11); o.connect(g); g.connect(busAmb); o.start(t); o.stop(t + .13); } }
 // 가야금 합주: 뜯는 소리 + 농현(떨림) + 낮은 지속음 + 장구
 const SCALE = [146.8, 164.8, 196, 220, 246.9, 293.7, 329.6, 392, 440, 493.9, 587.3];
 function pluck(f, t, vel = .32, dur = 1.8, bend = 0) {
@@ -1768,6 +2015,15 @@ function musicLoop() {
     mNext += beat; mStep++;
   }
 }
+// 충청도 소리: 공원 = 산들바람 + 풍경(처마 끝 종) / 동굴 = 낮은 울림 + 물방울(메아리)
+function chime() { if (!AC || !S.master) return; const t0 = AC.currentTime + .02, b = [1318.5, 1568, 1760, 2093][Math.floor(Math.random() * 4)];
+  for (const [r, v] of [[1, .05], [2.76, .018], [5.4, .009]]) { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = b * r; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(v, t0 + .005); g.gain.exponentialRampToValueAtTime(.0005, t0 + 2.6 / r ** .3); o.connect(g); g.connect(busMusic); o.start(t0); o.stop(t0 + 3); } }
+function chimeLoop() { setTimeout(chimeLoop, 2600 + Math.random() * 5200); if (!AC || !S.master || !S.music || zone !== 'chung' || curBar === 'cave') return; const n = 1 + Math.floor(Math.random() * 3); for (let i = 0; i < n; i++) setTimeout(chime, i * (180 + Math.random() * 260)); }
+function dripLoop() { setTimeout(dripLoop, 500 + Math.random() * 1700); if (!AC || !S.master || !S.music || !ZA || zone !== 'chung' || curBar !== 'cave') return;
+  const t = AC.currentTime + .02, f = 1300 + Math.random() * 1300, o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .55, t + .11); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.09, t + .004); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g); g.connect(busMusic); g.connect(ZA.echoM); o.start(t); o.stop(t + .25); }
+function noiseHit(t, f, q, v, d, dest) { const n = AC.createBufferSource(), bp = AC.createBiquadFilter(), g = AC.createGain(); n.buffer = noiseBuf; bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = q; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); n.connect(bp); bp.connect(g); for (const x of dest) g.connect(x); n.start(t, Math.random()); n.stop(t + d + .02); }
+function clapSnd() { if (!sfx.ok('fx')) return; const t = AC.currentTime + .01, d = [busFx]; if (curBar === 'cave' && ZA) d.push(ZA.echoF); noiseHit(t, 1400 + Math.random() * 300, 1.1, .55, .09, d); noiseHit(t + .008, 2600, 1.5, .25, .05, d); }
+function shutter() { if (!sfx.ok('fx')) return; const t = AC.currentTime + .01; noiseHit(t, 3500, 2, .35, .03, [busFx]); noiseHit(t + .09, 2200, 2, .3, .04, [busFx]); }
 const say = (text, pitch = 1, rate = 1) => { if (!window.speechSynthesis) return; try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = 'ko-KR'; u.pitch = pitch; u.rate = rate; const v = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('ko')); if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) { } };
 const sfx = {
   ok: k => S.master && S[k] && AC,
@@ -1794,6 +2050,7 @@ function setMode(m) {
   if (m === 'swing' && zone === 'busan') { toast('그네는 경복궁에 있어요 · 「이동」으로 가 보세요', 2000); return; }
   if (m === mode) m = null;
   if (m === 'yaho') { if (modeAllowed('yaho')) doYaho(); return; }
+  if (m === 'lantern' || m === 'photo' || m === 'clap') { if (modeAllowed(m)) doAct(m); return; }
   if (m && m !== mode && !modeAllowed(m)) return;
   if (mode === 'jegi') stopJegi(); if (mode === 'swing') stopSwing(); if (mode === 'gonjang' || mode === 'seokgo') closeStage(); if (BEACH_MODES.includes(mode)) stopBeach(mode); if (MODE_STOP[mode]) { MODE_STOP[mode](); me.state = 'idle'; me.root.rotation.x = me.root.rotation.z = 0; if (me.nameTag) me.nameTag.visible = true; hideCount(); }
   mode = m;
@@ -1824,11 +2081,11 @@ function setHP(v) { hp = clamp(v, 0, 100); $('hpv').textContent = Math.round(hp)
 // 지도
 const MAPSPOTS = [['광개토대왕', 0, 52], ['헌금함', 5.4, 47], ['광화문 거리', 0, 30], ['경복궁 입구', 0, 14.5], ['연등길', -2, -2], ['그네', SWING.x - 1.4, SWING.z], ['경회루', -7, -12], ['근정전', 0, -21.5], ['운명전', 10, -12]];
 const mapC = $('mapC'), mg = mapC.getContext('2d');
-const MAPV = { seoul: { s: 5.7, t: 62 }, busan: { s: 4.9, t: 72 }, yang: { s: 5.7, t: 62 }, jeju: { s: 2.75, t: 212 } };
-const spotsOf = () => ({ busan: BSPOTS, yang: YSPOTS, jeju: JSPOTS }[zone] || MAPSPOTS);
+const MAPV = { seoul: { s: 5.7, t: 62 }, busan: { s: 4.9, t: 72 }, yang: { s: 5.7, t: 62 }, jeju: { s: 2.75, t: 212 }, chung: { s: 2.6, t: 16 } };
+const spotsOf = () => ({ busan: BSPOTS, yang: YSPOTS, jeju: JSPOTS, chung: CSPOTS }[zone] || MAPSPOTS);
 const toMap = (x, z) => [300 + (x - zx()) * MAPV[zone].s, 18 + (MAPV[zone].t - z) * MAPV[zone].s];
 function drawMap() {
-  if (zone === 'busan') return drawMapB(); if (zone === 'yang') return drawMapY(); if (zone === 'jeju') return drawMapJ();
+  if (zone === 'busan') return drawMapB(); if (zone === 'yang') return drawMapY(); if (zone === 'jeju') return drawMapJ(); if (zone === 'chung') return drawMapC();
   mg.clearRect(0, 0, 600, 640); mg.fillStyle = '#c4935c'; mg.fillRect(0, 0, 600, 640);
   const rect = (x0, z0, x1, z1, c) => { const [a, b] = toMap(x0, z1), [cc, d] = toMap(x1, z0); mg.fillStyle = c; mg.fillRect(a, b, cc - a, d - b); };
   rect(-24.5, -44, 24.5, 17, '#c99a66'); rect(-STREET.walk, 16.4, STREET.walk, 61, '#bab3a7'); rect(-STREET.road, 16.4, STREET.road, 61, '#4b4e54'); rect(-STREET.half, 16.4, STREET.half, 61, '#dcd6cb');
@@ -2223,9 +2480,10 @@ const ZONES = {
   seoul: { name: '경복궁', spawn: [0, 13.4], ry: Math.PI, yaw: 0, go: '서울 경복궁으로 가는 중…', hi: '경복궁에 왔어요', map: '경복궁 · 광화문 거리 지도' },
   busan: { name: '부산 해운대', spawn: [BX + 3.5, -11], ry: Math.PI, yaw: 0, go: '부산 해운대로 가는 중…', hi: '부산 해운대에 왔어요! 뒤쪽(해변 위) 「헌팅존」에서 다른 손님과 대화할 수 있어요', map: '부산 해운대 지도' },
   yang: { name: '강원도 양양', spawn: [YX + 3, -11], ry: Math.PI, yaw: 0, go: '강원도 양양으로 가는 중…', hi: '양양 바다에 왔어요! 바다에서는 「서핑」, 뒤쪽 카페거리 「스터디카페」에서는 커피·독서·공부를 해 보세요', map: '강원도 양양 지도' },
-  jeju: { name: '제주도 한라산', spawn: [JX, 5], ry: Math.PI, yaw: 0, go: '제주도로 날아가는 중…', hi: '혼저옵서예! 제주에 왔어요. 길 건너 「올레길」을 따라 쭉 가면 한라산이에요', map: '제주도 · 한라산 지도' }
+  jeju: { name: '제주도 한라산', spawn: [JX, 5], ry: Math.PI, yaw: 0, go: '제주도로 날아가는 중…', hi: '혼저옵서예! 제주에 왔어요. 길 건너 「올레길」을 따라 쭉 가면 한라산이에요', map: '제주도 · 한라산 지도' },
+  chung: { name: '충청도 부여·단양', spawn: [CX, 12.5], ry: Math.PI, yaw: 0, go: '충청도로 가는 중…', hi: '안녕하세유~ 충청도 부여 궁남지예유! 다리 건너 연못 가운데 「포룡정」, 연못 건너편 산 속 「단양 고수동굴」도 가 보세유', map: '충청도 부여·단양 지도' }
 };
-const zoneRoots = () => ({ seoul: seoulBaked, busan: busan.root, yang: yang.root, jeju: jeju.root });
+const zoneRoots = () => ({ seoul: seoulBaked, busan: busan.root, yang: yang.root, jeju: jeju.root, chung: chung.root });
 function goZone(z) {
   closePanels();
   if (z === zone) { toast(`지금 ${ZONES[z].name}에 있어요`, 1400); return; }
@@ -2238,7 +2496,7 @@ function goZone(z) {
     cam.focus.set(zz.spawn[0], 0, zz.spawn[1]); cam.yaw = cam.tYaw = zz.yaw; cam.pitch = cam.tPitch = .4; cam.dist = cam.tDist = 8.4;
     for (const k in RT) RT[k].visible = k === z;
     if (z === 'busan' || z === 'yang') beachTo(z === 'busan' ? busan.root : yang.root, ZX[z]);
-    scene.fog.near = z === 'jeju' ? 60 : 26; scene.fog.far = z === 'jeju' ? 240 : 70;
+    scene.fog.near = z === 'jeju' ? 60 : z === 'chung' ? 40 : 26; scene.fog.far = z === 'jeju' ? 240 : z === 'chung' ? 150 : 70;
     app.classList.toggle('busan', z === 'busan');
     $('place').firstChild.textContent = zz.name + ' ';
     $('mapTitle').textContent = zz.map;
@@ -2273,7 +2531,7 @@ const myUid = () => { let u = null; try { u = localStorage.getItem('gb3d_uid'); 
 function netSend(o) { if (NET.ok && NET.ws) try { NET.ws.send(JSON.stringify(o)); } catch (e) { } }
 function netConnect() {
   if (NET.ws) return; clearTimeout(NET.retry);
-  let ws; try { ws = new WebSocket(NET.url + '?room=' + ({ busan: 'haeundae', yang: 'yangyang', jeju: 'jeju' }[zone] || 'seoul')); } catch (e) { return; }
+  let ws; try { ws = new WebSocket(NET.url + '?room=' + ({ busan: 'haeundae', yang: 'yangyang', jeju: 'jeju', chung: 'chungcheong' }[zone] || 'seoul')); } catch (e) { return; }
   NET.ws = ws; chatState('대화 서버에 연결하는 중…');
   ws.onopen = () => { NET.ok = true; const p = me.root.position; ws.send(JSON.stringify({ t: 'hi', u: myUid(), name: myName(), key: adminKey() || undefined, g: myGender(), eq: SHOP.eq, x: p.x, z: p.z, ry: me.root.rotation.y })); chatState(''); };
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (er) { return; } netMsg(m); };
@@ -2427,7 +2685,7 @@ function tick(dt) {
   elapsed += dt;
   if (stKind) { updateStage(dt); if (hp < 100 && stKind !== 'gonjang') setHP(hp + dt * .1); return; } // 열린 화면 동안 마당은 멈춰 둔다
   if (hp < 100 && !['swim', 'surf', 'hike'].includes(mode)) setHP(hp + dt * .1); // 가만히 있으면 10초에 1씩 천천히
-  updateMine(dt); updateNPC(dt); updateStreet(dt); updateBusan(dt); updateBeach(dt); updateYang(dt); updateJeju(dt); updBar(); updatePeers(dt); updChatUI(); updateLanterns(elapsed); updateRings(dt);
+  updateMine(dt); updateNPC(dt); updateStreet(dt); updateBusan(dt); updateBeach(dt); updateYang(dt); updateJeju(dt); updateChung(dt); updBar(); updatePeers(dt); updChatUI(); updateLanterns(elapsed); updateRings(dt);
   me.root.getWorldPosition(wpos); if (me.state === 'swing') wpos.y = 0;
   cam.focus.x = damp(cam.focus.x, wpos.x, 5, dt); cam.focus.z = damp(cam.focus.z, wpos.z, 5, dt); cam.focus.y = damp(cam.focus.y, Math.max(0, wpos.y), 5, dt);
   cam.yaw = damp(cam.yaw, cam.tYaw, 8, dt); cam.pitch = damp(cam.pitch, cam.tPitch, 8, dt); cam.dist = damp(cam.dist, cam.tDist, 8, dt);
@@ -2441,6 +2699,7 @@ function tick(dt) {
 function placeCamera() {
   const f = cam.focus, cp = Math.cos(cam.pitch);
   camera.position.set(f.x + Math.sin(cam.yaw) * cp * cam.dist, Math.sin(cam.pitch) * cam.dist + .9 + f.y, f.z + Math.cos(cam.yaw) * cp * cam.dist);
+  if (chung.dark) caveCam();
   lookAt.set(f.x - Math.sin(cam.yaw) * 3.4, .8 + f.y, f.z - Math.cos(cam.yaw) * 3.4); camera.lookAt(lookAt);
 }
 applySound();
