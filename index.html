@@ -236,7 +236,8 @@ select option{color:#222}
 #askYes,#chatAskYes{background:#1E63E9}
 #askYes:active,#askNo:active{transform:scale(.97)}
 #loading{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:linear-gradient(#4f86cf,#d9e4ec);font-size:15px;font-weight:700;transition:opacity .4s}
-#app[data-bar=cave] #bMusic{display:none}
+#app[data-bar=fire] .bt.k-fire,#app[data-bar=rain] .bt.k-rain{display:flex}
+#bFire.on,#bRain.on{color:#ffd27a}
 </style>
 </head>
 <body>
@@ -298,7 +299,10 @@ select option{color:#222}
     <button class="bt k-cave" data-m="clap"><svg viewBox="0 0 24 24"><path d="M8 13.5l4.5-6.2a1.4 1.4 0 0 1 2.3 1.6l-2.3 3.4M10.6 9.8l3.5-4.8a1.4 1.4 0 0 1 2.3 1.6l-3.6 5.2M14.6 7.6l.9-1.2a1.4 1.4 0 0 1 2.3 1.6L14.5 13M6.5 14.5c-1.5 3 .3 6.2 3.6 7 3.3.8 6-1 7.4-3.6l2-3.8a1.4 1.4 0 0 0-2.4-1.4l-1.6 2.3"/><path d="M3.5 7.5l2 1.2M5 4l1.3 2.2"/></svg><span>박수</span></button>
     <button class="bt k-seoul k-hanok k-park k-nuri" data-m="swing"><svg viewBox="0 0 24 24"><path d="M4 21L7.5 3h9L20 21M9.5 3v11M14.5 3v11M8.5 14h7"/></svg><span>그네타기</span></button>
     <button class="bt k-cave" data-m="caveout"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg><span>동굴나가기</span></button>
-    <button class="bt" id="bMusic"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span>배경음악</span></button>
+    <button class="bt k-fire" data-m="firesit"><svg viewBox="0 0 24 24"><path d="M5 20h14M7 20v-4h10v4"/><circle cx="12" cy="7" r="2.6"/><path d="M12 10v4"/></svg><span>앉기</span></button>
+    <button class="bt k-rain" data-m="rainsit"><svg viewBox="0 0 24 24"><path d="M5 20h14M7 20v-4h10v4"/><circle cx="12" cy="7" r="2.6"/><path d="M12 10v4"/></svg><span>앉기</span></button>
+    <button class="bt" id="bFire"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.6 2 3 .4-2.8-.4-5.5.5-8z"/><path d="M4 21l16-3M4 18l16 3"/></svg><span>불멍</span></button>
+    <button class="bt" id="bRain"><svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.6-7.9A5.5 5.5 0 0 1 17 7a3.5 3.5 0 0 1 .5 7z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/></svg><span>빗소리</span></button>
   </div>
 
   <div id="stage">
@@ -370,7 +374,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-20-0230';
+window.BUILD = '2026-12-21-1500';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -426,6 +430,7 @@ function applyNight() {
   scene.background = NIGHT ? SKY.night : SKY.day; scene.fog.color.set(NIGHT ? 0x141c33 : 0xd8d4c8);
   hemi.color.set(NIGHT ? 0x5a6c9a : 0xdfeaff); hemi.groundColor.set(NIGHT ? 0x1c1c2a : 0x8a6a48); hemi.intensity = NIGHT ? .7 : 1.25;
   sun.color.set(NIGHT ? 0xa8bcff : 0xfff1dc); sun.intensity = NIGHT ? .6 : 2.3; STARS.visible = MOON.visible = NIGHT; for (const g of NIGHT_GLOW) { if (g.mat) g.mat.emissiveIntensity = NIGHT ? 2.2 : .15; if (g.light) g.light.intensity = NIGHT ? 45 : 0; }
+  if (zone === 'fire') fireMood(); else if (zone === 'rain') rainMood();
   const b = document.getElementById('bSet'); if (b) { b.innerHTML = NIGHT ? '<svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>' : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M5.5 18.5l2.1-2.1M16.4 7.6l2.1-2.1"/></svg>'; b.setAttribute('aria-label', NIGHT ? '밤 (누르면 아침)' : '아침 (누르면 밤)'); }
 }
 
@@ -907,8 +912,9 @@ me.root.position.set(0, 0, 13.4); me.root.rotation.y = Math.PI; scene.add(me.roo
 const cam = { yaw: 0, pitch: .4, dist: 8.4, tYaw: 0, tPitch: .4, tDist: 8.4, focus: new V3(0, 0, 13.4) };
 let walkTarget = null, mode = null, walkNext = [];
 const SPEED = 2.7;
-function blocked(x, z) { if (zone === 'gyeonggi') return blockedGG(x - GX, z); if (zone === 'jeolla') return blockedJL(x - JLX, z); if (zone === 'chung') return blockedC(x - CX, z); if (zone === 'busan') return blockedB(x - BX, z); if (zone === 'yang') return blockedY(x - YX, z); if (zone === 'jeju') return blockedJ(x - JX, z); if (z < -42.5 || z > STREET.z1 - .5) return true; if (z <= 16.45 ? (x < -22.8 || x > 22.8) : (x < -STREET.walk || x > STREET.walk)) return true; for (const [a, b, c, d] of BLOCKS) if (x > a && x < c && z > b && z < d) return true; return false; }
+function blocked(x, z) { if (zone === 'fire' || zone === 'rain') return blockedFx(x, z); if (zone === 'gyeonggi') return blockedGG(x - GX, z); if (zone === 'jeolla') return blockedJL(x - JLX, z); if (zone === 'chung') return blockedC(x - CX, z); if (zone === 'busan') return blockedB(x - BX, z); if (zone === 'yang') return blockedY(x - YX, z); if (zone === 'jeju') return blockedJ(x - JX, z); if (z < -42.5 || z > STREET.z1 - .5) return true; if (z <= 16.45 ? (x < -22.8 || x > 22.8) : (x < -STREET.walk || x > STREET.walk)) return true; for (const [a, b, c, d] of BLOCKS) if (x > a && x < c && z > b && z < d) return true; return false; }
 function freeSpot(v) {
+  if (zone === 'fire' || zone === 'rain') return freeSpotFx(v);
   if (zone === 'yang' || zone === 'jeju') return freeSpotZ(v);
   if (zone === 'chung') return freeSpotC(v);
   if (zone === 'jeolla') return freeSpotJL(v);
@@ -2559,8 +2565,8 @@ function zoneAudioInit() {
 }
 function zoneSound() {
   const cv = zone === 'chung' && curBar === 'cave';
-  $('musicT').textContent = { seoul: '가야금 합주 소리', busan: '파도·갈매기 소리', yang: '파도·갈매기 소리', jeju: '산바람·새소리', jeolla: '가야금 합주 소리', gyeonggi: '긴장감 있는 음악', chung: cv ? '동굴 물방울 소리' : '산들바람·풍경 소리' }[zone];
-  if (AC && busAmb) busAmb.gain.setTargetAtTime(S.amb && zone !== 'seoul' && zone !== 'jeolla' && zone !== 'gyeonggi' && !cv ? .8 : 0, AC.currentTime, .3); // 경복궁은 가야금 합주만
+  $('musicT').textContent = { seoul: '가야금 합주 소리', busan: '파도·갈매기 소리', yang: '파도·갈매기 소리', jeju: '산바람·새소리', jeolla: '가야금 합주 소리', gyeonggi: '긴장감 있는 음악', chung: cv ? '동굴 물방울 소리' : '산들바람·풍경 소리', fire: '장작 타는 소리', rain: '숲속 빗소리' }[zone];
+  if (AC && busAmb) busAmb.gain.setTargetAtTime(S.amb && zone !== 'seoul' && zone !== 'jeolla' && zone !== 'gyeonggi' && zone !== 'fire' && zone !== 'rain' && !cv ? .8 : 0, AC.currentTime, .3); fxAudio(); // 경복궁은 가야금 합주만
   if (!ZA) return; const t = AC.currentTime, sea = zone === 'busan' || zone === 'yang';
   ZA.wave.gain.setTargetAtTime(sea ? .75 : 0, t, .6); ZA.wind.gain.setTargetAtTime(zone === 'jeju' ? .6 : zone === 'chung' && !cv ? .4 : 0, t, .6); ZA.cave.gain.setTargetAtTime(cv ? .75 : 0, t, .8);
 }
@@ -2680,14 +2686,14 @@ function ensureAudio() {
 }
 function applySound() {
   if (S.master) ensureAudio();
-  if (AC) { const t = AC.currentTime; out.gain.setTargetAtTime(S.master ? .9 : 0, t, .08); busAmb.gain.setTargetAtTime(S.amb && zone !== 'seoul' && zone !== 'jeolla' && zone !== 'gyeonggi' && !(zone === 'chung' && curBar === 'cave') ? .8 : 0, t, .3); busMusic.gain.setTargetAtTime(S.music ? .55 : 0, t, .3); }
+  if (AC) { const t = AC.currentTime; out.gain.setTargetAtTime(S.master ? .9 : 0, t, .08); busAmb.gain.setTargetAtTime(S.amb && zone !== 'seoul' && zone !== 'jeolla' && zone !== 'gyeonggi' && zone !== 'fire' && zone !== 'rain' && !(zone === 'chung' && curBar === 'cave') ? .8 : 0, t, .3); busMusic.gain.setTargetAtTime(S.music ? .55 : 0, t, .3); }
   if (!S.master && window.speechSynthesis) speechSynthesis.cancel();
   const ico = S.master ? '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>' : '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/>';
   $('muteIco').innerHTML = ico; $('stSndIco').innerHTML = ico;
-  const playing = S.master && S.music; $('music').classList.toggle('on', playing); $('bMusic').classList.toggle('on', playing);
+  const playing = S.master && S.music; $('music').classList.toggle('on', playing);
   document.querySelectorAll('#sheet .sw').forEach(el => el.checked = S[el.dataset.k]);
 }
-function birdLoop() { setTimeout(birdLoop, 2500 + Math.random() * 5000); if (!S.master || !S.amb || !AC || zone === 'seoul' || zone === 'jeolla' || zone === 'gyeonggi' || (zone === 'chung' && curBar === 'cave')) return; const t0 = AC.currentTime + .05, n = 2 + Math.floor(Math.random() * 4), base = 2300 + Math.random() * 1400; for (let i = 0; i < n; i++) { const t = t0 + i * (.11 + Math.random() * .06), o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * 1.45, t + .06); o.frequency.exponentialRampToValueAtTime(base * .9, t + .1); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .11); o.connect(g); g.connect(busAmb); o.start(t); o.stop(t + .13); } }
+function birdLoop() { setTimeout(birdLoop, 2500 + Math.random() * 5000); if (!S.master || !S.amb || !AC || zone === 'seoul' || zone === 'jeolla' || zone === 'gyeonggi' || zone === 'fire' || zone === 'rain' || (zone === 'chung' && curBar === 'cave')) return; const t0 = AC.currentTime + .05, n = 2 + Math.floor(Math.random() * 4), base = 2300 + Math.random() * 1400; for (let i = 0; i < n; i++) { const t = t0 + i * (.11 + Math.random() * .06), o = AC.createOscillator(), g = AC.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * 1.45, t + .06); o.frequency.exponentialRampToValueAtTime(base * .9, t + .1); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.07, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + .11); o.connect(g); g.connect(busAmb); o.start(t); o.stop(t + .13); } }
 // 가야금 합주: 뜯는 소리 + 농현(떨림) + 낮은 지속음 + 장구
 const SCALE = [146.8, 164.8, 196, 220, 246.9, 293.7, 329.6, 392, 440, 493.9, 587.3];
 function pluck(f, t, vel = .32, dur = 1.8, bend = 0) {
@@ -2767,6 +2773,7 @@ function setMode(m) {
   if (m === mode) m = null;
   if (m === 'yaho') { if (modeAllowed('yaho')) doYaho(); return; }
   if (m === 'lantern' || m === 'photo' || m === 'clap') { if (modeAllowed(m)) doAct(m); return; }
+  if (m === 'firesit' || m === 'rainsit') { if (modeAllowed(m)) fxSit(); return; }
   if (m === 'caveout') { if (zone === 'chung' && chung.dark) caveTP(false); return; }
   if (m === 'cavewalk') { if (modeAllowed(m)) caveWalk(); return; }
   if (m && m !== mode && !modeAllowed(m)) return;
@@ -2781,7 +2788,7 @@ function setMode(m) {
 }
 document.querySelectorAll('.bt[data-m]').forEach(b => b.addEventListener('click', () => { closePanels(); setMode(b.dataset.m); }));
 const toggleMusic = () => { if (S.master && S.music) S.music = false; else { S.master = true; S.music = true; } applySound(); toast($('musicT').textContent + (S.master && S.music ? '를 켰어요' : '를 껐어요'), 1400); };
-$('bMusic').onclick = toggleMusic; $('music').onclick = toggleMusic;
+$('music').onclick = toggleMusic;
 $('bMute').onclick = () => { S.master = !S.master; applySound(); toast(S.master ? '소리를 켰어요' : '소리를 껐어요', 1200); };
 $('bStSound').onclick = () => { S.master = !S.master; applySound(); };
 $('bSet').onclick = () => { NIGHT = !NIGHT; localStorage.setItem('gb3d_night', NIGHT ? '1' : '0'); applyNight(); sfx.tap(); toast(NIGHT ? '밤이 되었어요 · 해 자리의 달을 누르면 다시 아침이에요' : '아침이 되었어요', 1800); };
@@ -2799,11 +2806,11 @@ function setHP(v) { hp = clamp(v, 0, 100); $('hpv').textContent = Math.round(hp)
 // 지도
 const MAPSPOTS = [['광개토대왕', 0, 52], ['헌금함', 5.4, 47], ['광화문 거리', 0, 30], ['경복궁 입구', 0, 14.5], ['연등길', -2, -2], ['그네', SWING.x - 1.4, SWING.z], ['경회루', -7, -12], ['근정전', 0, -21.5], ['운명전', 10, -12]];
 const mapC = $('mapC'), mg = mapC.getContext('2d');
-const MAPV = { seoul: { s: 5.7, t: 62 }, busan: { s: 4.9, t: 72 }, yang: { s: 5.7, t: 62 }, jeju: { s: 2.75, t: 212 }, chung: { s: 1.45, t: 30 }, jeolla: { s: 2.75, t: 108 }, gyeonggi: { s: 2.45, t: 98 } };
-const spotsOf = () => ({ busan: BSPOTS, yang: YSPOTS, jeju: JSPOTS, chung: CSPOTS, jeolla: JSPOTS2, gyeonggi: GSPOTS }[zone] || MAPSPOTS);
+const MAPV = { seoul: { s: 5.7, t: 62 }, busan: { s: 4.9, t: 72 }, yang: { s: 5.7, t: 62 }, jeju: { s: 2.75, t: 212 }, chung: { s: 1.45, t: 30 }, jeolla: { s: 2.75, t: 108 }, gyeonggi: { s: 2.45, t: 98 }, fire: { s: 10, t: 30 }, rain: { s: 5.2, t: 34 } };
+const spotsOf = () => ({ fire: FSPOTS, rain: RSPOTS, busan: BSPOTS, yang: YSPOTS, jeju: JSPOTS, chung: CSPOTS, jeolla: JSPOTS2, gyeonggi: GSPOTS }[zone] || MAPSPOTS);
 const toMap = (x, z) => [300 + (x - zx()) * MAPV[zone].s, 18 + (MAPV[zone].t - z) * MAPV[zone].s];
 function drawMap() {
-  if (zone === 'busan') return drawMapB(); if (zone === 'yang') return drawMapY(); if (zone === 'jeju') return drawMapJ(); if (zone === 'chung') return drawMapC(); if (zone === 'jeolla') return drawMapJL(); if (zone === 'gyeonggi') return drawMapGG();
+  if (zone === 'fire' || zone === 'rain') return drawMapFx(); if (zone === 'busan') return drawMapB(); if (zone === 'yang') return drawMapY(); if (zone === 'jeju') return drawMapJ(); if (zone === 'chung') return drawMapC(); if (zone === 'jeolla') return drawMapJL(); if (zone === 'gyeonggi') return drawMapGG();
   mg.clearRect(0, 0, 600, 640); mg.fillStyle = '#c4935c'; mg.fillRect(0, 0, 600, 640);
   const rect = (x0, z0, x1, z1, c) => { const [a, b] = toMap(x0, z1), [cc, d] = toMap(x1, z0); mg.fillStyle = c; mg.fillRect(a, b, cc - a, d - b); };
   rect(-24.5, -44, 24.5, 17, '#c99a66'); rect(-STREET.walk, 16.4, STREET.walk, 61, '#bab3a7'); rect(-STREET.road, 16.4, STREET.road, 61, '#4b4e54'); rect(-STREET.half, 16.4, STREET.half, 61, '#dcd6cb');
@@ -3193,6 +3200,166 @@ function updateBeach(dt) {
     showCount(`튜브 수영 ${Math.floor(BEACH.swimD)}m · 바다를 누르면 그쪽으로 · 모래사장을 누르면 나와요`);
   }
 }
+/* ───────── 16-3. 불멍 · 빗소리 (아래 버튼으로 가는 쉼터) ─────────
+   불멍 = 밤 숲속 큰 캠프파이어 (x 2800) · 빗소리 = 비 오는 숲 (x 3200). 소리는 모두 직접 합성해요. */
+const FX = 2800, RX = 3200; ZX.fire = FX; ZX.rain = RX;
+const fx = { fire: new THREE.Group(), rain: new THREE.Group(), back: 'seoul', flames: [], glows: [], light: null, embers: null, smoke: [], drops: null, dropV: null, splash: [], seats: { fire: [], rain: [] } };
+scene.add(fx.fire, fx.rain); fx.fire.visible = fx.rain.visible = false;
+const FSPOTS = [['캠프파이어', FX, 0], ['불멍 간판', FX, -12.5], ['통나무 의자', FX + 6, 3.5]];
+const RSPOTS = [['빗소리 간판', RX, 4.5], ['숲속 오솔길', RX, -8], ['비 쉼터 정자', RX, -24], ['숲 끝', RX, -44]];
+const SKY_RAIN = (() => { const c = document.createElement('canvas'); c.width = 2; c.height = 256; const g = c.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, '#4a535d'); gr.addColorStop(1, '#8e979e'); g.fillStyle = gr; g.fillRect(0, 0, 2, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+function fireMood() { scene.background = SKY.night; scene.fog.color.set(0x0a0e1c); hemi.color.set(0x4a5a8a); hemi.groundColor.set(0x1a1410); hemi.intensity = .45; sun.color.set(0xa8bcff); sun.intensity = .25; STARS.visible = MOON.visible = true; }
+function rainMood() { scene.background = SKY_RAIN; scene.fog.color.set(0x7b858c); hemi.color.set(0xc4ced6); hemi.groundColor.set(0x3a4030); hemi.intensity = 1.0; sun.color.set(0xdfe6ee); sun.intensity = .45; STARS.visible = MOON.visible = false; }
+const fxTree = (root, x, z, s, pine, wet) => { // 소나무(층층 원뿔) · 활엽수(둥근 잎)
+  mk(root, cyl(.16 * s, .26 * s, 2.4 * s, 7), wet ? 0x3b2b20 : 0x4a3424, x, 1.2 * s, z);
+  if (pine) for (let i = 0; i < 3; i++) mk(root, new THREE.ConeGeometry((1.9 - i * .45) * s, 2.2 * s, 8), wet ? [0x1f3f2a, 0x24492f, 0x2a5233][i] : [0x1c3524, 0x203c28, 0x24442c][i], x, (2.4 + i * 1.15) * s, z);
+  else for (let i = 0; i < 4; i++) mk(root, new THREE.IcosahedronGeometry((1.15 + rnd() * .5) * s, 0), [0x2f5a2c, 0x3a6a32, 0x2a5228, 0x44743a][i], x + R(-.8, .8) * s, (3.0 + R(0, 1.2)) * s, z + R(-.8, .8) * s);
+};
+/* 불멍 */
+{
+  const root = fx.fire, X = FX;
+  { const g = new THREE.Mesh(new THREE.CircleGeometry(80, 40), M(0x24321f)); g.rotation.x = -Math.PI / 2; g.position.set(X, -.01, 0); root.add(g); }
+  { const g = new THREE.Mesh(new THREE.CircleGeometry(16, 40), M(0x5c4a36)); g.rotation.x = -Math.PI / 2; g.position.set(X, .005, 0); root.add(g); }
+  { const g = new THREE.Mesh(new THREE.RingGeometry(1.6, 3.2, 32), M(0x3a2c22)); g.rotation.x = -Math.PI / 2; g.position.set(X, .012, 0); root.add(g); } // 그을린 땅
+  for (let i = 0; i < 90; i++) { const a = rnd() * Math.PI * 2, r = R(21, 52); fxTree(root, X + Math.cos(a) * r, Math.sin(a) * r, R(1.1, 1.9), rnd() < .75, false); }
+  // 돌 둘레 · 장작
+  for (let i = 0; i < 18; i++) { const a = i / 18 * Math.PI * 2; mk(root, new THREE.DodecahedronGeometry(R(.36, .48), 0), [0x6e6a64, 0x5d5953, 0x807a72][i % 3], X + Math.cos(a) * 2.25, .22, Math.sin(a) * 2.25, R(0, 3), R(0, 3), 0); }
+  for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, L = mk(root, cyl(.17, .2, 2.7, 7), i % 2 ? 0x5a3a22 : 0x4a2f1c, X + Math.cos(a) * .62, .95, Math.sin(a) * .62); L.lookAt(X, 2.4, 0); L.rotateX(Math.PI / 2); }
+  { const e = new THREE.Mesh(new THREE.CircleGeometry(1.35, 20), new THREE.MeshBasicMaterial({ color: 0xff6a1a })); e.rotation.x = -Math.PI / 2; e.position.set(X, .05, 0); root.add(e); fx.coals = e; } // 숯불
+  // 불꽃 (겹친 원뿔 · 밝게 더하기)
+  const FC = [[0xff3c0a, 1.5, 4.5, .7], [0xff6a12, 1.25, 4.0, .8], [0xff9a1e, 1.05, 3.4, .85], [0xffc23a, .8, 2.7, .9], [0xffe9a0, .5, 1.9, .95]];
+  for (let k = 0; k < 11; k++) { const [col, r, h, op] = FC[k % 5], a = rnd() * Math.PI * 2, d = k < 5 ? 0 : R(.35, .75), hh = h * (k < 5 ? 1 : .7);
+    const m = new THREE.Mesh(new THREE.ConeGeometry(r * (k < 5 ? 1 : .6), hh, 9, 1, true), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: op * .85, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false }));
+    m.geometry.translate(0, hh / 2, 0); m.position.set(X + Math.cos(a) * d, .25, Math.sin(a) * d); root.add(m); fx.flames.push({ m, ph: rnd() * 9, sp: R(5, 9), bx: m.position.x, bz: m.position.z }); }
+  for (const [col, s, op, y] of [[0xff7a1a, 11, .55, 1.6], [0xffb040, 5.5, .7, 1.4], [0xff5010, 18, .22, 2.4]]) { const g = glowSprite(col, s, op); g.position.set(X, y, 0); g.material.fog = false; root.add(g); fx.glows.push({ g, s, op }); }
+  fx.light = new THREE.PointLight(0xff8a3a, 90, 30, 1.5); fx.light.position.set(X, 2.2, 0); root.add(fx.light);
+  { const n = 80, pos = new Float32Array(n * 3), vel = []; for (let i = 0; i < n; i++) { pos[i * 3] = X + R(-.6, .6); pos[i * 3 + 1] = R(.5, 7); pos[i * 3 + 2] = R(-.6, .6); vel.push([R(-.25, .25), R(1.2, 2.6), R(-.25, .25)]); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    fx.embers = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xffa040, size: .13, transparent: true, opacity: .95, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); fx.embers.vel = vel; fx.embers.frustumCulled = false; root.add(fx.embers); }
+  for (let i = 0; i < 7; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: 0x6a6a72, transparent: true, opacity: 0, depthWrite: false })); root.add(sp); fx.smoke.push({ sp, u: i / 7 }); }
+  // 통나무 의자 (둘레 6개)
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + Math.PI / 6, cx = X + Math.cos(a) * 5.4, cz = Math.sin(a) * 5.4;
+    const b = mk(root, cyl(.36, .36, 2.4, 10), 0x6b4428, cx, .36, cz); b.rotation.set(0, Math.PI / 2 - a, Math.PI / 2);
+    fx.seats.fire.push({ x: cx, z: cz, ry: Math.atan2(X - cx, -cz) }); }
+  // 간판 「불멍」 (불 뒤쪽 · 손님 쪽을 봐요)
+  for (const s of [-1, 1]) mk(root, cyl(.18, .22, 8.2, 8), 0x4a2f1c, X + s * 3.5, 4.1, -13.62);
+  { const pq = plaque(root, '불멍', X, 7.0, -13.5, 6.6, 2.4, 0, '#0B3D91', '#FFFFFF'); pq.material.emissive = new THREE.Color(0xffffff); pq.material.emissiveMap = pq.material.map; pq.material.emissiveIntensity = .75; }
+  { const p = plaque(root, '장작 타는 소리 들으며 쉬어 가세요', X, 5.25, -13.48, 5.8, .62, 0, '#1E63E9', '#FFFFFF'); p.material.emissive = new THREE.Color(0xffffff); p.material.emissiveMap = p.material.map; p.material.emissiveIntensity = .6; }
+  // 불 옆에서 쉬는 손님 둘
+  [[2, 0x8a5a3a, 'man'], [4, 0xd25a7a, 'woman']].forEach(([i, col, kind]) => { const s = fx.seats.fire[i], p = person(kind, { top: col, bot: 0x2a2f3a, shoe: 0x222222 }); p.root.position.set(s.x, .28, s.z); p.root.rotation.y = s.ry; p.state = 'sit'; root.add(p.root); for (let k = 0; k < 20; k++) pose(p, .2); s.taken = true; });
+}
+/* 빗소리 (비 오는 숲) */
+const RPATH = z => Math.sin(z * .09) * 3.2; // 오솔길 가운데 x (z 에 따라 굽어요)
+fx.rainBlocks = []; fx.rainCirc = [];
+{
+  const root = fx.rain, X = RX;
+  { const g = new THREE.Mesh(new THREE.CircleGeometry(90, 40), M(0x34502c)); g.rotation.x = -Math.PI / 2; g.position.set(X, -.01, -10); root.add(g); }
+  { const pts = []; for (let z = 16; z >= -52; z -= 2) pts.push(z); const geo = new THREE.PlaneGeometry(1, 1, 1, pts.length - 1), pa = geo.attributes.position;
+    for (let i = 0; i < pa.count; i++) { const row = Math.floor(i / 2), side = i % 2 ? 1 : -1, z = pts[row]; pa.setXYZ(i, X + RPATH(z) + side * 2.1, .01, z); } geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: 0x5a4a3a, side: THREE.DoubleSide })); root.add(m); }
+  for (const [x, z, r] of [[1.2, 2, 1.1], [-1, -9, .9], [.6, -17, 1.3], [-1.4, -33, 1], [1.5, -41, .8], [5, -2, 1.4], [-6, -15, 1.6]]) { const w = new THREE.Mesh(new THREE.CircleGeometry(r, 18), new THREE.MeshLambertMaterial({ color: 0x6f8494, transparent: true, opacity: .75 })); w.rotation.x = -Math.PI / 2; w.position.set(X + RPATH(z) + x, .02, z); root.add(w); fx.splash.push({ x: w.position.x, z, r }); }
+  for (let i = 0; i < 230; i++) { const x = R(-55, 55), z = R(-75, 30), dp = Math.abs(x - RPATH(z)); if (dp < 4.2 || (Math.abs(x) < 9 && z > -1) || (Math.abs(x) < 6 && Math.abs(z + 24) < 6)) continue;
+    const s = R(.9, 1.7); fxTree(root, X + x, z, s, rnd() < .55, true); if (Math.abs(x) < 46 && z > -61 && z < 25) fx.rainCirc.push([x, z, .5 * s]); }
+  for (let i = 0; i < 60; i++) { const x = R(-40, 40), z = R(-55, 20); if (Math.abs(x - RPATH(z)) < 2.6) continue; mk(root, new THREE.IcosahedronGeometry(R(.35, .7), 0), [0x2e5a2a, 0x3d6b30, 0x4a7a38][i % 3], X + x, .25, z); } // 덤불
+  // 정자 (비 피하며 앉는 곳)
+  { const cz = -24, cx = RPATH(cz); for (const [a, b] of [[-2.6, -2.6], [2.6, -2.6], [-2.6, 2.6], [2.6, 2.6]]) { mk(root, cyl(.16, .18, 3.2, 8), 0x6b3a22, X + cx + a, 1.6, cz + b); fx.rainCirc.push([cx + a, cz + b, .35]); }
+    mk(root, box(6.4, .18, 6.4), 0x5a3020, X + cx, 3.25, cz); const r = mk(root, new THREE.ConeGeometry(4.9, 1.7, 4), 0x2e3a44, X + cx, 4.2, cz); r.rotation.y = Math.PI / 4;
+    mk(root, box(5.2, .14, 5.2), 0x9a7048, X + cx, .45, cz); for (const [a, b] of [[-2.2, -2.2], [2.2, -2.2], [-2.2, 2.2], [2.2, 2.2]]) mk(root, box(.16, .45, .16), 0x6b3a22, X + cx + a, .22, cz + b);
+    for (const [dx, dz, ry] of [[-1.3, 1.6, 0], [1.3, 1.6, 0], [0, -1.6, Math.PI]]) fx.seats.rain.push({ x: X + cx + dx, z: cz + dz, ry, y: .72 });
+    fx.shelter = { x: cx, z: cz }; }
+  // 간판 「빗소리」
+  const ax = RPATH(3); for (const s of [-1, 1]) { mk(root, cyl(.16, .2, 5.2, 8), 0x4a2f1c, X + ax + s * 2.9, 2.6, 3); fx.rainCirc.push([ax + s * 2.9, 3, .35]); } mk(root, box(6.4, .22, .3), 0x4a2f1c, X + ax, 5.1, 2.92);
+  plaque(root, '빗소리', X + ax, 4.15, 3.06, 4.6, 1.5, 0, '#0B3D91', '#FFFFFF');
+  plaque(root, '숲속에서 빗소리 들으며 쉬어 가세요', X + ax, 3.12, 3.06, 4.4, .46, 0, '#1E63E9', '#FFFFFF');
+  
+  // 빗줄기 (내 주변에만 · 따라다녀요)
+  { const n = QUALITY.shadow > 1024 ? 2600 : 1700, pos = new Float32Array(n * 6), v = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { v[i * 3] = R(-22, 22); v[i * 3 + 1] = R(0, 18); v[i * 3 + 2] = R(-22, 22); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    fx.drops = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xc8d4de, transparent: true, opacity: .45, depthWrite: false })); fx.drops.frustumCulled = false; fx.dropV = v; root.add(fx.drops); }
+  { const rings = []; for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.RingGeometry(.06, .1, 12), new THREE.MeshBasicMaterial({ color: 0xdfe8ef, transparent: true, opacity: 0, depthWrite: false })); m.rotation.x = -Math.PI / 2; root.add(m); rings.push({ m, t: rnd() }); } fx.rings = rings; }
+}
+const ZONE_FX = {
+  fire: { name: '불멍', spawn: [FX, 10.5], ry: Math.PI, yaw: 0, go: '불멍하러 가는 중…', hi: '불멍에 왔어요 · 통나무 의자에 「앉기」를 눌러 불을 바라봐요 · 「불멍」을 한 번 더 누르면 원래 자리로 돌아가요', map: '불멍 캠프파이어 지도' },
+  rain: { name: '빗소리 숲', spawn: [RX, 12], ry: Math.PI, yaw: 0, go: '비 오는 숲으로 가는 중…', hi: '빗소리 숲에 왔어요 · 오솔길 따라 정자에서 「앉기」를 누르면 비 구경을 해요 · 「빗소리」를 한 번 더 누르면 돌아가요', map: '빗소리 숲 지도' }
+};
+function blockedFx(x, z) {
+  if (zone === 'fire') { const r = Math.hypot(x - FX, z); return r < 2.9 || r > 19 || (Math.abs(x - FX) < 3.8 && Math.abs(z + 13.6) < .5); }
+  const lx = x - RX; if (lx < -45 || lx > 45 || z < -60 || z > 24) return true;
+  for (const [a, b, c, d] of fx.rainBlocks) if (lx > a && lx < c && z > b && z < d) return true;
+  for (const [cx, cz, r] of fx.rainCirc) if (Math.hypot(lx - cx, z - cz) < r) return true; return false;
+}
+function freeSpotFx(v) {
+  if (zone === 'fire') { const dx = v.x - FX, r = Math.hypot(dx, v.z) || .01, k = clamp(r, 3.1, 18.6) / r; v.x = FX + dx * k; v.z *= k; return v; }
+  v.x = clamp(v.x, RX - 44.5, RX + 44.5); v.z = clamp(v.z, -59.5, 23.5);
+  for (const [cx, cz, r] of fx.rainCirc) { const dx = v.x - RX - cx, dz = v.z - cz, d = Math.hypot(dx, dz); if (d < r + .05) { const k = (r + .15) / Math.max(d, .01); v.x = RX + cx + dx * k; v.z = cz + dz * k; } }
+  return v;
+}
+const drawMapFx = () => zone === 'fire'
+  ? drawMapZ('#24321f', [['o', 0, 0, 19, '#5c4a36'], ['o', 0, 0, 2.6, '#6e6a64'], ['o', 0, 0, 1.4, '#ff6a1a'], [-3.4, -14, 3.4, -13.2, '#0B3D91'], ...fx.seats.fire.map(s => ['o', s.x - FX, s.z, .6, '#6b4428'])], FSPOTS)
+  : drawMapZ('#34502c', [...Array.from({ length: 35 }, (_, i) => { const z = 16 - i * 2; return ['o', RPATH(z), z, 2.1, '#5a4a3a']; }), [fx.shelter.x - 3.2, fx.shelter.z - 3.2, fx.shelter.x + 3.2, fx.shelter.z + 3.2, '#6b3a22'], [RPATH(3) - 3, 2.7, RPATH(3) + 3, 3.3, '#0B3D91']], RSPOTS);
+function fxSit() {
+  const list = fx.seats[zone]; if (!list) return; const p = me.root.position;
+  const s = list.filter(q => !q.taken).sort((a, b) => Math.hypot(a.x - p.x, a.z - p.z) - Math.hypot(b.x - p.x, b.z - p.z))[0]; if (!s) return;
+  walkTarget = null; walkNext = []; sitAt(s.x, s.y || .28, s.z, s.ry); me.state = 'sit'; fx.sitting = true;
+  cam.tYaw = s.ry + Math.PI; cam.tPitch = zone === 'fire' ? .28 : .12; cam.tDist = zone === 'fire' ? 7 : 4.2;
+  if (!(S.master && S.music)) { S.master = true; S.music = true; applySound(); }
+  toast(zone === 'fire' ? '불멍 중… 타닥타닥 · 땅을 누르면 일어나요' : '비 구경 중… 토독토독 · 땅을 누르면 일어나요', 2600);
+}
+function goFx(z) { closePanels(); if (!(S.master && S.music)) { S.master = true; S.music = true; applySound(); } if (zone === z) { goZone(fx.back || 'seoul'); return; } goZone(z); }
+$('bFire').onclick = () => goFx('fire'); $('bRain').onclick = () => goFx('rain');
+function updateFx(dt) {
+  if (fx.sitting && me.state !== 'sit') { fx.sitting = false; me.root.position.y = 0; }
+  if (zone === 'fire') {
+    const t = elapsed;
+    for (const f of fx.flames) { const n = Math.sin(t * f.sp + f.ph) * .5 + Math.sin(t * f.sp * 2.3 + f.ph * 1.7) * .3; f.m.scale.set(1 + n * .12, 1 + n * .28 + Math.sin(t * 13 + f.ph) * .05, 1 + n * .12); f.m.position.x = f.bx + Math.sin(t * 2.1 + f.ph) * .08; f.m.position.z = f.bz + Math.cos(t * 1.7 + f.ph) * .08; f.m.rotation.y += dt * (.6 + f.ph * .05); }
+    const fl = .82 + Math.sin(t * 9.3) * .07 + Math.sin(t * 23.1) * .05 + Math.sin(t * 4.1) * .06; fx.light.intensity = 90 * fl;
+    for (const g of fx.glows) { g.g.material.opacity = g.op * fl; g.g.scale.setScalar(g.s * (.95 + fl * .08)); }
+    fx.coals.material.color.setHSL(.05, 1, .42 + Math.sin(t * 3) * .05);
+    { const pa = fx.embers.geometry.attributes.position, v = fx.embers.vel; for (let i = 0; i < pa.count; i++) { let y = pa.getY(i) + v[i][1] * dt, x = pa.getX(i) + (v[i][0] + Math.sin(t * 3 + i) * .3) * dt, z = pa.getZ(i) + v[i][2] * dt; if (y > 7 + (i % 5)) { y = .6; x = FX + R(-.6, .6); z = R(-.6, .6); } pa.setXYZ(i, x, y, z); } pa.needsUpdate = true; }
+    for (const s of fx.smoke) { s.u = (s.u + dt * .07) % 1; const u = s.u; s.sp.position.set(FX + Math.sin(u * 5) * .8 * u, 3.2 + u * 9, Math.cos(u * 4) * .6 * u); s.sp.scale.setScalar(1.5 + u * 5); s.sp.material.opacity = .22 * Math.sin(u * Math.PI); }
+  }
+  if (zone === 'rain') {
+    const pa = fx.drops.geometry.attributes.position, v = fx.dropV, f = cam.focus, n = v.length / 3, sp = 15 * dt;
+    for (let i = 0; i < n; i++) { let y = v[i * 3 + 1] - sp; if (y < 0) { y += 18; v[i * 3] = R(-22, 22); v[i * 3 + 2] = R(-22, 22); } v[i * 3 + 1] = y; const x = f.x + v[i * 3], z = f.z + v[i * 3 + 2]; pa.setXYZ(i * 2, x, y + .55, z + .08); pa.setXYZ(i * 2 + 1, x - .02, y, z); }
+    pa.needsUpdate = true;
+    for (const r of fx.rings) { r.t += dt * 1.6; if (r.t >= 1) { r.t = 0; const sp2 = rnd() < .5 ? fx.splash[Math.floor(rnd() * fx.splash.length)] : null; if (sp2) { const a = rnd() * 7, d = rnd() * sp2.r * .85; r.m.position.set(sp2.x + Math.cos(a) * d, .035, sp2.z + Math.sin(a) * d); } else r.m.position.set(f.x + R(-8, 8), .03, f.z + R(-8, 8)); } r.m.scale.setScalar(1 + r.t * 4); r.m.material.opacity = .55 * (1 - r.t); }
+  }
+}
+/* 불멍 · 빗소리 소리 */
+let FXA = null;
+function fxAudio() {
+  if (!AC || !busMusic) return;
+  if (!FXA) {
+    const loop = (f, type, q, g0) => { const n = AC.createBufferSource(); n.buffer = noiseBuf; n.loop = true; const b = AC.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; const g = AC.createGain(); g.gain.value = g0; n.connect(b); b.connect(g); n.start(0, Math.random() * 1.5); return g; };
+    const fireG = AC.createGain(), rainG = AC.createGain(); fireG.gain.value = rainG.gain.value = 0; fireG.connect(busMusic); rainG.connect(busMusic);
+    // 불: 낮게 우르르 타는 소리 + 쉬익 하는 소리 (천천히 출렁)
+    const roar = loop(260, 'lowpass', .7, .55); const lfo = AC.createOscillator(), lg = AC.createGain(); lfo.frequency.value = .23; lg.gain.value = .2; lfo.connect(lg); lg.connect(roar.gain); lfo.start(); roar.connect(fireG);
+    loop(1900, 'bandpass', .6, .05).connect(fireG);
+    // 비: 쏴아 (높은 소리) + 두두둑 (낮은 소리)
+    const hiss = AC.createBiquadFilter(); hiss.type = 'highpass'; hiss.frequency.value = 900; loop(5200, 'lowpass', .5, .34).connect(hiss); hiss.connect(rainG);
+    loop(700, 'lowpass', .6, .26).connect(rainG); loop(2600, 'bandpass', .8, .12).connect(rainG);
+    FXA = { fireG, rainG }; crackleLoop(); patterLoop(); thunderLoop();
+  }
+  const t = AC.currentTime; FXA.fireG.gain.setTargetAtTime(zone === 'fire' ? 1 : 0, t, .5); FXA.rainG.gain.setTargetAtTime(zone === 'rain' ? 1 : 0, t, .5);
+}
+const fxOn = z => AC && FXA && S.master && S.music && zone === z;
+function crackleLoop() { // 타닥 · 탁! (장작 터지는 소리)
+  setTimeout(crackleLoop, 25 + Math.random() * (Math.random() < .3 ? 260 : 90)); if (!fxOn('fire')) return;
+  const t = AC.currentTime + .01, n = Math.random() < .12 ? 3 + Math.floor(Math.random() * 4) : 1;
+  for (let i = 0; i < n; i++) { const tt = t + i * (.012 + Math.random() * .03); noiseHit(tt, 1400 + Math.random() * 4200, 1 + Math.random() * 3, (n > 1 ? .55 : .18 + Math.random() * .35), .008 + Math.random() * .03, [FXA.fireG]); }
+  if (Math.random() < .07) { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(60, t + .09); g.gain.setValueAtTime(.35, t); g.gain.exponentialRampToValueAtTime(.001, t + .12); o.connect(g); g.connect(FXA.fireG); o.start(t); o.stop(t + .14); } // 퍽 (장작 무너지는 소리)
+}
+function patterLoop() { // 토독토독 (잎에 떨어지는 빗방울)
+  setTimeout(patterLoop, 15 + Math.random() * 55); if (!fxOn('rain')) return;
+  const t = AC.currentTime + .01; noiseHit(t, 2500 + Math.random() * 5000, 4 + Math.random() * 6, .05 + Math.random() * .12, .02 + Math.random() * .04, [FXA.rainG]);
+  if (Math.random() < .12) { const o = AC.createOscillator(), g = AC.createGain(), f = 900 + Math.random() * 1600; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.6, t + .05); g.gain.setValueAtTime(.04, t); g.gain.exponentialRampToValueAtTime(.001, t + .07); o.connect(g); g.connect(FXA.rainG); o.start(t); o.stop(t + .08); } // 똑 (큰 물방울)
+}
+function thunderLoop() { // 멀리서 우르릉 (가끔)
+  setTimeout(thunderLoop, 35000 + Math.random() * 50000); if (!fxOn('rain')) return;
+  const t = AC.currentTime + .05, n = AC.createBufferSource(), lp = AC.createBiquadFilter(), g = AC.createGain(); n.buffer = noiseBuf; n.loop = true; lp.type = 'lowpass'; lp.frequency.value = 110; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.9, t + .8); g.gain.linearRampToValueAtTime(.5, t + 1.8); g.gain.linearRampToValueAtTime(.8, t + 2.4); g.gain.exponentialRampToValueAtTime(.001, t + 6); n.connect(lp); lp.connect(g); g.connect(FXA.rainG); n.start(t); n.stop(t + 6.2);
+}
+
 /* ───────── 16-4. 이동 (서울 경복궁 ↔ 부산 해운대) ───────── */
 const ZONES = {
   seoul: { name: '경복궁', spawn: [0, 13.4], ry: Math.PI, yaw: 0, go: '서울 경복궁으로 가는 중…', hi: '경복궁에 왔어요', map: '경복궁 · 광화문 거리 지도' },
@@ -3203,7 +3370,8 @@ const ZONES = {
   gyeonggi: { name: '경기도 파주 임진각', spawn: [GX, 4], ry: Math.PI, yaw: 0, go: '경기도 파주로 가는 중…', hi: '경기도 파주에 왔어요! 앞은 「임진각」 놀이공원·임진강, 뒤로 돌면 「평화누리 공원」이에요', map: '경기도 파주 임진각 · 평화누리 지도' },
   jeolla: { name: '전라도 한옥마을', spawn: [2000, 4], ry: Math.PI, yaw: 0, go: '전라도로 가는 중…', hi: '아따, 어서 오시랑께~ 앞은 「전주 한옥마을」, 뒤로 돌면 「순천만 공원」이여라', map: '전라도 한옥마을 · 순천만 공원 지도' }
 };
-const zoneRoots = () => ({ seoul: seoulBaked, busan: busan.root, yang: yang.root, jeju: jeju.root, chung: chung.root, jeolla: jeolla.root, gyeonggi: gg.root });
+Object.assign(ZONES, ZONE_FX);
+const zoneRoots = () => ({ fire: fx.fire, rain: fx.rain, seoul: seoulBaked, busan: busan.root, yang: yang.root, jeju: jeju.root, chung: chung.root, jeolla: jeolla.root, gyeonggi: gg.root });
 function goZone(z) {
   closePanels();
   if (z === zone) { toast(`지금 ${ZONES[z].name}에 있어요`, 1400); return; }
@@ -3211,12 +3379,13 @@ function goZone(z) {
   const f = document.createElement('div'); f.id = 'travelFade'; f.textContent = ZONES[z].go; app.appendChild(f);
   requestAnimationFrame(() => f.classList.add('on')); sfx.tap();
   setTimeout(() => {
-    zone = z; const zz = ZONES[z], RT = zoneRoots();
+    if (z === 'fire' || z === 'rain') { if (zone !== 'fire' && zone !== 'rain') fx.back = zone; } zone = z; const zz = ZONES[z], RT = zoneRoots();
     me.root.position.set(zz.spawn[0], 0, zz.spawn[1]); me.root.rotation.set(0, zz.ry, 0); me.state = 'idle';
     cam.focus.set(zz.spawn[0], 0, zz.spawn[1]); cam.yaw = cam.tYaw = zz.yaw; cam.pitch = cam.tPitch = .4; cam.dist = cam.tDist = 8.4;
     for (const k in RT) RT[k].visible = k === z;
     if (z === 'busan' || z === 'yang') beachTo(z === 'busan' ? busan.root : yang.root, ZX[z]);
-    scene.fog.near = z === 'jeju' || z === 'chung' || z === 'gyeonggi' ? 60 : z === 'jeolla' ? 40 : 26; scene.fog.far = z === 'jeju' ? 240 : z === 'gyeonggi' ? 210 : z === 'chung' ? 200 : z === 'jeolla' ? 170 : 70;
+    applyNight(); $('bFire').classList.toggle('on', z === 'fire'); $('bRain').classList.toggle('on', z === 'rain');
+    scene.fog.near = z === 'fire' ? 14 : z === 'rain' ? 6 : z === 'jeju' || z === 'chung' || z === 'gyeonggi' ? 60 : z === 'jeolla' ? 40 : 26; scene.fog.far = z === 'fire' ? 75 : z === 'rain' ? 62 : z === 'jeju' ? 240 : z === 'gyeonggi' ? 210 : z === 'chung' ? 200 : z === 'jeolla' ? 170 : 70;
     app.classList.toggle('busan', z === 'busan');
     $('place').firstChild.textContent = zz.name + ' ';
     $('mapTitle').textContent = zz.map;
@@ -3258,7 +3427,7 @@ const myUid = () => { let u = null; try { u = localStorage.getItem('gb3d_uid'); 
 function netSend(o) { if (NET.ok && NET.ws) try { NET.ws.send(JSON.stringify(o)); } catch (e) { } }
 function netConnect() {
   if (NET.ws) return; clearTimeout(NET.retry);
-  let ws; try { ws = new WebSocket(NET.url + '?room=' + ({ busan: 'haeundae', yang: 'yangyang', jeju: 'jeju', chung: 'chungcheong', jeolla: 'jeolla', gyeonggi: 'gyeonggi' }[zone] || 'seoul')); } catch (e) { return; }
+  let ws; try { ws = new WebSocket(NET.url + '?room=' + ({ busan: 'haeundae', yang: 'yangyang', jeju: 'jeju', chung: 'chungcheong', jeolla: 'jeolla', gyeonggi: 'gyeonggi', fire: 'bulmung', rain: 'rainforest' }[zone] || 'seoul')); } catch (e) { return; }
   NET.ws = ws; chatState('대화 서버에 연결하는 중…');
   ws.onopen = () => { NET.ok = true; const p = me.root.position; ws.send(JSON.stringify({ t: 'hi', u: myUid(), src: mySrc(), name: myName(), key: adminKey() || undefined, g: myGender(), eq: SHOP.eq, x: p.x, z: p.z, ry: me.root.rotation.y })); chatState(''); };
   ws.onmessage = e => { let m; try { m = JSON.parse(e.data); } catch (er) { return; } netMsg(m); };
@@ -3413,7 +3582,7 @@ function tick(dt) {
   elapsed += dt;
   if (stKind) { updateStage(dt); if (hp < 100 && stKind !== 'gonjang') setHP(hp + dt * .1); return; } // 열린 화면 동안 마당은 멈춰 둔다
   if (hp < 100 && !['swim', 'surf', 'hike'].includes(mode)) setHP(hp + dt * .1); // 가만히 있으면 10초에 1씩 천천히
-  updateMine(dt); updateNPC(dt); updateStreet(dt); updateBusan(dt); updateBeach(dt); updateYang(dt); updateJeju(dt); updateChung(dt); updateJeolla(dt); updateGyeonggi(dt); updBar(); updatePeers(dt); updChatUI(); updateLanterns(elapsed); updateRings(dt);
+  updateMine(dt); updateNPC(dt); updateStreet(dt); updateBusan(dt); updateBeach(dt); updateYang(dt); updateJeju(dt); updateChung(dt); updateJeolla(dt); updateGyeonggi(dt); updateFx(dt); updBar(); updatePeers(dt); updChatUI(); updateLanterns(elapsed); updateRings(dt);
   me.root.getWorldPosition(wpos); if (me.state === 'swing') wpos.y = 0;
   cam.focus.x = damp(cam.focus.x, wpos.x, 5, dt); cam.focus.z = damp(cam.focus.z, wpos.z, 5, dt); cam.focus.y = damp(cam.focus.y, Math.max(0, wpos.y), 5, dt);
   cam.yaw = damp(cam.yaw, cam.tYaw, 8, dt); cam.pitch = damp(cam.pitch, cam.tPitch, 8, dt); cam.dist = damp(cam.dist, cam.tDist, 8, dt);
