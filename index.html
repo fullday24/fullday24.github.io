@@ -303,6 +303,7 @@ select option{color:#222}
     <button class="bt k-rain" data-m="rainsit"><svg viewBox="0 0 24 24"><path d="M5 20h14M7 20v-4h10v4"/><circle cx="12" cy="7" r="2.6"/><path d="M12 10v4"/></svg><span>앉기</span></button>
     <button class="bt" id="bFire"><svg viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.6 1 2.6 2 3 .4-2.8-.4-5.5.5-8z"/><path d="M4 21l16-3M4 18l16 3"/></svg><span>불멍</span></button>
     <button class="bt" id="bRain"><svg viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1-.6-7.9A5.5 5.5 0 0 1 17 7a3.5 3.5 0 0 1 .5 7z"/><path d="M8 17l-1 3M12 17l-1 3M16 17l-1 3"/></svg><span>빗소리</span></button>
+    <button class="bt k-fire k-rain" data-m="fxout"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg><span>나가기</span></button>
   </div>
 
   <div id="stage">
@@ -374,7 +375,7 @@ select option{color:#222}
 
 <script>
 // 새 버전 확인: 휴대폰이 저장해 둔 예전 화면이면 바로 새 화면으로 바꿔요
-window.BUILD = '2026-12-21-1500';
+window.BUILD = '2026-12-21-1530';
 fetch(location.pathname + '?nocache=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(h => { const m = h.match(/window\.BUILD = '([^']+)'/); if (m && m[1] !== window.BUILD) { const k = 'gb3d_rl_' + m[1]; if (!sessionStorage.getItem(k)) { sessionStorage.setItem(k, '1'); const u = new URL(location.href); u.searchParams.set('v', m[1]); location.replace(u.toString()); } } }).catch(() => { });
 </script>
 <script type="module">
@@ -2773,6 +2774,7 @@ function setMode(m) {
   if (m === mode) m = null;
   if (m === 'yaho') { if (modeAllowed('yaho')) doYaho(); return; }
   if (m === 'lantern' || m === 'photo' || m === 'clap') { if (modeAllowed(m)) doAct(m); return; }
+  if (m === 'fxout') { if (zone === 'fire' || zone === 'rain') { closePanels(); goZone(fx.back || 'seoul'); } return; }
   if (m === 'firesit' || m === 'rainsit') { if (modeAllowed(m)) fxSit(); return; }
   if (m === 'caveout') { if (zone === 'chung' && chung.dark) caveTP(false); return; }
   if (m === 'cavewalk') { if (modeAllowed(m)) caveWalk(); return; }
@@ -3280,8 +3282,8 @@ fx.rainBlocks = []; fx.rainCirc = [];
   { const rings = []; for (let i = 0; i < 40; i++) { const m = new THREE.Mesh(new THREE.RingGeometry(.06, .1, 12), new THREE.MeshBasicMaterial({ color: 0xdfe8ef, transparent: true, opacity: 0, depthWrite: false })); m.rotation.x = -Math.PI / 2; root.add(m); rings.push({ m, t: rnd() }); } fx.rings = rings; }
 }
 const ZONE_FX = {
-  fire: { name: '불멍', spawn: [FX, 10.5], ry: Math.PI, yaw: 0, go: '불멍하러 가는 중…', hi: '불멍에 왔어요 · 통나무 의자에 「앉기」를 눌러 불을 바라봐요 · 「불멍」을 한 번 더 누르면 원래 자리로 돌아가요', map: '불멍 캠프파이어 지도' },
-  rain: { name: '빗소리 숲', spawn: [RX, 12], ry: Math.PI, yaw: 0, go: '비 오는 숲으로 가는 중…', hi: '빗소리 숲에 왔어요 · 오솔길 따라 정자에서 「앉기」를 누르면 비 구경을 해요 · 「빗소리」를 한 번 더 누르면 돌아가요', map: '빗소리 숲 지도' }
+  fire: { name: '불멍', spawn: [FX, 10.5], ry: Math.PI, yaw: 0, go: '불멍하러 가는 중…', hi: '불멍에 왔어요 · 통나무 의자에 「앉기」를 눌러 불을 바라봐요 · 「나가기」를 누르면 원래 자리로 돌아가요', map: '불멍 캠프파이어 지도' },
+  rain: { name: '빗소리 숲', spawn: [RX, 12], ry: Math.PI, yaw: 0, go: '비 오는 숲으로 가는 중…', hi: '빗소리 숲에 왔어요 · 오솔길 따라 정자에서 「앉기」를 누르면 비 구경을 해요 · 「나가기」를 누르면 원래 자리로 돌아가요', map: '빗소리 숲 지도' }
 };
 function blockedFx(x, z) {
   if (zone === 'fire') { const r = Math.hypot(x - FX, z); return r < 2.9 || r > 19 || (Math.abs(x - FX) < 3.8 && Math.abs(z + 13.6) < .5); }
